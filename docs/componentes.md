@@ -4,16 +4,17 @@ Tabla de estado de los componentes de DSHealth. Una fila por componente de `src/
 
 Este archivo es la fuente: Storybook lo muestra en la página **Status**, pero no guarda una copia. Para cambiar la tabla, edita solo este archivo.
 
-| Componente | Storybook | Solo tokens | Teclado |
-| --- | :---: | :---: | :---: |
-| Badge | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ |
+| Componente | Storybook | Solo tokens | Teclado | Nombre |
+| --- | :---: | :---: | :---: | :---: |
+| Badge | ✅ | ✅ | ✅ | ✅ |
+| Button | ✅ | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ | ✅ |
+| Input | ✅ | ✅ | ✅ | ✅ |
 
 **Qué significa cada columna:**
 - **Storybook:** el componente tiene historias con todas sus variantes y estados.
 - **Solo tokens:** todas sus clases de color, espaciado, borde, radio, sombra y texto son clases de sus tokens de componente (por ejemplo, `bg-button-background-brand`). No usa la paleta ni las escalas de Tailwind (`bg-blue-600`, `text-sm`, `p-4`…). La lista de clases está en [`docs/tokens.md`](tokens.md).
+- **Nombre:** el componente cumple la regla 3 de [`docs/accesibilidad.md`](accesibilidad.md): cada parte interactiva tiene un nombre que lee el lector de pantalla, y el panel **Accessibility** de Storybook no marca ningún fallo en sus historias. Button e Input, además, avisan en la consola si se quedan sin nombre. Card y Badge no son interactivos: sus botones, si los llevan, son Button.
 - **Teclado:** el componente cumple la regla 2 de [`docs/accesibilidad.md`](accesibilidad.md) y tiene una historia «Teclado» con una prueba automática. La prueba lo recorre con Tab y comprueba que el foco llega a cada parte, en orden, y que se ve con el anillo doble: de color por dentro y blanco por fuera.
 
 **Excepciones conocidas**, porque todavía no hay un token para ellas:

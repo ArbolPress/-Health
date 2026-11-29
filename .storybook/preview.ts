@@ -10,6 +10,16 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
+    // Complemento de accesibilidad: revisa cada historia con axe y muestra sus fallos
+    // en el panel «Accessibility». Se limita a las normas WCAG 2.0, 2.1 y 2.2 de
+    // nivel A y AA, que es el objetivo del ADR-003. Con test: 'error', un fallo de
+    // accesibilidad cuenta como error si las historias se ejecutan como pruebas.
+    a11y: {
+      options: {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+      },
+      test: 'error',
+    },
   },
 }
 

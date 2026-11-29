@@ -141,10 +141,16 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 | **Su `label`** | Campos de formulario | `<Input label="Correo electrónico" />` → «Correo electrónico, campo de texto» |
 | **Un `aria-label`** | Cuando no hay texto visible, por ejemplo un botón con solo icono | `<Button icon={IconTrash} aria-label="Borrar cita" />` → «Borrar cita, botón» |
 
-- **En DSHealth, el código ya lo exige en dos casos.** El `label` de `Input` es obligatorio, y un `Button` con solo icono no compila sin `aria-label`.
+- **En DSHealth, el código ayuda a cumplirla:**
+  - **TypeScript** no deja compilar un `Input` sin `label`, ni un `Button` con solo icono sin `aria-label`. Tampoco deja dar a un `Input` un `aria-label`: su nombre es siempre su título visible, para que lo que se oye coincida con lo que se ve.
+  - **Mientras se desarrolla**, `Button` e `Input` comprueban su nombre al dibujarse. Si se quedan sin él, avisan con un error en la consola del navegador que explica cómo arreglarlo. Pasa, por ejemplo, con un `aria-label` vacío o con espacios, con un `label` vacío o con un botón cuyo único contenido es un icono (`<Button><IconTrash /></Button>`). TypeScript no puede detectar esos casos.
+  - **En Storybook**, el panel **Accessibility** revisa cada historia y marca como «Critical» cualquier botón o campo sin nombre.
 - **El nombre dice qué hace, no cómo es.** Mejor «Borrar cita» que «Papelera».
 
-**Cómo se comprueba:** en Chrome, inspecciona el elemento y mira la pestaña **Accessibility**, en el apartado **Name**. También se puede escuchar con un lector de pantalla: en Mac, VoiceOver se activa con **Cmd + F5**.
+**Cómo se comprueba:**
+- **En Storybook:** abre la historia y mira el panel **Accessibility**. Un fallo de nombre aparece como «Button name» o «Form elements must have labels».
+- **En el navegador:** en Chrome, inspecciona el elemento y mira la pestaña **Accessibility**, en el apartado **Name**.
+- **Escuchándolo:** con un lector de pantalla. En Mac, VoiceOver se activa con **Cmd + F5**.
 
 **✅ Correcto**
 
@@ -158,6 +164,8 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 ```tsx
 // Un botón de icono sin nombre: el lector solo dice «botón»
 <button><IconMicrophone /></button>
+<Button><IconMicrophone /></Button>           // DSHealth avisa en la consola
+<Button icon={IconMicrophone} aria-label="" /> // DSHealth avisa en la consola
 
 // El texto de ejemplo no es un nombre: desaparece al escribir y muchos lectores no lo leen
 <input placeholder="Correo electrónico" />
