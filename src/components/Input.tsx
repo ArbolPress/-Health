@@ -1,11 +1,21 @@
-import { useId, type ComponentProps } from 'react'
+import { useId, useRef, type ComponentProps } from 'react'
 import { IconAlertCircle, type Icon } from '@tabler/icons-react'
+import { useAccessibleNameCheck } from './accessibleName'
 
 type InputSize = 'sm' | 'md' | 'lg'
 
-export type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
-  /** Texto que aparece encima del campo. */
+// El nombre del campo es siempre su título visible (label), así que no acepta
+// aria-label ni aria-labelledby: un nombre distinto del que se ve confunde a quien
+// usa un lector de pantalla o controla el ordenador con la voz.
+export type InputProps = Omit<ComponentProps<'input'>, 'size' | 'aria-label' | 'aria-labelledby'> & {
+  /** Texto que aparece encima del campo. Es su nombre accesible: no puede estar vacío. */
   label: string
+  // En JSX, los atributos con guion que no están en el tipo no se comprueban, así que
+  // se declaran como prohibidos para que TypeScript avise si alguien los usa.
+  /** No se usa: el nombre del campo es su `label`. */
+  'aria-label'?: never
+  /** No se usa: el nombre del campo es su `label`. */
+  'aria-labelledby'?: never
   /** Texto de ayuda debajo del campo. */
   hint?: string
   /** Mensaje de error. Si existe, el campo se marca en rojo y sustituye a la ayuda. */
@@ -44,8 +54,23 @@ export function Input({
   id,
   required,
   className = '',
+  ref,
   ...props
 }: InputProps) {
+  // Mientras se desarrolla, avisa si el campo se queda sin nombre accesible
+  // (regla 3 de docs/accesibilidad.md). Ver accessibleName.ts.
+  const inputRef = useRef<HTMLInputElement | null>(null)
+  useAccessibleNameCheck(
+    inputRef,
+    'Input',
+    'Dale un label que diga qué hay que escribir: <Input label="Correo electrónico" />.',
+  )
+  const setRef = (node: HTMLInputElement | null) => {
+    inputRef.current = node
+    if (typeof ref === 'function') ref(node)
+    else if (ref) ref.current = node
+  }
+
   const generatedId = useId()
   const inputId = id ?? generatedId
   const messageId = `${inputId}-message`
@@ -82,6 +107,7 @@ export function Input({
           />
         )}
         <input
+          ref={setRef}
           id={inputId}
           required={required}
           aria-invalid={error ? true : undefined}

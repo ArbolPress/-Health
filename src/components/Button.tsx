@@ -1,5 +1,6 @@
-import type { ComponentProps, ReactNode } from 'react'
+import { useRef, type ComponentProps, type ReactNode } from 'react'
 import { IconLoader2, type Icon } from '@tabler/icons-react'
+import { useAccessibleNameCheck } from './accessibleName'
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 type ButtonSize = 'sm' | 'md' | 'lg'
@@ -103,8 +104,23 @@ export function Button({
   children,
   title,
   onClick,
+  ref,
   ...props
 }: ButtonProps) {
+  // Mientras se desarrolla, avisa si el botón se queda sin nombre accesible
+  // (regla 3 de docs/accesibilidad.md). Ver accessibleName.ts.
+  const buttonRef = useRef<HTMLButtonElement | null>(null)
+  useAccessibleNameCheck(
+    buttonRef,
+    'Button',
+    'Escribe un texto dentro del botón o, si solo lleva icono, usa la prop icon con un aria-label que diga qué hace: <Button icon={IconTrash} aria-label="Borrar cita" />.',
+  )
+  const setRef = (node: HTMLButtonElement | null) => {
+    buttonRef.current = node
+    if (typeof ref === 'function') ref(node)
+    else if (ref) ref.current = node
+  }
+
   const iconOnly = children === undefined || children === null
   const iconSize = iconSizes[size]
   const iconColor = `${iconClasses[variant]} group-disabled:text-button-icon-neutral-disabled`
@@ -127,6 +143,7 @@ export function Button({
 
   return (
     <button
+      ref={setRef}
       type={type}
       disabled={disabled}
       aria-disabled={loading || undefined}
