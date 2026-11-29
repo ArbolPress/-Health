@@ -34,4 +34,5 @@ Las decisiones del design system viven en `docs/adr/`, una por archivo. Cada una
 
 | ADR | Qué decide |
 | --- | --- |
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra y qué queda fuera de DSHealth, los cinco principios que debe cumplir todo cambio y la lista de comprobación de cada PR. |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra y qué queda fuera de DSHealth, los cinco principios que debe cumplir todo cambio y la lista de comprobación de cada PR. Su principio 5 está sustituido por el ADR-003. |
+| [ADR-003 · Accesibilidad](docs/adr/003-accesibilidad.md) | Las cuatro reglas de accesibilidad de DSHealth (contraste, teclado, nombre accesible y lectura con lector de pantalla), explicadas en [`docs/accesibilidad.md`](docs/accesibilidad.md), y lo que no se cubre. El ADR-002 está reservado para Fundamentos. |

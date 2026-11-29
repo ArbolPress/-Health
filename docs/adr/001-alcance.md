@@ -12,6 +12,7 @@
 
 - **Cómo se revisa:** a mano en cada PR, con la lista de comprobación que aparece al final de la sección Decisión.
 - **Revisión del 19 de noviembre de 2026:** se reescribieron los cinco principios para que todos se puedan comprobar, y se añadió la tabla «Cómo se comprueba cada principio».
+- **29 de noviembre de 2026: el principio 5 (accesibilidad) queda sustituido** por el [ADR-003 · Accesibilidad](003-accesibilidad.md). Los principios 1 a 4 siguen vigentes.
 
 ## Contexto
 
@@ -153,6 +154,8 @@ Los nombres se documentan en `AGENTS.md` para que los agentes los acierten a la 
 
 #### 5. Accesible: cinco comprobaciones de WCAG 2.2 AA
 
+> **Sustituido por el [ADR-003 · Accesibilidad](003-accesibilidad.md).** Las reglas vigentes están en [`docs/accesibilidad.md`](../accesibilidad.md). Este apartado se mantiene como registro de lo que se decidió.
+
 WCAG 2.2 es la norma internacional de accesibilidad web, y AA es su nivel intermedio. El objetivo es cumplir WCAG 2.2 AA en todo.
 
 La norma completa tiene decenas de criterios y no se puede revisar entera en cada PR. Por eso, **en cada cambio se comprueban estos cinco**, sobre sus historias de Storybook:
@@ -178,7 +181,7 @@ La norma completa tiene decenas de criterios y no se puede revisar entera en cad
 | 2. Las pantallas solo usan componentes y clases de maquetación | Revisando el código | En `src/screens/`, todas las clases están en la lista de maquetación y ninguna en la de aspecto. |
 | 3. Todo componente está documentado antes de usarse | Mirándolo en Storybook (y en `docs/componentes.md`) | Todos los valores de cada prop de opciones, y cada estado, aparecen en una historia. El componente tiene su fila con ✅. |
 | 4. Un concepto, un nombre | Revisando el código | Cada prop nueva o cambiada está en la tabla de nombres o es un atributo de HTML. |
-| 5. Accesible: cinco comprobaciones de WCAG 2.2 AA | Mirándolo en Storybook | Contraste, teclado, nombres, tamaño de 24 × 24 px y que el color no sea la única señal. |
+| 5. Accesible (sustituido por el ADR-003) | Mirándolo en Storybook | Los cuatro checklists de `docs/accesibilidad.md`: contraste, teclado, nombre accesible y lectura con lector de pantalla. |
 
 ### Lista de comprobación para cada PR
 
@@ -188,7 +191,7 @@ Se copia en la descripción de cada PR y se marca a mano:
 - [ ] **2. Pantallas (código):** en `src/screens/` solo hay componentes y clases de maquetación.
 - [ ] **3. Documentación (Storybook):** cada componente nuevo o cambiado muestra en sus historias todos los valores de sus props y todos sus estados, y tiene su fila con ✅ en `docs/componentes.md`.
 - [ ] **4. Nombres (código):** cada prop nueva o cambiada está en la tabla de nombres o es un atributo de HTML. Los nombres nuevos están añadidos a la tabla y a `AGENTS.md`.
-- [ ] **5. Accesibilidad (Storybook):** se han hecho las cinco comprobaciones (contraste, teclado, nombres, tamaño y color) en las historias de lo que cambia.
+- [ ] **5. Accesibilidad (Storybook):** se cumplen los cuatro checklists de `docs/accesibilidad.md` en lo que cambia la PR (ADR-003).
 
 ## Consecuencias
 
