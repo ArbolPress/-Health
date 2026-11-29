@@ -1,0 +1,81 @@
+{
+  "$description": "Reglas de contraste de DSHealth, por grupos y no pareja a pareja. Cada regla dice qué colores (por su nombre) van sobre qué grupo de fondos y qué contraste mínimo necesitan. scripts/contrast.mjs genera todas las parejas y escribe el resultado en docs/contraste.md. Los nombres son los de la capa semantic, sin «semantic.». En los patrones, * es una parte del nombre y ** son varias.",
+  "groups": {
+    "light": {
+      "$description": "Fondos claros: llevan encima texto e iconos normales, como color.text.neutral. Un fondo claro nuevo solo hay que añadirlo aquí.",
+      "tokens": [
+        "color.background.neutral",
+        "color.background.neutral.subtle",
+        "color.background.neutral.strong",
+        "color.background.neutral.hover",
+        "color.background.neutral.pressed",
+        "color.background.brand.subtle",
+        "color.background.info.subtle",
+        "color.background.success.subtle",
+        "color.background.warning.subtle",
+        "color.background.error.subtle"
+      ]
+    },
+    "strong": {
+      "$description": "Fondos fuertes: llevan encima texto e iconos inverted. Un fondo fuerte nuevo solo hay que añadirlo aquí.",
+      "tokens": [
+        "color.background.neutral.inverted",
+        "color.background.brand",
+        "color.background.brand.hover",
+        "color.background.brand.pressed",
+        "color.background.info",
+        "color.background.success",
+        "color.background.warning",
+        "color.background.error",
+        "color.background.error.hover",
+        "color.background.error.pressed"
+      ]
+    }
+  },
+  "exempt": {
+    "$description": "Lo desactivado no necesita contraste mínimo (WCAG 1.4.3 y 1.4.11), así que queda fuera de todas las reglas: los colores que terminan en disabled no se comprueban, y color.background.neutral.disabled no está en ningún grupo.",
+    "match": ["**.disabled"]
+  },
+  "rules": [
+    {
+      "id": "text-on-light",
+      "$description": "Todo color.text que no sea inverted, sobre todos los fondos claros.",
+      "foreground": { "match": ["color.text.**"], "exclude": ["**.inverted"] },
+      "background": "light",
+      "kind": "text",
+      "min": 4.5
+    },
+    {
+      "id": "text-inverted-on-strong",
+      "$description": "Todo color.text que termine en inverted, sobre todos los fondos fuertes.",
+      "foreground": { "match": ["color.text.**.inverted"] },
+      "background": "strong",
+      "kind": "text",
+      "min": 4.5
+    },
+    {
+      "id": "border-on-light",
+      "$description": "Los bordes de los controles y el anillo de foco, sobre todos los fondos claros. color.border.neutral queda fuera porque es decorativo (tarjetas y separadores).",
+      "foreground": { "match": ["color.border.**"], "exclude": ["color.border.neutral"] },
+      "background": "light",
+      "kind": "ui",
+      "min": 3
+    },
+    {
+      "id": "icon-on-light",
+      "$description": "Todo color.icon que no sea inverted, sobre todos los fondos claros.",
+      "foreground": { "match": ["color.icon.**"], "exclude": ["**.inverted"] },
+      "background": "light",
+      "kind": "ui",
+      "min": 3
+    },
+    {
+      "id": "icon-inverted-on-strong",
+      "$description": "Todo color.icon que termine en inverted, sobre todos los fondos fuertes.",
+      "foreground": { "match": ["color.icon.**.inverted"] },
+      "background": "strong",
+      "kind": "ui",
+      "min": 3
+    }
+  ]
+}
