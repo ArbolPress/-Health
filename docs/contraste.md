@@ -6,42 +6,19 @@ Las parejas salen de las **reglas por grupos** de `tokens/contrast-pairs.json`: 
 
 ## Resumen
 
-**330 parejas: 308 pasan y 22 no pasan.**
+**330 parejas: 330 pasan y 0 no pasan.**
 
 | Regla | Qué comprueba | Tipo | Mínimo | Parejas | Pasan | No pasan |
 | --- | --- | --- | --- | ---: | ---: | ---: |
-| `text-on-light` | Todo color.text que no sea inverted, sobre todos los fondos claros. | texto | 4,5:1 | 70 | 64 | 6 |
+| `text-on-light` | Todo color.text que no sea inverted, sobre todos los fondos claros. | texto | 4,5:1 | 70 | 70 | 0 |
 | `text-inverted-on-strong` | Todo color.text que termine en inverted, sobre todos los fondos fuertes. | texto | 4,5:1 | 60 | 60 | 0 |
-| `border-on-light` | Los bordes de los controles y el anillo de foco, sobre todos los fondos claros. color.border.neutral queda fuera porque es decorativo (tarjetas y separadores). | interfaz | 3:1 | 70 | 62 | 8 |
-| `icon-on-light` | Todo color.icon que no sea inverted, sobre todos los fondos claros. | interfaz | 3:1 | 70 | 62 | 8 |
+| `border-on-light` | Los bordes de los controles y el anillo de foco, sobre todos los fondos claros. color.border.neutral queda fuera porque es decorativo (tarjetas y separadores). | interfaz | 3:1 | 70 | 70 | 0 |
+| `icon-on-light` | Todo color.icon que no sea inverted, sobre todos los fondos claros. | interfaz | 3:1 | 70 | 70 | 0 |
 | `icon-inverted-on-strong` | Todo color.icon que termine en inverted, sobre todos los fondos fuertes. | interfaz | 3:1 | 60 | 60 | 0 |
 
 ## Parejas que no pasan
 
-| Color | Fondo | Contraste | Mínimo | Regla |
-| --- | --- | ---: | ---: | --- |
-| `color.border.success` (color.green.600) | `color.background.neutral.strong` (color.gray.200) | 2,60:1 | 3:1 | `border-on-light` |
-| `color.border.success` (color.green.600) | `color.background.neutral.pressed` (color.gray.200) | 2,60:1 | 3:1 | `border-on-light` |
-| `color.icon.success` (color.green.600) | `color.background.neutral.strong` (color.gray.200) | 2,60:1 | 3:1 | `icon-on-light` |
-| `color.icon.success` (color.green.600) | `color.background.neutral.pressed` (color.gray.200) | 2,60:1 | 3:1 | `icon-on-light` |
-| `color.border.warning` (color.orange.600) | `color.background.neutral.strong` (color.gray.200) | 2,91:1 | 3:1 | `border-on-light` |
-| `color.border.warning` (color.orange.600) | `color.background.neutral.pressed` (color.gray.200) | 2,91:1 | 3:1 | `border-on-light` |
-| `color.icon.warning` (color.orange.600) | `color.background.neutral.strong` (color.gray.200) | 2,91:1 | 3:1 | `icon-on-light` |
-| `color.icon.warning` (color.orange.600) | `color.background.neutral.pressed` (color.gray.200) | 2,91:1 | 3:1 | `icon-on-light` |
-| `color.border.success` (color.green.600) | `color.background.neutral.subtle` (color.gray.100) | 2,92:1 | 3:1 | `border-on-light` |
-| `color.border.success` (color.green.600) | `color.background.neutral.hover` (color.gray.100) | 2,92:1 | 3:1 | `border-on-light` |
-| `color.icon.success` (color.green.600) | `color.background.neutral.subtle` (color.gray.100) | 2,92:1 | 3:1 | `icon-on-light` |
-| `color.icon.success` (color.green.600) | `color.background.neutral.hover` (color.gray.100) | 2,92:1 | 3:1 | `icon-on-light` |
-| `color.border.success` (color.green.600) | `color.background.error.subtle` (color.red.50) | 2,94:1 | 3:1 | `border-on-light` |
-| `color.icon.success` (color.green.600) | `color.background.error.subtle` (color.red.50) | 2,94:1 | 3:1 | `icon-on-light` |
-| `color.border.success` (color.green.600) | `color.background.info.subtle` (color.blue.50) | 2,96:1 | 3:1 | `border-on-light` |
-| `color.icon.success` (color.green.600) | `color.background.info.subtle` (color.blue.50) | 2,96:1 | 3:1 | `icon-on-light` |
-| `color.text.success` (color.green.700) | `color.background.neutral.strong` (color.gray.200) | 3,99:1 | 4,5:1 | `text-on-light` |
-| `color.text.success` (color.green.700) | `color.background.neutral.pressed` (color.gray.200) | 3,99:1 | 4,5:1 | `text-on-light` |
-| `color.text.warning` (color.orange.700) | `color.background.neutral.strong` (color.gray.200) | 4,22:1 | 4,5:1 | `text-on-light` |
-| `color.text.warning` (color.orange.700) | `color.background.neutral.pressed` (color.gray.200) | 4,22:1 | 4,5:1 | `text-on-light` |
-| `color.text.success` (color.green.700) | `color.background.neutral.subtle` (color.gray.100) | 4,49:1 | 4,5:1 | `text-on-light` |
-| `color.text.success` (color.green.700) | `color.background.neutral.hover` (color.gray.100) | 4,49:1 | 4,5:1 | `text-on-light` |
+Ninguna. ✅
 
 ## Grupos de fondos
 
@@ -100,26 +77,26 @@ Todo color.text que no sea inverted, sobre todos los fondos claros. Tipo texto, 
 | `color.text.info` (color.blue.700) | `color.background.success.subtle` (color.green.50) | 6,53:1 | ✅ |
 | `color.text.info` (color.blue.700) | `color.background.warning.subtle` (color.orange.50) | 6,44:1 | ✅ |
 | `color.text.info` (color.blue.700) | `color.background.error.subtle` (color.red.50) | 6,25:1 | ✅ |
-| `color.text.success` (color.green.700) | `color.background.neutral` (color.gray.50) | 4,73:1 | ✅ |
-| `color.text.success` (color.green.700) | `color.background.neutral.subtle` (color.gray.100) | 4,49:1 | ❌ |
-| `color.text.success` (color.green.700) | `color.background.neutral.strong` (color.gray.200) | 3,99:1 | ❌ |
-| `color.text.success` (color.green.700) | `color.background.neutral.hover` (color.gray.100) | 4,49:1 | ❌ |
-| `color.text.success` (color.green.700) | `color.background.neutral.pressed` (color.gray.200) | 3,99:1 | ❌ |
-| `color.text.success` (color.green.700) | `color.background.brand.subtle` (color.brand.50) | 4,64:1 | ✅ |
-| `color.text.success` (color.green.700) | `color.background.info.subtle` (color.blue.50) | 4,54:1 | ✅ |
-| `color.text.success` (color.green.700) | `color.background.success.subtle` (color.green.50) | 4,72:1 | ✅ |
-| `color.text.success` (color.green.700) | `color.background.warning.subtle` (color.orange.50) | 4,66:1 | ✅ |
-| `color.text.success` (color.green.700) | `color.background.error.subtle` (color.red.50) | 4,52:1 | ✅ |
-| `color.text.warning` (color.orange.700) | `color.background.neutral` (color.gray.50) | 5,00:1 | ✅ |
-| `color.text.warning` (color.orange.700) | `color.background.neutral.subtle` (color.gray.100) | 4,75:1 | ✅ |
-| `color.text.warning` (color.orange.700) | `color.background.neutral.strong` (color.gray.200) | 4,22:1 | ❌ |
-| `color.text.warning` (color.orange.700) | `color.background.neutral.hover` (color.gray.100) | 4,75:1 | ✅ |
-| `color.text.warning` (color.orange.700) | `color.background.neutral.pressed` (color.gray.200) | 4,22:1 | ❌ |
-| `color.text.warning` (color.orange.700) | `color.background.brand.subtle` (color.brand.50) | 4,90:1 | ✅ |
-| `color.text.warning` (color.orange.700) | `color.background.info.subtle` (color.blue.50) | 4,80:1 | ✅ |
-| `color.text.warning` (color.orange.700) | `color.background.success.subtle` (color.green.50) | 4,99:1 | ✅ |
-| `color.text.warning` (color.orange.700) | `color.background.warning.subtle` (color.orange.50) | 4,92:1 | ✅ |
-| `color.text.warning` (color.orange.700) | `color.background.error.subtle` (color.red.50) | 4,77:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.neutral` (color.gray.50) | 6,82:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.neutral.subtle` (color.gray.100) | 6,48:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.neutral.strong` (color.gray.200) | 5,76:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.neutral.hover` (color.gray.100) | 6,48:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.neutral.pressed` (color.gray.200) | 5,76:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.brand.subtle` (color.brand.50) | 6,69:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.info.subtle` (color.blue.50) | 6,55:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.success.subtle` (color.green.50) | 6,81:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.warning.subtle` (color.orange.50) | 6,72:1 | ✅ |
+| `color.text.success` (color.green.800) | `color.background.error.subtle` (color.red.50) | 6,52:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.neutral` (color.gray.50) | 7,05:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.neutral.subtle` (color.gray.100) | 6,70:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.neutral.strong` (color.gray.200) | 5,95:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.neutral.hover` (color.gray.100) | 6,70:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.neutral.pressed` (color.gray.200) | 5,95:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.brand.subtle` (color.brand.50) | 6,91:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.info.subtle` (color.blue.50) | 6,77:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.success.subtle` (color.green.50) | 7,04:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.warning.subtle` (color.orange.50) | 6,94:1 | ✅ |
+| `color.text.warning` (color.orange.800) | `color.background.error.subtle` (color.red.50) | 6,74:1 | ✅ |
 | `color.text.error` (color.red.700) | `color.background.neutral` (color.gray.50) | 6,14:1 | ✅ |
 | `color.text.error` (color.red.700) | `color.background.neutral.subtle` (color.gray.100) | 5,83:1 | ✅ |
 | `color.text.error` (color.red.700) | `color.background.neutral.strong` (color.gray.200) | 5,19:1 | ✅ |
@@ -234,26 +211,26 @@ Los bordes de los controles y el anillo de foco, sobre todos los fondos claros. 
 | `color.border.info` (color.blue.600) | `color.background.success.subtle` (color.green.50) | 5,01:1 | ✅ |
 | `color.border.info` (color.blue.600) | `color.background.warning.subtle` (color.orange.50) | 4,94:1 | ✅ |
 | `color.border.info` (color.blue.600) | `color.background.error.subtle` (color.red.50) | 4,80:1 | ✅ |
-| `color.border.success` (color.green.600) | `color.background.neutral` (color.gray.50) | 3,08:1 | ✅ |
-| `color.border.success` (color.green.600) | `color.background.neutral.subtle` (color.gray.100) | 2,92:1 | ❌ |
-| `color.border.success` (color.green.600) | `color.background.neutral.strong` (color.gray.200) | 2,60:1 | ❌ |
-| `color.border.success` (color.green.600) | `color.background.neutral.hover` (color.gray.100) | 2,92:1 | ❌ |
-| `color.border.success` (color.green.600) | `color.background.neutral.pressed` (color.gray.200) | 2,60:1 | ❌ |
-| `color.border.success` (color.green.600) | `color.background.brand.subtle` (color.brand.50) | 3,02:1 | ✅ |
-| `color.border.success` (color.green.600) | `color.background.info.subtle` (color.blue.50) | 2,96:1 | ❌ |
-| `color.border.success` (color.green.600) | `color.background.success.subtle` (color.green.50) | 3,08:1 | ✅ |
-| `color.border.success` (color.green.600) | `color.background.warning.subtle` (color.orange.50) | 3,03:1 | ✅ |
-| `color.border.success` (color.green.600) | `color.background.error.subtle` (color.red.50) | 2,94:1 | ❌ |
-| `color.border.warning` (color.orange.600) | `color.background.neutral` (color.gray.50) | 3,44:1 | ✅ |
-| `color.border.warning` (color.orange.600) | `color.background.neutral.subtle` (color.gray.100) | 3,27:1 | ✅ |
-| `color.border.warning` (color.orange.600) | `color.background.neutral.strong` (color.gray.200) | 2,91:1 | ❌ |
-| `color.border.warning` (color.orange.600) | `color.background.neutral.hover` (color.gray.100) | 3,27:1 | ✅ |
-| `color.border.warning` (color.orange.600) | `color.background.neutral.pressed` (color.gray.200) | 2,91:1 | ❌ |
-| `color.border.warning` (color.orange.600) | `color.background.brand.subtle` (color.brand.50) | 3,38:1 | ✅ |
-| `color.border.warning` (color.orange.600) | `color.background.info.subtle` (color.blue.50) | 3,31:1 | ✅ |
-| `color.border.warning` (color.orange.600) | `color.background.success.subtle` (color.green.50) | 3,44:1 | ✅ |
-| `color.border.warning` (color.orange.600) | `color.background.warning.subtle` (color.orange.50) | 3,39:1 | ✅ |
-| `color.border.warning` (color.orange.600) | `color.background.error.subtle` (color.red.50) | 3,29:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.neutral` (color.gray.50) | 4,73:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.neutral.subtle` (color.gray.100) | 4,49:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.neutral.strong` (color.gray.200) | 3,99:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.neutral.hover` (color.gray.100) | 4,49:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.neutral.pressed` (color.gray.200) | 3,99:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.brand.subtle` (color.brand.50) | 4,64:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.info.subtle` (color.blue.50) | 4,54:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.success.subtle` (color.green.50) | 4,72:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.warning.subtle` (color.orange.50) | 4,66:1 | ✅ |
+| `color.border.success` (color.green.700) | `color.background.error.subtle` (color.red.50) | 4,52:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.neutral` (color.gray.50) | 5,00:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.neutral.subtle` (color.gray.100) | 4,75:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.neutral.strong` (color.gray.200) | 4,22:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.neutral.hover` (color.gray.100) | 4,75:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.neutral.pressed` (color.gray.200) | 4,22:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.brand.subtle` (color.brand.50) | 4,90:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.info.subtle` (color.blue.50) | 4,80:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.success.subtle` (color.green.50) | 4,99:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.warning.subtle` (color.orange.50) | 4,92:1 | ✅ |
+| `color.border.warning` (color.orange.700) | `color.background.error.subtle` (color.red.50) | 4,77:1 | ✅ |
 | `color.border.error` (color.red.600) | `color.background.neutral` (color.gray.50) | 4,56:1 | ✅ |
 | `color.border.error` (color.red.600) | `color.background.neutral.subtle` (color.gray.100) | 4,33:1 | ✅ |
 | `color.border.error` (color.red.600) | `color.background.neutral.strong` (color.gray.200) | 3,85:1 | ✅ |
@@ -321,26 +298,26 @@ Todo color.icon que no sea inverted, sobre todos los fondos claros. Tipo interfa
 | `color.icon.info` (color.blue.600) | `color.background.success.subtle` (color.green.50) | 5,01:1 | ✅ |
 | `color.icon.info` (color.blue.600) | `color.background.warning.subtle` (color.orange.50) | 4,94:1 | ✅ |
 | `color.icon.info` (color.blue.600) | `color.background.error.subtle` (color.red.50) | 4,80:1 | ✅ |
-| `color.icon.success` (color.green.600) | `color.background.neutral` (color.gray.50) | 3,08:1 | ✅ |
-| `color.icon.success` (color.green.600) | `color.background.neutral.subtle` (color.gray.100) | 2,92:1 | ❌ |
-| `color.icon.success` (color.green.600) | `color.background.neutral.strong` (color.gray.200) | 2,60:1 | ❌ |
-| `color.icon.success` (color.green.600) | `color.background.neutral.hover` (color.gray.100) | 2,92:1 | ❌ |
-| `color.icon.success` (color.green.600) | `color.background.neutral.pressed` (color.gray.200) | 2,60:1 | ❌ |
-| `color.icon.success` (color.green.600) | `color.background.brand.subtle` (color.brand.50) | 3,02:1 | ✅ |
-| `color.icon.success` (color.green.600) | `color.background.info.subtle` (color.blue.50) | 2,96:1 | ❌ |
-| `color.icon.success` (color.green.600) | `color.background.success.subtle` (color.green.50) | 3,08:1 | ✅ |
-| `color.icon.success` (color.green.600) | `color.background.warning.subtle` (color.orange.50) | 3,03:1 | ✅ |
-| `color.icon.success` (color.green.600) | `color.background.error.subtle` (color.red.50) | 2,94:1 | ❌ |
-| `color.icon.warning` (color.orange.600) | `color.background.neutral` (color.gray.50) | 3,44:1 | ✅ |
-| `color.icon.warning` (color.orange.600) | `color.background.neutral.subtle` (color.gray.100) | 3,27:1 | ✅ |
-| `color.icon.warning` (color.orange.600) | `color.background.neutral.strong` (color.gray.200) | 2,91:1 | ❌ |
-| `color.icon.warning` (color.orange.600) | `color.background.neutral.hover` (color.gray.100) | 3,27:1 | ✅ |
-| `color.icon.warning` (color.orange.600) | `color.background.neutral.pressed` (color.gray.200) | 2,91:1 | ❌ |
-| `color.icon.warning` (color.orange.600) | `color.background.brand.subtle` (color.brand.50) | 3,38:1 | ✅ |
-| `color.icon.warning` (color.orange.600) | `color.background.info.subtle` (color.blue.50) | 3,31:1 | ✅ |
-| `color.icon.warning` (color.orange.600) | `color.background.success.subtle` (color.green.50) | 3,44:1 | ✅ |
-| `color.icon.warning` (color.orange.600) | `color.background.warning.subtle` (color.orange.50) | 3,39:1 | ✅ |
-| `color.icon.warning` (color.orange.600) | `color.background.error.subtle` (color.red.50) | 3,29:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.neutral` (color.gray.50) | 4,73:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.neutral.subtle` (color.gray.100) | 4,49:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.neutral.strong` (color.gray.200) | 3,99:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.neutral.hover` (color.gray.100) | 4,49:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.neutral.pressed` (color.gray.200) | 3,99:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.brand.subtle` (color.brand.50) | 4,64:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.info.subtle` (color.blue.50) | 4,54:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.success.subtle` (color.green.50) | 4,72:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.warning.subtle` (color.orange.50) | 4,66:1 | ✅ |
+| `color.icon.success` (color.green.700) | `color.background.error.subtle` (color.red.50) | 4,52:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.neutral` (color.gray.50) | 5,00:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.neutral.subtle` (color.gray.100) | 4,75:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.neutral.strong` (color.gray.200) | 4,22:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.neutral.hover` (color.gray.100) | 4,75:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.neutral.pressed` (color.gray.200) | 4,22:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.brand.subtle` (color.brand.50) | 4,90:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.info.subtle` (color.blue.50) | 4,80:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.success.subtle` (color.green.50) | 4,99:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.warning.subtle` (color.orange.50) | 4,92:1 | ✅ |
+| `color.icon.warning` (color.orange.700) | `color.background.error.subtle` (color.red.50) | 4,77:1 | ✅ |
 | `color.icon.error` (color.red.600) | `color.background.neutral` (color.gray.50) | 4,56:1 | ✅ |
 | `color.icon.error` (color.red.600) | `color.background.neutral.subtle` (color.gray.100) | 4,33:1 | ✅ |
 | `color.icon.error` (color.red.600) | `color.background.neutral.strong` (color.gray.200) | 3,85:1 | ✅ |
