@@ -11,7 +11,10 @@ type ButtonBaseProps = Omit<ComponentProps<'button'>, 'children'> & {
   size?: ButtonSize
   /** Lado en el que aparece el icono. Por defecto, `left`. */
   iconPosition?: 'left' | 'right'
-  /** Muestra un indicador de carga y desactiva el botón. */
+  /**
+   * Muestra un indicador de carga e ignora los clics mientras dura. El botón no se
+   * desactiva: así no pierde el foco del teclado al empezar a cargar.
+   */
   loading?: boolean
   /** Ocupa todo el ancho disponible. */
   fullWidth?: boolean
@@ -99,6 +102,7 @@ export function Button({
   className = '',
   children,
   title,
+  onClick,
   ...props
 }: ButtonProps) {
   const iconOnly = children === undefined || children === null
@@ -110,17 +114,32 @@ export function Button({
     <IconComponent size={iconSize} className={iconColor} aria-hidden />
   ) : null
 
+  // Mientras carga, el botón sigue pudiendo tener el foco (si se desactivara, el
+  // foco se perdería y volvería al principio de la página), pero ignora los clics
+  // y el envío de formularios.
+  const handleClick: typeof onClick = (event) => {
+    if (loading) {
+      event.preventDefault()
+      return
+    }
+    onClick?.(event)
+  }
+
   return (
     <button
       type={type}
-      disabled={disabled || loading}
+      disabled={disabled}
+      aria-disabled={loading || undefined}
       aria-busy={loading || undefined}
+      onClick={handleClick}
       // En el botón con solo icono, la descripción también aparece al pasar el ratón
       title={title ?? (iconOnly ? props['aria-label'] : undefined)}
       className={[
         'group inline-flex shrink-0 items-center justify-center rounded-button-radius transition-colors',
-        'focus-visible:outline-solid focus-visible:outline-button-border-width-focus focus-visible:outline-button-border-focus focus-visible:outline-offset-2',
-        'disabled:cursor-not-allowed disabled:text-button-text-neutral-disabled',
+        // Foco del teclado: anillo doble. Por dentro, de color (ring); por fuera, blanco (outline).
+        'focus-visible:ring-button-border-width-focus focus-visible:ring-button-border-focus',
+        'focus-visible:outline-solid focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-border-width-focus focus-visible:outline-button-border-inverted-focus',
+        'disabled:cursor-not-allowed disabled:text-button-text-neutral-disabled aria-busy:cursor-progress',
         variantClasses[variant],
         iconOnly ? iconOnlySizeClasses[size] : sizeClasses[size],
         fullWidth && !iconOnly ? 'w-full' : '',

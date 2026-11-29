@@ -102,6 +102,7 @@
   --primitive-color-brand-800: oklch(44.3% 0.11 240.79);
   --primitive-color-brand-900: oklch(39.1% 0.09 240.876);
   --primitive-color-brand-950: oklch(29.3% 0.066 243.157);
+  --primitive-color-white: oklch(100% 0 0);
   --primitive-spacing-0: 0px;
   --primitive-spacing-100: 4px;
   --primitive-spacing-150: 6px;
@@ -230,6 +231,7 @@
   --semantic-color-border-warning: var(--primitive-color-orange-700);
   --semantic-color-border-error: var(--primitive-color-red-600);
   --semantic-color-border-focus: var(--primitive-color-brand-600);
+  --semantic-color-border-inverted-focus: var(--primitive-color-white);
   --semantic-typography-font-size-display: var(--primitive-font-size-5xl);
   --semantic-typography-font-size-heading: var(--primitive-font-size-3xl);
   --semantic-typography-font-size-title: var(--primitive-font-size-xl);
@@ -294,6 +296,7 @@
   --component-button-icon-neutral-disabled: var(--semantic-color-icon-neutral-disabled);
   --component-button-border-neutral-strong: var(--semantic-color-border-neutral-strong);
   --component-button-border-focus: var(--semantic-color-border-focus);
+  --component-button-border-inverted-focus: var(--semantic-color-border-inverted-focus);
   --component-button-border-width: var(--semantic-border-width-default);
   --component-button-border-width-focus: var(--semantic-border-width-focus);
   --component-button-radius: var(--semantic-radius-full);
@@ -319,6 +322,7 @@
   --component-input-border-neutral: var(--semantic-color-border-neutral);
   --component-input-border-error: var(--semantic-color-border-error);
   --component-input-border-focus: var(--semantic-color-border-focus);
+  --component-input-border-inverted-focus: var(--semantic-color-border-inverted-focus);
   --component-input-border-width: var(--semantic-border-width-default);
   --component-input-border-width-focus: var(--semantic-border-width-focus);
   --component-input-radius: var(--semantic-radius-md);

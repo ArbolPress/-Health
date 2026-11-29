@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconCalendarEvent, IconPill, IconStethoscope } from '@tabler/icons-react'
 import { Badge } from './Badge'
 import { Button } from './Button'
+import { within } from 'storybook/test'
+import { resetFocus, tabTo } from '../stories/teclado'
 import { Card } from './Card'
 
 const meta = {
@@ -97,5 +99,37 @@ export const SoloCabecera: Story = {
         Próxima
       </Badge>
     ),
+  },
+}
+
+/**
+ * Prueba de teclado. La tarjeta no se puede usar por sí misma, así que el Tab no
+ * se para en ella ni en su etiqueta: va directamente a los botones del pie, en
+ * orden, y en cada uno el foco se ve con el anillo doble.
+ */
+export const Teclado: Story = {
+  decorators: narrow,
+  args: {
+    icon: IconPill,
+    action: (
+      <Badge color="success" size="sm">
+        Activa
+      </Badge>
+    ),
+    footer: (
+      <>
+        <Button size="sm">Ver receta</Button>
+        <Button size="sm" variant="ghost">
+          Recordar
+        </Button>
+      </>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    resetFocus()
+    for (const name of ['Ver receta', 'Recordar']) {
+      await tabTo(canvas.getByRole('button', { name }), 'button')
+    }
   },
 }

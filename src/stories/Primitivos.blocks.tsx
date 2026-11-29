@@ -91,13 +91,14 @@ export function ColorPalettes({ group }: { group: Record<string, unknown> }) {
             {shades.$description && <Value>{shades.$description}</Value>}
           </div>
           <div className="grid grid-cols-6 gap-2 sm:grid-cols-11">
-            {entries(shades).map(([shade, { $value }]) => (
+            {/* Un color suelto, sin escala (por ejemplo, white), se muestra como una sola muestra */}
+            {('$value' in shades ? [['', shades as unknown as Token<ColorValue>] as [string, Token<ColorValue>]] : entries(shades)).map(([shade, { $value }]) => (
               <div key={shade} className="flex flex-col gap-1" title={colorLabel($value)}>
                 <div
                   className="h-12 rounded-md ring-1 ring-black/10 ring-inset"
                   style={{ background: colorToCss($value) }}
                 />
-                <span className="font-mono text-xs font-medium text-gray-900">{shade}</span>
+                <span className="font-mono text-xs font-medium text-gray-900">{shade || family}</span>
                 <Value>{$value.hex}</Value>
               </div>
             ))}

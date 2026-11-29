@@ -294,6 +294,6 @@ Los componentes no leen `tokens.json` directamente. El comando `npm run tokens` 
 
 ## Estado actual
 
-- **`primitive`:** 168 tokens. **Todavía no cumplen la regla de `$description`:** solo 2 la tienen. Se completará en su propia PR.
-- **`semantic`:** 97 tokens. Todos tienen `$description` y solo usan alias a `primitive`.
-- **`component`:** 120 tokens: Button (35), Input (29), Card (26) y Badge (30). Todos tienen `$description` y solo usan alias a `semantic`. Los cuatro componentes ya los usan a través de sus clases de Tailwind.
+- **`primitive`:** 169 tokens. **Todavía no cumplen la regla de `$description`:** solo 3 la tienen. Se completará en su propia PR.
+- **`semantic`:** 98 tokens. Todos tienen `$description` y solo usan alias a `primitive`.
+- **`component`:** 122 tokens: Button (36), Input (30), Card (26) y Badge (30). Todos tienen `$description` y solo usan alias a `semantic`. Los cuatro componentes ya los usan a través de sus clases de Tailwind.
