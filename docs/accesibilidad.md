@@ -32,6 +32,7 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 **Cómo se mide:**
 - **En el navegador:** en Chrome, inspecciona el elemento, pulsa el cuadrado de color en la pestaña de estilos y mira **Contrast ratio**.
 - **En Storybook:** la página **Fundamentos → Semánticos** ya muestra el contraste de cada color de texto, icono y borde sobre su fondo.
+- **En el código:** `npm run contrast` comprueba todas las parejas de colores que salen de las reglas de `tokens/contrast-pairs.json` y escribe el resultado en [`docs/contraste.md`](contraste.md).
 
 **✅ Correcto**
 
