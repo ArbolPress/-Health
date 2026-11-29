@@ -100,7 +100,14 @@ function TailwindPage() {
       </p>
 
       <Section title="Paleta de color">
-        <div className="overflow-x-auto">
+        {/* La paleta puede desbordar a lo ancho: la caja se alcanza con Tab para poder
+            desplazarla con las flechas del teclado, tiene nombre y muestra el foco doble */}
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Paleta de color, se puede desplazar a lo ancho"
+          className="overflow-x-auto rounded-md focus-visible:ring-width-focus focus-visible:ring-border-focus focus-visible:outline-solid focus-visible:outline-width-focus focus-visible:outline-offset-width-focus focus-visible:outline-border-inverted-focus"
+        >
           <div className="min-w-3xl space-y-2">
             <div className="grid grid-cols-[6rem_repeat(11,minmax(0,1fr))] gap-2 text-xs text-gray-500">
               <span />
@@ -117,8 +124,12 @@ function TailwindPage() {
               >
                 <span className="text-sm font-medium">{color}</span>
                 {shades.map((shade) => (
+                  // La muestra es el contenido: una imagen con el nombre del color, para
+                  // que el lector de pantalla diga qué color es (regla 4 de docs/accesibilidad.md)
                   <div
                     key={shade}
+                    role="img"
+                    aria-label={`${color}-${shade}`}
                     title={`${color}-${shade}`}
                     className={`h-10 rounded-md ring-1 ring-black/5 bg-${color}-${shade}`}
                   />
@@ -173,7 +184,8 @@ function TailwindPage() {
         <div className="grid grid-cols-4 gap-6 sm:grid-cols-8">
           {icons.map(({ name, Icon }) => (
             <div key={name} className="flex flex-col items-center gap-2">
-              <Icon size={32} stroke={1.5} />
+              {/* Decorativo: el nombre del icono ya está escrito debajo */}
+              <Icon size={32} stroke={1.5} aria-hidden />
               <span className="text-xs text-gray-600">{name}</span>
             </div>
           ))}

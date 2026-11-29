@@ -3,10 +3,18 @@ import type { Icon } from '@tabler/icons-react'
 
 type CardVariant = 'outlined' | 'elevated' | 'filled'
 type CardPadding = 'sm' | 'md' | 'lg'
+type CardHeadingLevel = 2 | 3 | 4 | 5 | 6
 
 export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
   /** Título de la tarjeta. */
   title?: ReactNode
+  /**
+   * Nivel de encabezado del título, según dónde esté la tarjeta en la página: 2 si
+   * cuelga directamente del título de la pantalla (h1), 3 si está dentro de una
+   * sección con h2, etc. No cambia su tamaño, solo su lugar en el índice que usa el
+   * lector de pantalla. Por defecto, 3.
+   */
+  headingLevel?: CardHeadingLevel
   /** Texto corto debajo del título. */
   description?: ReactNode
   /** Icono de Tabler que se muestra junto al título. */
@@ -37,6 +45,7 @@ const paddingClasses: Record<CardPadding, string> = {
 
 export function Card({
   title,
+  headingLevel = 3,
   description,
   icon: IconComponent,
   action,
@@ -48,6 +57,9 @@ export function Card({
   ...props
 }: CardProps) {
   const hasHeader = title || description || IconComponent || action
+  // El encabezado se elige por su lugar en la página, no por su tamaño (regla 4 de
+  // docs/accesibilidad.md): el aspecto es siempre text-card-title.
+  const Heading = `h${headingLevel}` as const
 
   return (
     <div
@@ -67,7 +79,7 @@ export function Card({
             </span>
           )}
           <div className="min-w-0 flex-1">
-            {title && <h3 className="text-card-title">{title}</h3>}
+            {title && <Heading className="text-card-title">{title}</Heading>}
             {description && (
               <p className="text-card text-card-text-neutral-subtle">{description}</p>
             )}

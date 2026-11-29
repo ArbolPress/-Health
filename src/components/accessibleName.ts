@@ -45,7 +45,7 @@ export function useAccessibleNameCheck(ref: RefObject<HTMLElement | null>, compo
   useEffect(() => {
     if (!import.meta.env.DEV || !ref.current) return
     if (!accessibleName(ref.current)) {
-      console.error(`DSHealth · ${component} sin nombre accesible: un lector de pantalla no sabrá qué es. ${howToFix}`)
+      console.error(`DSHealth · ${component} sin nombre ni texto: un lector de pantalla no sabrá qué es. ${howToFix}`)
     }
   })
 }

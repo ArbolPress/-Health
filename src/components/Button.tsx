@@ -133,6 +133,13 @@ export function Button({
   // Mientras carga, el botón sigue pudiendo tener el foco (si se desactivara, el
   // foco se perdería y volvería al principio de la página), pero ignora los clics
   // y el envío de formularios.
+  // El círculo que gira dice «está cargando», pero está oculto al lector de pantalla
+  // (como todos los iconos del botón). Para que ese significado no se pierda (regla 4
+  // de docs/accesibilidad.md), mientras carga el nombre del botón lo dice: con texto,
+  // se añade «Cargando» oculto a la vista; con solo icono, se añade a su aria-label.
+  const ariaLabel = props['aria-label']
+  const loadingAriaLabel = loading && ariaLabel ? `${ariaLabel}, cargando` : ariaLabel
+
   const handleClick: typeof onClick = (event) => {
     if (loading) {
       event.preventDefault()
@@ -163,6 +170,7 @@ export function Button({
         className,
       ].join(' ')}
       {...props}
+      aria-label={loadingAriaLabel}
     >
       {iconOnly ? (
         icon
@@ -170,6 +178,7 @@ export function Button({
         <>
           {iconPosition === 'left' && icon}
           {children}
+          {loading && <span className="sr-only">Cargando</span>}
           {iconPosition === 'right' && icon}
         </>
       )}

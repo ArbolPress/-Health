@@ -141,6 +141,7 @@ La misma idea se llama igual en todos los componentes. Solo se pueden usar los n
 | Icono (se pasa el icono, no `<Icono />`) | `icon` |
 | Lado del icono | `iconPosition`, con los valores `left` y `right` |
 | Contenido principal del componente | `children` |
+| Nivel de encabezado del título | `headingLevel`, con los valores 2 a 6 (añadido el 29 de noviembre de 2026, en Card) |
 
 Los nombres se documentan en `AGENTS.md` para que los agentes los acierten a la primera.
 

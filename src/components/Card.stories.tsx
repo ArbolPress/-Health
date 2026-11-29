@@ -133,3 +133,21 @@ export const Teclado: Story = {
     }
   },
 }
+
+/**
+ * El nivel del título se elige por el lugar de la tarjeta en la página, no por su
+ * tamaño: el aspecto es siempre el mismo. Aquí las tarjetas están dentro de una
+ * sección con h2, así que su título es h3. Si colgaran directamente del título de la
+ * pantalla (h1), usarían `headingLevel={2}`.
+ */
+export const NivelDeEncabezado: Story = {
+  name: 'Nivel de encabezado',
+  render: (args) => (
+    <section className="flex max-w-sm flex-col gap-4">
+      <h2 className="text-heading">Tus citas</h2>
+      <Card {...args} headingLevel={3} title="Dentista" description="Martes 24 de noviembre, 10:30" icon={IconCalendarEvent} />
+      <Card {...args} headingLevel={3} title="Oftalmólogo" description="Jueves 3 de diciembre, 17:00" icon={IconCalendarEvent} />
+    </section>
+  ),
+  args: { children: undefined },
+}
