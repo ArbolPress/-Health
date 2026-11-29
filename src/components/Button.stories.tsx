@@ -10,6 +10,9 @@ import {
   IconTrash,
   IconX,
 } from '@tabler/icons-react'
+import { useState } from 'react'
+import { expect, userEvent, within } from 'storybook/test'
+import { resetFocus, tabTo } from '../stories/teclado'
 import { Button } from './Button'
 
 const meta = {
@@ -152,4 +155,55 @@ export const SoloIconoEstados: Story = {
       <Button icon={IconDeviceFloppy} aria-label="Guardar" loading />
     </div>
   ),
+}
+
+/** Botón que se pone a cargar 2 segundos al pulsarlo, para probar que no pierde el foco. */
+function GuardarConCarga() {
+  const [loading, setLoading] = useState(false)
+  return (
+    <Button
+      icon={IconDeviceFloppy}
+      loading={loading}
+      onClick={() => {
+        setLoading(true)
+        setTimeout(() => setLoading(false), 2000)
+      }}
+    >
+      Guardar
+    </Button>
+  )
+}
+
+/**
+ * Prueba de teclado. Recorre los botones con Tab y comprueba que el foco llega a
+ * cada uno en orden, que se ve con el anillo doble y que el botón desactivado se
+ * salta. Al final pulsa Enter en «Guardar»: el botón se pone a cargar y no pierde
+ * el foco.
+ */
+export const Teclado: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="primary">Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="danger">Danger</Button>
+      <Button icon={IconPlus} aria-label="Añadir cita" />
+      <Button disabled>Desactivado</Button>
+      <GuardarConCarga />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    resetFocus()
+    for (const name of ['Primary', 'Secondary', 'Ghost', 'Danger', 'Añadir cita']) {
+      const button = canvas.getByRole('button', { name })
+      await tabTo(button, 'button')
+    }
+    // «Desactivado» no recibe el foco: el siguiente Tab llega a «Guardar»
+    const save = canvas.getByRole('button', { name: 'Guardar' })
+    await tabTo(save, 'button')
+    await userEvent.keyboard('{Enter}')
+    await expect(save, 'el botón se pone a cargar').toHaveAttribute('aria-busy', 'true')
+    await expect(save, 'mientras carga, el botón no pierde el foco').toHaveFocus()
+  },
 }

@@ -65,10 +65,11 @@ export function Input({
       <div
         className={[
           'flex items-center gap-input-gap rounded-input-radius border-input-border-width bg-input-background-neutral transition-colors',
-          'focus-within:outline-solid focus-within:outline-input-border-width-focus',
-          error
-            ? 'border-input-border-error focus-within:outline-input-border-error'
-            : 'border-input-border-neutral-strong focus-within:outline-input-border-focus',
+          // Foco: el mismo anillo doble que el botón, también con error. Por dentro,
+          // de color (ring); por fuera, blanco (outline).
+          'focus-within:ring-input-border-width-focus focus-within:ring-input-border-focus',
+          'focus-within:outline-solid focus-within:outline-input-border-width-focus focus-within:outline-offset-input-border-width-focus focus-within:outline-input-border-inverted-focus',
+          error ? 'border-input-border-error' : 'border-input-border-neutral-strong',
           'has-disabled:cursor-not-allowed has-disabled:border-input-border-neutral has-disabled:bg-input-background-neutral-disabled',
           boxSizeClasses[size],
         ].join(' ')}

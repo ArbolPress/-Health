@@ -34,13 +34,22 @@
   },
   "exempt": {
     "$description": "Lo desactivado no necesita contraste mínimo (WCAG 1.4.3 y 1.4.11), así que queda fuera de todas las reglas: los colores que terminan en disabled no se comprueban, y color.background.neutral.disabled no está en ningún grupo.",
-    "match": ["**.disabled"]
+    "match": [
+      "**.disabled"
+    ]
   },
   "rules": [
     {
       "id": "text-on-light",
       "$description": "Todo color.text que no sea inverted, sobre todos los fondos claros.",
-      "foreground": { "match": ["color.text.**"], "exclude": ["**.inverted"] },
+      "foreground": {
+        "match": [
+          "color.text.**"
+        ],
+        "exclude": [
+          "**.inverted"
+        ]
+      },
       "background": "light",
       "kind": "text",
       "min": 4.5
@@ -48,23 +57,54 @@
     {
       "id": "text-inverted-on-strong",
       "$description": "Todo color.text que termine en inverted, sobre todos los fondos fuertes.",
-      "foreground": { "match": ["color.text.**.inverted"] },
+      "foreground": {
+        "match": [
+          "color.text.**.inverted"
+        ]
+      },
       "background": "strong",
       "kind": "text",
       "min": 4.5
     },
     {
       "id": "border-on-light",
-      "$description": "Los bordes de los controles y el anillo de foco, sobre todos los fondos claros. color.border.neutral queda fuera porque es decorativo (tarjetas y separadores).",
-      "foreground": { "match": ["color.border.**"], "exclude": ["color.border.neutral"] },
+      "$description": "Los bordes de los controles y el anillo de foco de color, sobre todos los fondos claros. Quedan fuera color.border.neutral, porque es decorativo, y los bordes inverted, que van sobre los fondos fuertes.",
+      "foreground": {
+        "match": [
+          "color.border.**"
+        ],
+        "exclude": [
+          "color.border.neutral",
+          "**.inverted.**"
+        ]
+      },
       "background": "light",
+      "kind": "ui",
+      "min": 3
+    },
+    {
+      "id": "border-inverted-on-strong",
+      "$description": "Los bordes inverted, como el anillo exterior blanco del foco (color.border.inverted.focus), sobre todos los fondos fuertes. Es lo que hace que el foco se vea sobre un botón de la marca o una zona oscura.",
+      "foreground": {
+        "match": [
+          "color.border.inverted.**"
+        ]
+      },
+      "background": "strong",
       "kind": "ui",
       "min": 3
     },
     {
       "id": "icon-on-light",
       "$description": "Todo color.icon que no sea inverted, sobre todos los fondos claros.",
-      "foreground": { "match": ["color.icon.**"], "exclude": ["**.inverted"] },
+      "foreground": {
+        "match": [
+          "color.icon.**"
+        ],
+        "exclude": [
+          "**.inverted"
+        ]
+      },
       "background": "light",
       "kind": "ui",
       "min": 3
@@ -72,7 +112,11 @@
     {
       "id": "icon-inverted-on-strong",
       "$description": "Todo color.icon que termine en inverted, sobre todos los fondos fuertes.",
-      "foreground": { "match": ["color.icon.**.inverted"] },
+      "foreground": {
+        "match": [
+          "color.icon.**.inverted"
+        ]
+      },
       "background": "strong",
       "kind": "ui",
       "min": 3

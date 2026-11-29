@@ -86,7 +86,9 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 
    Así el anillo pasa de 3:1 sobre cualquier fondo: sobre fondos claros destaca el anillo de color, y sobre fondos oscuros o de color (un botón de la marca, una zona invertida), el blanco.
 
-**Cómo se comprueba:** abre la historia en Storybook, deja el ratón quieto y recórrela solo con el teclado.
+**Cómo se comprueba:**
+- **A mano:** abre la historia en Storybook, deja el ratón quieto y recórrela solo con el teclado.
+- **Con la prueba automática:** cada componente tiene en Storybook una historia «Teclado». Al abrirla, una prueba la recorre con Tab y comprueba que el foco llega a cada parte, en orden, y que se ve con el anillo doble. El resultado aparece en el panel **Interactions**. Las ayudas de estas pruebas están en `src/stories/teclado.ts`.
 
 **✅ Correcto**
 
@@ -95,12 +97,13 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 <Button onClick={guardar}>Guardar</Button>
 ```
 
-```css
-/* Anillo doble: por dentro el color del foco, por fuera blanco */
-.foco-doble:focus-visible {
-  outline: 2px solid var(--semantic-color-border-focus);
-  box-shadow: 0 0 0 4px white;
-}
+```tsx
+// Así lo hacen Button e Input: anillo doble con sus tokens de componente.
+// Por dentro, un anillo de color (ring); por fuera, un contorno blanco (outline)
+// que empieza donde acaba el anillo de color (outline-offset) y tiene su mismo grosor.
+'focus-visible:ring-button-border-width-focus focus-visible:ring-button-border-focus',
+'focus-visible:outline-solid focus-visible:outline-button-border-width-focus',
+'focus-visible:outline-offset-button-border-width-focus focus-visible:outline-button-border-inverted-focus',
 ```
 
 **❌ Incorrecto**
@@ -257,5 +260,4 @@ Estos criterios también forman parte de la accesibilidad, y la mayoría los pid
 
 Lo que los componentes de hoy todavía no cumplen de estas cuatro reglas:
 
-- **Anillo de foco doble (regla 2).** `Button` e `Input` muestran un solo anillo de color (`color.border.focus`). Falta el anillo blanco por fuera, y para eso hace falta un token de blanco, que todavía no existe en los primitivos.
 - **Orden de encabezados (regla 4).** El título de `Card` es siempre un `h3`, esté donde esté. En una pantalla sin `h2` antes, salta un nivel. La pantalla `antes.tsx` tampoco tiene `h1`.

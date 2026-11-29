@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconMail, IconSearch, IconUser } from '@tabler/icons-react'
+import { expect, userEvent, within } from 'storybook/test'
+import { resetFocus, tabTo } from '../stories/teclado'
 import { Input } from './Input'
 
 const meta = {
@@ -72,4 +74,34 @@ export const ConError: Story = {
 /** Desactivado: no se puede escribir en él. */
 export const Desactivado: Story = {
   args: { disabled: true, defaultValue: 'Ana García' },
+}
+
+/**
+ * Prueba de teclado. Recorre los campos con Tab y comprueba que el foco llega a
+ * cada uno en orden, que se ve con el anillo doble (también en el campo con error)
+ * y que el campo desactivado se salta. En el primero escribe un texto.
+ */
+export const Teclado: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <Input label="Nombre" placeholder="Escribe tu nombre" />
+      <Input label="Buscar medicamento" icon={IconSearch} placeholder="Ibuprofeno" />
+      <Input label="Correo electrónico" type="email" defaultValue="ana@" error="Introduce un correo válido" />
+      <Input label="Desactivado" disabled defaultValue="No editable" />
+      <Input label="Teléfono" type="tel" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    resetFocus()
+    // En Input, el anillo se dibuja en la caja que rodea al campo
+    const name = canvas.getByLabelText('Nombre')
+    await tabTo(name, 'input', name.parentElement!)
+    await userEvent.keyboard('Ana')
+    await expect(name, 'se puede escribir con el teclado').toHaveValue('Ana')
+    for (const label of ['Buscar medicamento', 'Correo electrónico', 'Teléfono']) {
+      const field = canvas.getByLabelText(label)
+      await tabTo(field, 'input', field.parentElement!)
+    }
+  },
 }

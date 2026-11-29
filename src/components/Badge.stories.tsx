@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconAlertTriangle, IconCheck, IconClock, IconInfoCircle, IconX } from '@tabler/icons-react'
+import { expect, within } from 'storybook/test'
+import { resetFocus, tabTo } from '../stories/teclado'
 import { Badge } from './Badge'
+import { Button } from './Button'
 
 const meta = {
   title: 'Componentes/Badge',
@@ -79,4 +82,27 @@ export const ConPunto: Story = {
       <Badge {...args} color="danger" dot>Caducada</Badge>
     </div>
   ),
+}
+
+/**
+ * Prueba de teclado. Las etiquetas no se pueden usar, así que el Tab no debe
+ * pararse en ellas: el primer Tab llega directamente al botón que hay después.
+ */
+export const Teclado: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Badge color="info" icon={IconInfoCircle}>Nueva</Badge>
+      <Badge color="success" dot>Activa</Badge>
+      <Badge color="danger">Urgente</Badge>
+      <Button size="sm">Siguiente</Button>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    resetFocus()
+    await tabTo(canvas.getByRole('button', { name: 'Siguiente' }), 'button')
+    for (const badge of canvasElement.querySelectorAll('span.inline-flex')) {
+      await expect(badge, 'la etiqueta no se puede alcanzar con Tab').not.toHaveAttribute('tabindex')
+    }
+  },
 }

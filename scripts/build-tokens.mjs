@@ -106,8 +106,9 @@ function themeEntry(token) {
   const colorParts = isComponent ? local : local[0] === 'color' ? local.slice(1) : null
   if (token.type === 'color' && colorParts) {
     const key = name(colorParts)
+    // Foco: el color va en el anillo interior (ring-…) y el blanco en el contorno exterior (outline-…)
     const isFocus = colorParts[0] === 'border' && colorParts.at(-1) === 'focus'
-    const utility = isFocus ? 'outline' : COLOR_UTILITY[colorParts[0]]
+    const utility = isFocus ? (colorParts.includes('inverted') ? 'outline' : 'ring') : COLOR_UTILITY[colorParts[0]]
     return { themeVar: `--color-${key}`, className: `${utility}-${key}` }
   }
 
@@ -131,12 +132,19 @@ function themeEntry(token) {
     return { themeVar: `--radius-${key}`, className: `rounded-${key}` }
   }
 
-  // Grosor de borde. El del foco es el del contorno (outline), que Tailwind no
-  // tiene como escala, así que se crea con @utility.
+  // Grosor de borde. El del foco se usa en el anillo doble: el anillo de color
+  // (ring-…), la separación del contorno blanco (outline-offset-…) y el grosor de
+  // ese contorno (outline-…). Tailwind no tiene escala para el grosor del
+  // contorno, así que esa clase se crea con @utility.
   if (local[0] === 'border-width') {
     const key = isComponent ? name(local) : `width-${local[1]}`
     if (local.at(-1) === 'focus') {
-      return { utility: `outline-${key}`, property: 'outline-width', className: `outline-${key}` }
+      return {
+        utility: `outline-${key}`,
+        property: 'outline-width',
+        extraTheme: [`--ring-width-${key}`, `--outline-offset-${key}`],
+        className: `ring-${key} outline-offset-${key} outline-${key}`,
+      }
     }
     return { themeVar: `--border-width-${key}`, className: `border-${key}` }
   }
@@ -207,7 +215,8 @@ function buildThemeCss(entries, typography) {
       theme.push('', `  /* ${title} */`)
     }
     if (entry.themeVar) theme.push(`  ${entry.themeVar}: var(${cssVar(token.path)});`)
-    else utilities.push(`@utility ${entry.utility} {\n  ${entry.property}: var(${cssVar(token.path)});\n}`)
+    for (const extra of entry.extraTheme ?? []) theme.push(`  ${extra}: var(${cssVar(token.path)});`)
+    if (entry.utility) utilities.push(`@utility ${entry.utility} {\n  ${entry.property}: var(${cssVar(token.path)});\n}`)
   }
   theme.push('', '  /* Estilos de texto: tamaño, interlineado y peso en una sola clase text-<nombre> */')
   for (const t of typography) {
@@ -254,6 +263,7 @@ function buildDocs(entries, typography) {
     '- **Espaciado:** la clase de la tabla es un ejemplo. El mismo nombre sirve con cualquier utilidad de espaciado: `p-space-md`, `px-space-md`, `gap-space-md`, `m-space-md`…',
     '- **Tipografía:** las tres piezas de un estilo (tamaño, interlineado y peso) se aplican juntas con una sola clase: `text-heading`.',
     '- **Iconos:** su color se aplica con `text-…`, porque los iconos de Tabler usan el color del texto.',
+    '- **Foco del teclado:** es un anillo doble. Por dentro, un anillo de color (`ring-…` con el grosor del foco y el color `border-focus`); por fuera, un contorno blanco (`outline-…` con el color `border-inverted-focus`, separado con `outline-offset-…`). Los grosores de foco tienen por eso tres clases.',
     '- **Primitivos:** no tienen clase. Solo existen como variables CSS (`--primitive-…`), y los usan los semánticos.',
     '',
   ]
@@ -285,9 +295,11 @@ const typography = typographyEntries(themed)
 // Dos tokens no pueden acabar en la misma clase
 const seen = new Map()
 for (const { token, entry } of entries) {
-  const other = seen.get(entry.className)
-  if (other) throw new Error(`La clase ${entry.className} sale de dos tokens: ${other} y ${token.path.join('.')}`)
-  seen.set(entry.className, token.path.join('.'))
+  for (const cls of entry.className.split(' ')) {
+    const other = seen.get(cls)
+    if (other) throw new Error(`La clase ${cls} sale de dos tokens: ${other} y ${token.path.join('.')}`)
+    seen.set(cls, token.path.join('.'))
+  }
 }
 
 const files = {

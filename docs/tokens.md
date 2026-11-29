@@ -7,6 +7,7 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 - **Espaciado:** la clase de la tabla es un ejemplo. El mismo nombre sirve con cualquier utilidad de espaciado: `p-space-md`, `px-space-md`, `gap-space-md`, `m-space-md`…
 - **Tipografía:** las tres piezas de un estilo (tamaño, interlineado y peso) se aplican juntas con una sola clase: `text-heading`.
 - **Iconos:** su color se aplica con `text-…`, porque los iconos de Tabler usan el color del texto.
+- **Foco del teclado:** es un anillo doble. Por dentro, un anillo de color (`ring-…` con el grosor del foco y el color `border-focus`); por fuera, un contorno blanco (`outline-…` con el color `border-inverted-focus`, separado con `outline-offset-…`). Los grosores de foco tienen por eso tres clases.
 - **Primitivos:** no tienen clase. Solo existen como variables CSS (`--primitive-…`), y los usan los semánticos.
 
 ## Semánticos
@@ -69,7 +70,8 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `semantic.color.border.success` | `--semantic-color-border-success` | `border-border-success` |
 | `semantic.color.border.warning` | `--semantic-color-border-warning` | `border-border-warning` |
 | `semantic.color.border.error` | `--semantic-color-border-error` | `border-border-error` |
-| `semantic.color.border.focus` | `--semantic-color-border-focus` | `outline-border-focus` |
+| `semantic.color.border.focus` | `--semantic-color-border-focus` | `ring-border-focus` |
+| `semantic.color.border.inverted.focus` | `--semantic-color-border-inverted-focus` | `outline-border-inverted-focus` |
 | `semantic.typography.font-size.display` | `--semantic-typography-font-size-display` | `text-display` |
 | `semantic.typography.font-size.heading` | `--semantic-typography-font-size-heading` | `text-heading` |
 | `semantic.typography.font-size.title` | `--semantic-typography-font-size-title` | `text-title` |
@@ -106,7 +108,7 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `semantic.radius.full` | `--semantic-radius-full` | `rounded-radius-full` |
 | `semantic.border-width.default` | `--semantic-border-width-default` | `border-width-default` |
 | `semantic.border-width.strong` | `--semantic-border-width-strong` | `border-width-strong` |
-| `semantic.border-width.focus` | `--semantic-border-width-focus` | `outline-width-focus` |
+| `semantic.border-width.focus` | `--semantic-border-width-focus` | `ring-width-focus outline-offset-width-focus outline-width-focus` |
 | `semantic.elevation.sm` | `--semantic-elevation-sm` | `shadow-elevation-sm` |
 | `semantic.elevation.md` | `--semantic-elevation-md` | `shadow-elevation-md` |
 | `semantic.elevation.lg` | `--semantic-elevation-lg` | `shadow-elevation-lg` |
@@ -136,9 +138,10 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `component.button.icon.neutral` | `--component-button-icon-neutral` | `text-button-icon-neutral` |
 | `component.button.icon.neutral.disabled` | `--component-button-icon-neutral-disabled` | `text-button-icon-neutral-disabled` |
 | `component.button.border.neutral.strong` | `--component-button-border-neutral-strong` | `border-button-border-neutral-strong` |
-| `component.button.border.focus` | `--component-button-border-focus` | `outline-button-border-focus` |
+| `component.button.border.focus` | `--component-button-border-focus` | `ring-button-border-focus` |
+| `component.button.border.inverted.focus` | `--component-button-border-inverted-focus` | `outline-button-border-inverted-focus` |
 | `component.button.border-width` | `--component-button-border-width` | `border-button-border-width` |
-| `component.button.border-width.focus` | `--component-button-border-width-focus` | `outline-button-border-width-focus` |
+| `component.button.border-width.focus` | `--component-button-border-width-focus` | `ring-button-border-width-focus outline-offset-button-border-width-focus outline-button-border-width-focus` |
 | `component.button.radius` | `--component-button-radius` | `rounded-button-radius` |
 | `component.button.padding-x` | `--component-button-padding-x` | `px-button-padding-x` |
 | `component.button.padding-x.sm` | `--component-button-padding-x-sm` | `px-button-padding-x-sm` |
@@ -166,9 +169,10 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `component.input.border.neutral.strong` | `--component-input-border-neutral-strong` | `border-input-border-neutral-strong` |
 | `component.input.border.neutral` | `--component-input-border-neutral` | `border-input-border-neutral` |
 | `component.input.border.error` | `--component-input-border-error` | `border-input-border-error` |
-| `component.input.border.focus` | `--component-input-border-focus` | `outline-input-border-focus` |
+| `component.input.border.focus` | `--component-input-border-focus` | `ring-input-border-focus` |
+| `component.input.border.inverted.focus` | `--component-input-border-inverted-focus` | `outline-input-border-inverted-focus` |
 | `component.input.border-width` | `--component-input-border-width` | `border-input-border-width` |
-| `component.input.border-width.focus` | `--component-input-border-width-focus` | `outline-input-border-width-focus` |
+| `component.input.border-width.focus` | `--component-input-border-width-focus` | `ring-input-border-width-focus outline-offset-input-border-width-focus outline-input-border-width-focus` |
 | `component.input.radius` | `--component-input-radius` | `rounded-input-radius` |
 | `component.input.padding-x` | `--component-input-padding-x` | `px-input-padding-x` |
 | `component.input.padding-x.sm` | `--component-input-padding-x-sm` | `px-input-padding-x-sm` |

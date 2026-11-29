@@ -6,13 +6,14 @@ Las parejas salen de las **reglas por grupos** de `tokens/contrast-pairs.json`: 
 
 ## Resumen
 
-**330 parejas: 330 pasan y 0 no pasan.**
+**340 parejas: 340 pasan y 0 no pasan.**
 
 | Regla | Qué comprueba | Tipo | Mínimo | Parejas | Pasan | No pasan |
 | --- | --- | --- | --- | ---: | ---: | ---: |
 | `text-on-light` | Todo color.text que no sea inverted, sobre todos los fondos claros. | texto | 4,5:1 | 70 | 70 | 0 |
 | `text-inverted-on-strong` | Todo color.text que termine en inverted, sobre todos los fondos fuertes. | texto | 4,5:1 | 60 | 60 | 0 |
-| `border-on-light` | Los bordes de los controles y el anillo de foco, sobre todos los fondos claros. color.border.neutral queda fuera porque es decorativo (tarjetas y separadores). | interfaz | 3:1 | 70 | 70 | 0 |
+| `border-on-light` | Los bordes de los controles y el anillo de foco de color, sobre todos los fondos claros. Quedan fuera color.border.neutral, porque es decorativo, y los bordes inverted, que van sobre los fondos fuertes. | interfaz | 3:1 | 70 | 70 | 0 |
+| `border-inverted-on-strong` | Los bordes inverted, como el anillo exterior blanco del foco (color.border.inverted.focus), sobre todos los fondos fuertes. Es lo que hace que el foco se vea sobre un botón de la marca o una zona oscura. | interfaz | 3:1 | 10 | 10 | 0 |
 | `icon-on-light` | Todo color.icon que no sea inverted, sobre todos los fondos claros. | interfaz | 3:1 | 70 | 70 | 0 |
 | `icon-inverted-on-strong` | Todo color.icon que termine en inverted, sobre todos los fondos fuertes. | interfaz | 3:1 | 60 | 60 | 0 |
 
@@ -177,7 +178,7 @@ Todo color.text que termine en inverted, sobre todos los fondos fuertes. Tipo te
 
 ### `border-on-light`
 
-Los bordes de los controles y el anillo de foco, sobre todos los fondos claros. color.border.neutral queda fuera porque es decorativo (tarjetas y separadores). Tipo interfaz, mínimo 3:1.
+Los bordes de los controles y el anillo de foco de color, sobre todos los fondos claros. Quedan fuera color.border.neutral, porque es decorativo, y los bordes inverted, que van sobre los fondos fuertes. Tipo interfaz, mínimo 3:1.
 
 | Color | Fondo | Contraste | ¿Pasa? |
 | --- | --- | ---: | :---: |
@@ -251,6 +252,23 @@ Los bordes de los controles y el anillo de foco, sobre todos los fondos claros. 
 | `color.border.focus` (color.brand.600) | `color.background.success.subtle` (color.green.50) | 3,84:1 | ✅ |
 | `color.border.focus` (color.brand.600) | `color.background.warning.subtle` (color.orange.50) | 3,79:1 | ✅ |
 | `color.border.focus` (color.brand.600) | `color.background.error.subtle` (color.red.50) | 3,68:1 | ✅ |
+
+### `border-inverted-on-strong`
+
+Los bordes inverted, como el anillo exterior blanco del foco (color.border.inverted.focus), sobre todos los fondos fuertes. Es lo que hace que el foco se vea sobre un botón de la marca o una zona oscura. Tipo interfaz, mínimo 3:1.
+
+| Color | Fondo | Contraste | ¿Pasa? |
+| --- | --- | ---: | :---: |
+| `color.border.inverted.focus` (color.white) | `color.background.neutral.inverted` (color.gray.900) | 17,75:1 | ✅ |
+| `color.border.inverted.focus` (color.white) | `color.background.brand` (color.brand.700) | 5,86:1 | ✅ |
+| `color.border.inverted.focus` (color.white) | `color.background.brand.hover` (color.brand.800) | 7,51:1 | ✅ |
+| `color.border.inverted.focus` (color.white) | `color.background.brand.pressed` (color.brand.900) | 9,48:1 | ✅ |
+| `color.border.inverted.focus` (color.white) | `color.background.info` (color.blue.600) | 5,25:1 | ✅ |
+| `color.border.inverted.focus` (color.white) | `color.background.success` (color.green.700) | 4,95:1 | ✅ |
+| `color.border.inverted.focus` (color.white) | `color.background.warning` (color.orange.700) | 5,22:1 | ✅ |
+| `color.border.inverted.focus` (color.white) | `color.background.error` (color.red.700) | 6,42:1 | ✅ |
+| `color.border.inverted.focus` (color.white) | `color.background.error.hover` (color.red.800) | 8,36:1 | ✅ |
+| `color.border.inverted.focus` (color.white) | `color.background.error.pressed` (color.red.900) | 10,03:1 | ✅ |
 
 ### `icon-on-light`
 
