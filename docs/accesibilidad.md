@@ -203,7 +203,15 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
    - **un icono que acompaña a un texto que ya lo dice** lleva `aria-hidden`, como hacen todos los iconos de los componentes de DSHealth;
    - **una imagen decorativa** lleva `alt=""`.
 
-**Cómo se comprueba:** con VoiceOver (Cmd + F5 en Mac), abre el rotor con **Ctrl + Opción + U** y elige **Encabezados**: tienen que salir en orden y tener sentido como índice. Después recorre la pantalla y comprueba que no se lee ningún icono decorativo y que no falta ninguno importante.
+**En DSHealth:**
+- **`Card`** deja elegir el nivel de su título con `headingLevel` (de 2 a 6; por defecto, 3), según dónde esté en la página. Su aspecto no cambia.
+- **Todos los iconos de los componentes son decorativos** (`aria-hidden`), porque siempre acompañan a un texto que ya dice lo mismo. Por eso:
+  - **`Badge` exige texto.** TypeScript no deja usarlo sin él, y, si el texto está vacío, avisa en la consola mientras se desarrolla.
+  - **`Button`, mientras carga, lo dice:** el círculo que gira está oculto, así que el lector oye «Guardar, cargando».
+
+**Cómo se comprueba:**
+- **En Storybook:** el panel **Accessibility** marca los encabezados que se saltan un nivel (`heading-order`).
+- **Escuchándolo:** con VoiceOver (Cmd + F5 en Mac), abre el rotor con **Ctrl + Opción + U** y elige **Encabezados**: tienen que salir en orden y tener sentido como índice. Después recorre la pantalla y comprueba que no se lee ningún icono decorativo y que no falta ninguno importante.
 
 **✅ Correcto**
 
@@ -266,6 +274,7 @@ Estos criterios también forman parte de la accesibilidad, y la mayoría los pid
 
 ## Estado actual
 
-Lo que los componentes de hoy todavía no cumplen de estas cuatro reglas:
+Cómo están hoy los componentes con estas cuatro reglas:
 
-- **Orden de encabezados (regla 4).** El título de `Card` es siempre un `h3`, esté donde esté. En una pantalla sin `h2` antes, salta un nivel. La pantalla `antes.tsx` tampoco tiene `h1`.
+- **Los cuatro componentes cumplen las cuatro reglas** (ver la columna «Accesibilidad» de [`docs/componentes.md`](componentes.md)).
+- **Fuera de los componentes:** la pantalla `src/screens/antes.tsx` no tiene `h1`. Se deja como está a propósito, porque es la foto de «antes de las reglas».

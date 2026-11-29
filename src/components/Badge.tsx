@@ -1,10 +1,16 @@
-import type { ComponentProps } from 'react'
+import { useRef, type ComponentProps, type ReactNode } from 'react'
 import type { Icon } from '@tabler/icons-react'
+import { useAccessibleNameCheck } from './accessibleName'
 
 type BadgeColor = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 type BadgeSize = 'sm' | 'md'
 
-export type BadgeProps = ComponentProps<'span'> & {
+export type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & {
+  /**
+   * Texto de la etiqueta. Es obligatorio: el icono y el punto están ocultos al lector
+   * de pantalla, así que sin texto la etiqueta no diría nada.
+   */
+  children: ReactNode
   /** Color según el significado. Por defecto, `neutral`. */
   color?: BadgeColor
   /** Tamaño de la etiqueta. Por defecto, `md`. */
@@ -57,10 +63,26 @@ export function Badge({
   dot = false,
   className = '',
   children,
+  ref,
   ...props
 }: BadgeProps) {
+  // Mientras se desarrolla, avisa si la etiqueta se queda sin texto (regla 4 de
+  // docs/accesibilidad.md). Ver accessibleName.ts.
+  const badgeRef = useRef<HTMLSpanElement | null>(null)
+  useAccessibleNameCheck(
+    badgeRef,
+    'Badge',
+    'Escribe el texto de la etiqueta: el icono y el punto no los lee el lector de pantalla. <Badge color="success" icon={IconCheck}>Hecho</Badge>.',
+  )
+  const setRef = (node: HTMLSpanElement | null) => {
+    badgeRef.current = node
+    if (typeof ref === 'function') ref(node)
+    else if (ref) ref.current = node
+  }
+
   return (
     <span
+      ref={setRef}
       className={[
         'inline-flex items-center whitespace-nowrap rounded-badge-radius border-badge-border-width',
         colorClasses[color].badge,
