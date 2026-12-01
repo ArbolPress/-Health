@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconMail, IconSearch, IconUser } from '@tabler/icons-react'
 import { expect, userEvent, within } from 'storybook/test'
 import { resetFocus, tabTo } from '../stories/teclado'
-import { Input } from './Input'
+import { Input } from '@/components'
 
 const meta = {
   title: 'Componentes/Input',

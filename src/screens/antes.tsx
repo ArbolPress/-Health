@@ -9,7 +9,7 @@ import {
   IconSend,
   IconZzz,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, Input } from '../components'
+import { Badge, Button, Card, Input } from '@/components'
 
 // Pantalla del asistente de IA, hecha solo con los componentes que existen hoy.
 // Las respuestas son de ejemplo: todavía no hay un asistente de verdad conectado.

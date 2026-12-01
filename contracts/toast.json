@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Toast",
   "file": "src/components/Toast.tsx",
-  "import": "import { Toast } from './components'",
+  "import": "import { Toast } from '@/components'",
   "purpose": "Aviso corto que aparece encima de la pantalla para contar el resultado de algo que acaba de pasar, como «Cita guardada», sin interrumpir lo que se está haciendo.",
   "neverUseFor": [
     "Pedir una confirmación o una decisión: usa Dialog.",

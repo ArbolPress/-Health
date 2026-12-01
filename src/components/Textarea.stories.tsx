@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { resetFocus, tabTo } from '../stories/teclado'
-import { Textarea } from './Textarea'
+import { Textarea } from '@/components'
 
 const meta = {
   title: 'Componentes/Textarea',

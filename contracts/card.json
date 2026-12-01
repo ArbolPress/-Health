@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Card",
   "file": "src/components/Card.tsx",
-  "import": "import { Card } from './components'",
+  "import": "import { Card } from '@/components'",
   "purpose": "Tarjeta que agrupa información relacionada, como una receta, una cita o un análisis, con una cabecera opcional, contenido y un pie con acciones.",
   "neverUseFor": [
     "Hacer clicable toda la tarjeta: no se puede usar con el teclado como un botón; pon las acciones en su pie con Button.",

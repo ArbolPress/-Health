@@ -16,6 +16,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Alias: @ es la carpeta src (los componentes se importan con @/components) */
+    "paths": { "@/*": ["./src/*"] },
+
     /* Revisiones */
     "strict": true,
     "noUnusedLocals": true,

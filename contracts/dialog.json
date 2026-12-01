@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Dialog",
   "file": "src/components/Dialog.tsx",
-  "import": "import { Dialog } from './components'",
+  "import": "import { Dialog } from '@/components'",
   "purpose": "Ventana que se abre encima de la pantalla para pedir una confirmación o una tarea corta, como confirmar que se borra una cita. Mientras está abierta, el resto de la pantalla no se puede usar.",
   "neverUseFor": [
     "Avisar de que algo ha ido bien o mal sin pedir nada: usa Toast.",

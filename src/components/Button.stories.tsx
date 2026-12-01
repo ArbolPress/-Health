@@ -13,7 +13,7 @@ import {
 import { useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 import { resetFocus, tabTo } from '../stories/teclado'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 const meta = {
   title: 'Componentes/Button',
