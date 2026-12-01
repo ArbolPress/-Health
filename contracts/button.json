@@ -271,12 +271,52 @@
     ]
   },
   "guidelines": {
-    "do": [],
-    "dont": [],
-    "combinations": []
+    "do": [
+      "Un solo botón primary por grupo de acciones: la acción principal. El resto, secondary o ghost.",
+      "variant=\"error\" solo para acciones que borran algo o no se pueden deshacer.",
+      "Dentro de un formulario, el botón que lo envía lleva type=\"submit\": por defecto es type=\"button\" y no lo envía (docs/audit.md, sección 4).",
+      "Mientras una acción termina, usa isLoading en el mismo botón, en lugar de un indicador de espera aparte (docs/audit.md, 5.2).",
+      "En un botón con solo icono, el aria-label dice la acción («Borrar cita»), no el icono («Papelera»)."
+    ],
+    "dont": [
+      "No pongas dos botones primary en el mismo grupo de acciones.",
+      "No uses variant=\"error\" para llamar la atención sobre algo importante que no borra nada.",
+      "No copies los colores del botón en algo que no se puede pulsar, como una burbuja de mensaje (docs/audit.md, 5.2).",
+      "No desactives el botón mientras carga: usa isLoading, que no pierde el foco del teclado."
+    ],
+    "combinations": [
+      {
+        "with": "Dialog",
+        "how": "En el footer: Cancelar (secondary) y, a su derecha, la acción principal (primary, o error si borra)."
+      },
+      {
+        "with": "Card",
+        "how": "En el footer de la tarjeta, botones size=\"sm\", con un solo primary."
+      },
+      {
+        "with": "Toast",
+        "how": "En actions, un botón size=\"sm\" secondary o ghost, como «Deshacer»."
+      }
+    ]
   },
   "content": {
-    "rules": [],
-    "examples": []
+    "rules": [
+      "Empieza por un verbo que diga qué pasa: Guardar, Pedir cita, Borrar.",
+      "Una a tres palabras, sin punto final y con mayúscula solo en la primera letra.",
+      "Evita «Aceptar» u «OK» cuando se puede decir la acción."
+    ],
+    "maxLength": 24,
+    "examples": [
+      {
+        "correct": "Pedir cita",
+        "incorrect": "Haz clic aquí para pedir una cita",
+        "why": "Corto y con el verbo delante."
+      },
+      {
+        "correct": "Borrar cita",
+        "incorrect": "Aceptar",
+        "why": "«Aceptar» no dice qué va a pasar."
+      }
+    ]
   }
 }

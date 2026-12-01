@@ -294,12 +294,41 @@
     ]
   },
   "guidelines": {
-    "do": [],
-    "dont": [],
-    "combinations": []
+    "do": [
+      "El label dice qué hay que escribir y está siempre a la vista.",
+      "Ajusta rows a lo que se espera escribir: 2 o 3 para un motivo, 4 o más para unas notas.",
+      "Marca el error con invalid y explícalo con errorMessage, diciendo cómo arreglarlo.",
+      "Usa description para decir quién lo va a leer o para qué se usa."
+    ],
+    "dont": [
+      "No uses Textarea para un dato de una línea, como un nombre o un teléfono: usa Input.",
+      "No uses el placeholder como título: desaparece al escribir.",
+      "No intentes cambiar el aspecto del campo con className: va al contenedor y solo sirve para maquetarlo."
+    ],
+    "combinations": [
+      {
+        "with": "Dialog",
+        "how": "Dentro del diálogo para escribir una nota; el botón que la guarda va en el footer."
+      },
+      {
+        "with": "Button",
+        "how": "El botón que envía el formulario va debajo, con type=\"submit\"."
+      }
+    ]
   },
   "content": {
-    "rules": [],
-    "examples": []
+    "rules": [
+      "label: un sustantivo corto, sin dos puntos: Notas de la consulta.",
+      "placeholder: un ejemplo de lo que se puede escribir, no una instrucción.",
+      "errorMessage: di qué falla y cómo arreglarlo."
+    ],
+    "maxLength": 32,
+    "examples": [
+      {
+        "correct": "Motivo de la cita",
+        "incorrect": "Escribe aquí el motivo de tu cita:",
+        "why": "El título nombra el dato; no da instrucciones."
+      }
+    ]
   }
 }
