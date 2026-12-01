@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -19,5 +20,12 @@ export default defineConfig({
   preview: {
     port: 3000,
     strictPort: true,
+  },
+  // Tests de lógica de los componentes (npm test): src/components/*.test.tsx.
+  // Se ejecutan en happy-dom, un navegador simulado que entiende <dialog>.
+  test: {
+    environment: 'happy-dom',
+    include: ['src/**/*.test.{ts,tsx}'],
+    setupFiles: ['./src/test/setup.ts'],
   },
 })

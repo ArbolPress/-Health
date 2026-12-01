@@ -24,6 +24,7 @@ DSHealth reúne las piezas con las que se construye la interfaz de Health: funda
 - **Explica los cambios sin jerga:** di qué has cambiado y por qué con palabras sencillas, para que cualquiera lo entienda aunque no programe.
 - **Si cambias `package.json`, actualiza `package-lock.json` en la misma PR**, para que los dos archivos vayan siempre a la par.
 - **Importa los componentes siempre desde `@/components`** (`import { Button, type ButtonProps } from '@/components'`), nunca con rutas como `./Button` o `../components`. El alias `@` es la carpeta `src`, y está configurado en Vite, TypeScript y Storybook. Cada componente nuevo se exporta, con su tipo de props, en `src/components/index.ts`.
+- **Cada componente tiene un test de lógica** junto a él, con su mismo nombre (`src/components/Button.test.tsx`), que prueba lo que hace cada prop y cada estado de su contrato. `npm test` los ejecuta todos y tiene que pasar antes de abrir la PR.
 - **Nombres de las props:** usa solo los del [mapa de props](docs/prop-map.md) (`variant`, `size`, `isLoading`, `iconStart`, `heading`…) o atributos de HTML, nunca los prohibidos. Si una prop nueva necesita un nombre que no está, elige el que un agente usaría por defecto y añádelo al mapa en la misma PR ([ADR-002](docs/adr/002-api.md)).
 
 ## Decisiones
