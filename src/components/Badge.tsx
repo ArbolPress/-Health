@@ -95,7 +95,10 @@ export function Badge({
       {...props}
     >
       {IconStart ? (
-        <IconStart size={size === 'sm' ? 12 : 14} className={variantClasses[variant].icon} aria-hidden />
+        <IconStart
+          aria-hidden
+          className={[size === 'sm' ? 'size-badge-icon-size-sm' : 'size-badge-icon-size', variantClasses[variant].icon].join(' ')}
+        />
       ) : (
         dot && (
           <span

@@ -257,7 +257,11 @@
     "component.input.line-height.label",
     "component.input.line-height.message",
     "component.input.font-weight",
-    "component.input.font-weight.label"
+    "component.input.font-weight.label",
+    "component.input.icon-size",
+    "component.input.icon-size.sm",
+    "component.input.icon-size.lg",
+    "component.input.icon-size.message"
   ],
   "a11y": {
     "role": "textbox",
@@ -299,14 +303,6 @@
       "Cualquier color, radio, espacio o tipografía distintos de sus tokens."
     ]
   },
-  "exceptions": [
-    {
-      "rule": "ADR-001, principio 1 (todo valor visual sale de un token)",
-      "detail": "El tamaño de los iconos va escrito como número (16, 18 y 20 px según el tamaño, y 16 px el del error).",
-      "reason": "No existe ningún token de tamaño de icono.",
-      "until": "Hasta que el ADR-004, Fundamentos, defina una escala de tamaños de icono."
-    }
-  ],
   "guidelines": {
     "do": [],
     "dont": [],

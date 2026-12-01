@@ -223,7 +223,10 @@
     "component.button.font-size.lg",
     "component.button.line-height",
     "component.button.line-height.lg",
-    "component.button.font-weight"
+    "component.button.font-weight",
+    "component.button.icon-size",
+    "component.button.icon-size.sm",
+    "component.button.icon-size.lg"
   ],
   "a11y": {
     "role": "button",
@@ -267,14 +270,6 @@
       "Un comportamiento nuevo, como un botón que abre un menú."
     ]
   },
-  "exceptions": [
-    {
-      "rule": "ADR-001, principio 1 (todo valor visual sale de un token)",
-      "detail": "El tamaño de los iconos va escrito como número (16, 18 y 20 px según el tamaño).",
-      "reason": "No existe ningún token de tamaño de icono.",
-      "until": "Hasta que el ADR-004, Fundamentos, defina una escala de tamaños de icono."
-    }
-  ],
   "guidelines": {
     "do": [],
     "dont": [],

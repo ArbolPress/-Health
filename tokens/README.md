@@ -63,7 +63,7 @@ Un **alias** es un token cuyo valor no es un valor, sino el nombre de otro token
 
 | Parte | Qué es | Ejemplos |
 | --- | --- | --- |
-| `category` | Tipo de valor | `color`, `spacing`, `radius`, `border-width`, `font-size`, `font-weight`, `line-height`, `shadow`, `breakpoint` |
+| `category` | Tipo de valor | `color`, `spacing`, `icon-size`, `radius`, `border-width`, `font-size`, `font-weight`, `line-height`, `shadow`, `breakpoint` |
 | `scale` | La familia, si la hay | `blue`, `gray`, `brand`, `offset`, `blur` |
 | `step` | El paso de la escala | `500`, `050`, `full`, `base` |
 
@@ -120,11 +120,13 @@ Ejemplos:
 | --- | --- | --- |
 | Tipografía | `typography.[pieza].[estilo]` | Piezas: `font-size`, `line-height` y `font-weight`. Estilos: `display`, `heading`, `title`, `body`, `label` y `caption`. Cada estilo tiene sus tres piezas. |
 | Espaciado | `space.[talla]` | `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl` y `4xl` |
+| Tamaño de icono | `icon-size.[talla]` | `xs`, `sm`, `md`, `lg`, `xl` y `2xl` (de 12 a 22 px) |
 | Radio | `radius.[talla]` | `none`, `sm`, `md`, `lg`, `xl` y `full` |
 | Grosor de borde | `border-width.[uso]` | `default`, `strong` y `focus` |
 | Sombra | `elevation.[talla]` | `sm`, `md` y `lg` |
 
 - **El interlineado (`typography.line-height`) es siempre un alias** a la escala `primitive.line-height`, nunca una proporción como `1.5`.
+- **Los tamaños de icono adelantan una parte del ADR-004, Fundamentos.** Recogen los tamaños que ya usaban los componentes, para que ninguno vaya escrito como número. El ADR-004 podrá revisar la escala.
 - **No hay tokens de maquetación** (anchos de página, columnas…). Los anchos de pantalla solo existen como primitivos (`primitive.breakpoint`).
 
 ### El resto de tokens de componente: `[component].[property].[part|size]`
@@ -133,7 +135,7 @@ Para lo que no es color, el nombre dice **qué propiedad** del componente es y, 
 
 | Parte del nombre | Valores |
 | --- | --- |
-| `property` | `padding`, `padding-x`, `gap`, `radius`, `border-width`, `font-size`, `line-height`, `font-weight` y `elevation` |
+| `property` | `padding`, `padding-x`, `gap`, `icon-size`, `radius`, `border-width`, `font-size`, `line-height`, `font-weight` y `elevation` |
 | `part` | Una parte con nombre del componente: `label`, `message`, `title`, `icon`, `header`, `footer`, `focus`… |
 | `size` | `sm` o `lg`, cuando el valor cambia con el tamaño del componente |
 

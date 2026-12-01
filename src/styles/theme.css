@@ -76,6 +76,12 @@
   --spacing-space-2xl: var(--semantic-space-2xl);
   --spacing-space-3xl: var(--semantic-space-3xl);
   --spacing-space-4xl: var(--semantic-space-4xl);
+  --spacing-icon-size-xs: var(--semantic-icon-size-xs);
+  --spacing-icon-size-sm: var(--semantic-icon-size-sm);
+  --spacing-icon-size-md: var(--semantic-icon-size-md);
+  --spacing-icon-size-lg: var(--semantic-icon-size-lg);
+  --spacing-icon-size-xl: var(--semantic-icon-size-xl);
+  --spacing-icon-size-2xl: var(--semantic-icon-size-2xl);
   --radius-radius-none: var(--semantic-radius-none);
   --radius-radius-sm: var(--semantic-radius-sm);
   --radius-radius-md: var(--semantic-radius-md);
@@ -123,6 +129,9 @@
   --spacing-button-padding-x-lg: var(--component-button-padding-x-lg);
   --spacing-button-gap: var(--component-button-gap);
   --spacing-button-gap-sm: var(--component-button-gap-sm);
+  --spacing-button-icon-size: var(--component-button-icon-size);
+  --spacing-button-icon-size-sm: var(--component-button-icon-size-sm);
+  --spacing-button-icon-size-lg: var(--component-button-icon-size-lg);
 
   /* Componente: input */
   --color-input-background-neutral: var(--component-input-background-neutral);
@@ -146,6 +155,10 @@
   --spacing-input-padding-x-sm: var(--component-input-padding-x-sm);
   --spacing-input-padding-x-lg: var(--component-input-padding-x-lg);
   --spacing-input-gap: var(--component-input-gap);
+  --spacing-input-icon-size: var(--component-input-icon-size);
+  --spacing-input-icon-size-sm: var(--component-input-icon-size-sm);
+  --spacing-input-icon-size-lg: var(--component-input-icon-size-lg);
+  --spacing-input-icon-size-message: var(--component-input-icon-size-message);
 
   /* Componente: card */
   --color-card-background-neutral: var(--component-card-background-neutral);
@@ -168,6 +181,7 @@
   --spacing-card-gap-lg: var(--component-card-gap-lg);
   --spacing-card-gap-header: var(--component-card-gap-header);
   --spacing-card-gap-footer: var(--component-card-gap-footer);
+  --spacing-card-icon-size: var(--component-card-icon-size);
 
   /* Componente: badge */
   --color-badge-background-neutral-subtle: var(--component-badge-background-neutral-subtle);
@@ -195,6 +209,8 @@
   --spacing-badge-padding-x: var(--component-badge-padding-x);
   --spacing-badge-padding-x-sm: var(--component-badge-padding-x-sm);
   --spacing-badge-gap: var(--component-badge-gap);
+  --spacing-badge-icon-size: var(--component-badge-icon-size);
+  --spacing-badge-icon-size-sm: var(--component-badge-icon-size-sm);
 
   /* Estilos de texto: tamaño, interlineado y peso en una sola clase text-<nombre> */
   --text-display: var(--semantic-typography-font-size-display);

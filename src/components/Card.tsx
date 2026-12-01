@@ -22,7 +22,7 @@ export type CardProps = ComponentProps<'div'> & {
   /** Icono de Tabler delante del título. */
   iconStart?: Icon
   /** Contenido de la parte derecha de la cabecera (por ejemplo, un Badge). */
-  action?: ReactNode
+  actions?: ReactNode
   /** Contenido de la parte de abajo (por ejemplo, botones). */
   footer?: ReactNode
   /**
@@ -53,7 +53,7 @@ export function Card({
   headingLevel = 3,
   description,
   iconStart: IconStart,
-  action,
+  actions,
   footer,
   variant = 'outlined',
   size = 'md',
@@ -61,7 +61,7 @@ export function Card({
   children,
   ...props
 }: CardProps) {
-  const hasHeader = heading || description || IconStart || action
+  const hasHeader = heading || description || IconStart || actions
   // El encabezado se elige por su lugar en la página, no por su tamaño (regla 4 de
   // docs/accesibilidad.md): el aspecto es siempre text-card-title.
   const Heading = `h${headingLevel}` as const
@@ -80,7 +80,7 @@ export function Card({
         <div className="flex items-start gap-card-gap-header">
           {IconStart && (
             <span className="flex size-10 shrink-0 items-center justify-center rounded-card-radius-icon bg-card-background-brand-subtle text-card-icon-brand">
-              <IconStart size={22} aria-hidden />
+              <IconStart aria-hidden className="size-card-icon-size" />
             </span>
           )}
           <div className="min-w-0 flex-1">
@@ -89,7 +89,7 @@ export function Card({
               <p className="text-card text-card-text-neutral-subtle">{description}</p>
             )}
           </div>
-          {action && <div className="shrink-0">{action}</div>}
+          {actions && <div className="shrink-0">{actions}</div>}
         </div>
       )}
 

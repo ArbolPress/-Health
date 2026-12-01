@@ -23,6 +23,6 @@ Este archivo es la fuente: Storybook lo muestra en la página **Status**, pero n
 - **Contrato:** el componente tiene su contrato en `contracts/`, que cumple [`contracts/contract.schema.json`](../contracts/contract.schema.json) y cuyos tokens existen todos en `tokens/tokens.json`. El contrato dice qué es, cuándo usarlo y cuándo no, sus props, estados, partes, tokens, accesibilidad y qué se puede cambiar.
 - **Teclado:** el componente cumple la regla 2 de [`docs/accesibilidad.md`](accesibilidad.md) y tiene una historia «Teclado» con una prueba automática. La prueba lo recorre con Tab y comprueba que el foco llega a cada parte, en orden, y que se ve con el anillo doble: de color por dentro y blanco por fuera.
 
-**Excepciones conocidas**, porque todavía no hay un token para ellas:
-- **Tamaño de los iconos.** Va escrito como número (`size={18}`).
-- **Alto de los componentes y tamaño de sus cuadros** (`h-10`, `size-10`). Según el principio 2 del ADR-001, son clases de maquetación.
+**Sin token, pero permitido:** el alto de los componentes y el tamaño de sus cuadros (`h-10`, `size-10`). Según el principio 2 del ADR-001, son clases de maquetación.
+
+**Tamaño de los iconos:** sale de los tokens `icon-size` (por ejemplo, `size-button-icon-size`). Ya no va escrito como número.

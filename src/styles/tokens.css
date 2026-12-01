@@ -118,6 +118,12 @@
   --primitive-spacing-2000: 80px;
   --primitive-spacing-2400: 96px;
   --primitive-spacing-050: 2px;
+  --primitive-icon-size-300: 12px;
+  --primitive-icon-size-350: 14px;
+  --primitive-icon-size-400: 16px;
+  --primitive-icon-size-450: 18px;
+  --primitive-icon-size-500: 20px;
+  --primitive-icon-size-550: 22px;
   --primitive-radius-0: 0px;
   --primitive-radius-100: 4px;
   --primitive-radius-150: 6px;
@@ -260,6 +266,12 @@
   --semantic-space-2xl: var(--primitive-spacing-800);
   --semantic-space-3xl: var(--primitive-spacing-1200);
   --semantic-space-4xl: var(--primitive-spacing-1600);
+  --semantic-icon-size-xs: var(--primitive-icon-size-300);
+  --semantic-icon-size-sm: var(--primitive-icon-size-350);
+  --semantic-icon-size-md: var(--primitive-icon-size-400);
+  --semantic-icon-size-lg: var(--primitive-icon-size-450);
+  --semantic-icon-size-xl: var(--primitive-icon-size-500);
+  --semantic-icon-size-2xl: var(--primitive-icon-size-550);
   --semantic-radius-none: var(--primitive-radius-0);
   --semantic-radius-sm: var(--primitive-radius-100);
   --semantic-radius-md: var(--primitive-radius-200);
@@ -310,6 +322,9 @@
   --component-button-line-height: var(--semantic-typography-line-height-label);
   --component-button-line-height-lg: var(--semantic-typography-line-height-body);
   --component-button-font-weight: var(--semantic-typography-font-weight-label);
+  --component-button-icon-size: var(--semantic-icon-size-lg);
+  --component-button-icon-size-sm: var(--semantic-icon-size-md);
+  --component-button-icon-size-lg: var(--semantic-icon-size-xl);
   --component-input-background-neutral: var(--semantic-color-background-neutral);
   --component-input-background-neutral-disabled: var(--semantic-color-background-neutral-disabled);
   --component-input-text-neutral: var(--semantic-color-text-neutral);
@@ -340,6 +355,10 @@
   --component-input-line-height-message: var(--semantic-typography-line-height-label);
   --component-input-font-weight: var(--semantic-typography-font-weight-body);
   --component-input-font-weight-label: var(--semantic-typography-font-weight-label);
+  --component-input-icon-size: var(--semantic-icon-size-lg);
+  --component-input-icon-size-sm: var(--semantic-icon-size-md);
+  --component-input-icon-size-lg: var(--semantic-icon-size-xl);
+  --component-input-icon-size-message: var(--semantic-icon-size-md);
   --component-card-background-neutral: var(--semantic-color-background-neutral);
   --component-card-background-neutral-subtle: var(--semantic-color-background-neutral-subtle);
   --component-card-background-brand-subtle: var(--semantic-color-background-brand-subtle);
@@ -366,6 +385,7 @@
   --component-card-line-height: var(--semantic-typography-line-height-label);
   --component-card-font-weight-title: var(--semantic-typography-font-weight-title);
   --component-card-font-weight: var(--semantic-typography-font-weight-body);
+  --component-card-icon-size: var(--semantic-icon-size-2xl);
   --component-badge-background-neutral-subtle: var(--semantic-color-background-neutral-subtle);
   --component-badge-background-info-subtle: var(--semantic-color-background-info-subtle);
   --component-badge-background-success-subtle: var(--semantic-color-background-success-subtle);
@@ -396,4 +416,6 @@
   --component-badge-line-height: var(--semantic-typography-line-height-label);
   --component-badge-line-height-sm: var(--semantic-typography-line-height-caption);
   --component-badge-font-weight: var(--semantic-typography-font-weight-label);
+  --component-badge-icon-size: var(--semantic-icon-size-sm);
+  --component-badge-icon-size-sm: var(--semantic-icon-size-xs);
 }

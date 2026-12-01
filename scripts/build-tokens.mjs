@@ -90,6 +90,7 @@ function toCss(value, type) {
 //   semantic.typography.*.heading     →  text-heading
 //   semantic.space.md                 →  p-space-md (y cualquier utilidad de espaciado)
 //   component.button.padding-x        →  px-button-padding-x
+//   component.button.icon-size        →  size-button-icon-size
 
 const COLOR_UTILITY = { background: 'bg', text: 'text', icon: 'text', border: 'border' }
 const SPACING_UTILITY = { padding: 'p', 'padding-x': 'px', gap: 'gap' }
@@ -124,6 +125,14 @@ function themeEntry(token) {
     const key = name(local)
     const utility = local[0] === 'padding' && local[1] === 'footer' ? 'pt' : SPACING_UTILITY[local[0]]
     return { themeVar: `--spacing-${key}`, className: `${utility}-${key}` }
+  }
+
+  // Tamaño de icono: la clase size-… da a la vez el ancho y el alto del icono
+  //   semantic.icon-size.md        →  size-icon-size-md
+  //   component.button.icon-size   →  size-button-icon-size
+  if (local[0] === 'icon-size') {
+    const key = name(local)
+    return { themeVar: `--spacing-${key}`, className: `size-${key}` }
   }
 
   // Radio
