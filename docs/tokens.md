@@ -100,6 +100,12 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `semantic.space.2xl` | `--semantic-space-2xl` | `p-space-2xl` |
 | `semantic.space.3xl` | `--semantic-space-3xl` | `p-space-3xl` |
 | `semantic.space.4xl` | `--semantic-space-4xl` | `p-space-4xl` |
+| `semantic.icon-size.xs` | `--semantic-icon-size-xs` | `size-icon-size-xs` |
+| `semantic.icon-size.sm` | `--semantic-icon-size-sm` | `size-icon-size-sm` |
+| `semantic.icon-size.md` | `--semantic-icon-size-md` | `size-icon-size-md` |
+| `semantic.icon-size.lg` | `--semantic-icon-size-lg` | `size-icon-size-lg` |
+| `semantic.icon-size.xl` | `--semantic-icon-size-xl` | `size-icon-size-xl` |
+| `semantic.icon-size.2xl` | `--semantic-icon-size-2xl` | `size-icon-size-2xl` |
 | `semantic.radius.none` | `--semantic-radius-none` | `rounded-radius-none` |
 | `semantic.radius.sm` | `--semantic-radius-sm` | `rounded-radius-sm` |
 | `semantic.radius.md` | `--semantic-radius-md` | `rounded-radius-md` |
@@ -153,6 +159,9 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `component.button.line-height` | `--component-button-line-height` | `text-button` |
 | `component.button.line-height.lg` | `--component-button-line-height-lg` | `text-button-lg` |
 | `component.button.font-weight` | `--component-button-font-weight` | `text-button` |
+| `component.button.icon-size` | `--component-button-icon-size` | `size-button-icon-size` |
+| `component.button.icon-size.sm` | `--component-button-icon-size-sm` | `size-button-icon-size-sm` |
+| `component.button.icon-size.lg` | `--component-button-icon-size-lg` | `size-button-icon-size-lg` |
 
 ## Componente: input
 
@@ -188,6 +197,10 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `component.input.line-height.message` | `--component-input-line-height-message` | `text-input-message` |
 | `component.input.font-weight` | `--component-input-font-weight` | `text-input` |
 | `component.input.font-weight.label` | `--component-input-font-weight-label` | `text-input-label` |
+| `component.input.icon-size` | `--component-input-icon-size` | `size-input-icon-size` |
+| `component.input.icon-size.sm` | `--component-input-icon-size-sm` | `size-input-icon-size-sm` |
+| `component.input.icon-size.lg` | `--component-input-icon-size-lg` | `size-input-icon-size-lg` |
+| `component.input.icon-size.message` | `--component-input-icon-size-message` | `size-input-icon-size-message` |
 
 ## Componente: card
 
@@ -219,6 +232,7 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `component.card.line-height` | `--component-card-line-height` | `text-card` |
 | `component.card.font-weight.title` | `--component-card-font-weight-title` | `text-card-title` |
 | `component.card.font-weight` | `--component-card-font-weight` | `text-card` |
+| `component.card.icon-size` | `--component-card-icon-size` | `size-card-icon-size` |
 
 ## Componente: badge
 
@@ -254,3 +268,5 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `component.badge.line-height` | `--component-badge-line-height` | `text-badge` |
 | `component.badge.line-height.sm` | `--component-badge-line-height-sm` | `text-badge-sm` |
 | `component.badge.font-weight` | `--component-badge-font-weight` | `text-badge` |
+| `component.badge.icon-size` | `--component-badge-icon-size` | `size-badge-icon-size` |
+| `component.badge.icon-size.sm` | `--component-badge-icon-size-sm` | `size-badge-icon-size-sm` |

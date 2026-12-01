@@ -24,6 +24,10 @@ Los nombres de las props y de sus valores en DSHealth: cuál se usa y cuáles no
 | `children` | `content`, `text`, `body`, `label` (en un botón) | El contenido principal: el texto de un botón o de una etiqueta, o lo que va dentro de una tarjeta. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft`, `icon` (con un lado aparte) | El icono **delante** del texto. Se pasa el icono, no `<Icono />`. En un botón con solo icono, el icono va en `iconStart` y su nombre, en `aria-label`. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight` | El icono **detrás** del texto. |
+| `actions` | `action`, `extra`, `headerAction`, `headerActions`, `toolbar` | El hueco para uno o varios controles en la cabecera de un componente, como un botón o una etiqueta a la derecha del título de una tarjeta. Es contenido, no un evento: lo que pasa al pulsar es `onClick`. |
+| `footer` | `footerContent`, `bottom`, `actionsFooter` | El contenido de la parte de abajo de un componente, separado del resto, por ejemplo los botones de una tarjeta. |
+| `fullWidth` | `block`, `fluid`, `isFullWidth`, `wide`, `stretch` | `true` si el componente ocupa todo el ancho disponible. |
+| `dot` | `showDot`, `hasDot`, `withDot`, `indicator` | `true` para mostrar un punto de color delante del texto, por ejemplo en una etiqueta de estado. |
 
 **Por qué «start» y «end», y no «left» y «right»:** en los idiomas que se escriben de derecha a izquierda, como el árabe, lo que va «delante» del texto queda a la derecha. `iconStart` e `iconEnd` siguen siendo correctos en los dos sentidos; `left` y `right`, no.
 

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { IconHeartbeat } from '@tabler/icons-react'
 
 // Piezas visuales de la página «Fundamentos/Primitivos» de Storybook.
 // No contienen valores propios: todo lo que enseñan llega de tokens/tokens.json.
@@ -116,6 +117,19 @@ export function SpacingScale({ group }: { group: Group<Dimension> }) {
       {entries(group).sort(byValue).map(([name, { $value }]) => (
         <Row key={name} name={name} value={dimensionLabel($value)}>
           <div className="h-4 rounded-sm bg-sky-500" style={{ width: toCss($value) }} />
+        </Row>
+      ))}
+    </Rows>
+  )
+}
+
+/** Un icono por tamaño, dibujado a ese tamaño. */
+export function IconSizes({ group }: { group: Group<Dimension> }) {
+  return (
+    <Rows>
+      {entries(group).sort(byValue).map(([name, { $value }]) => (
+        <Row key={name} name={name} value={dimensionLabel($value)}>
+          <IconHeartbeat aria-hidden className="text-gray-900" style={{ width: toCss($value), height: toCss($value) }} />
         </Row>
       ))}
     </Rows>

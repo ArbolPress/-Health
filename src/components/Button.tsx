@@ -91,7 +91,12 @@ const iconOnlySizeClasses: Record<ButtonSize, string> = {
   lg: 'size-12',
 }
 
-const iconSizes: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 }
+// Tamaño de los iconos según el tamaño del botón
+const iconSizeClasses: Record<ButtonSize, string> = {
+  sm: 'size-button-icon-size-sm',
+  md: 'size-button-icon-size',
+  lg: 'size-button-icon-size-lg',
+}
 
 export function Button({
   variant = 'primary',
@@ -124,15 +129,14 @@ export function Button({
   }
 
   const iconOnly = children === undefined || children === null
-  const iconSize = iconSizes[size]
-  const iconColor = `${iconClasses[variant]} group-disabled:text-button-icon-neutral-disabled`
+  const iconColor = `${iconSizeClasses[size]} ${iconClasses[variant]} group-disabled:text-button-icon-neutral-disabled`
   // Mientras carga, el círculo que gira ocupa el lugar del icono de delante
   const startIcon = isLoading ? (
-    <IconLoader2 size={iconSize} className={`animate-spin ${iconColor}`} aria-hidden />
+    <IconLoader2 className={`animate-spin ${iconColor}`} aria-hidden />
   ) : IconStart ? (
-    <IconStart size={iconSize} className={iconColor} aria-hidden />
+    <IconStart className={iconColor} aria-hidden />
   ) : null
-  const endIcon = IconEnd ? <IconEnd size={iconSize} className={iconColor} aria-hidden /> : null
+  const endIcon = IconEnd ? <IconEnd className={iconColor} aria-hidden /> : null
 
   // Mientras carga, el botón sigue pudiendo tener el foco (si se desactivara, el
   // foco se perdería y volvería al principio de la página), pero ignora los clics

@@ -327,6 +327,23 @@ export function SpaceScale() {
   )
 }
 
+/** Tamaños de icono, cada uno con un icono dibujado a ese tamaño. */
+export function IconSizeScale() {
+  return (
+    <div className="flex flex-col gap-3">
+      {flatten(find('semantic.icon-size') as TokenNode).map(({ name, token }) => {
+        const value = resolve<Dimension>(token.$value)
+        return (
+          <div key={name} className="grid grid-cols-[16rem_1fr] items-center gap-4">
+            <Label name={`icon-size.${name}`} token={token} />
+            <IconHeartbeat aria-hidden className="text-gray-900" style={{ width: toCss(value), height: toCss(value) }} />
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 /** Radios como cuadrados. */
 export function RadiusScale() {
   return (
@@ -400,6 +417,13 @@ function ComponentSample({ property, value }: { property: string; value: unknown
   }
   if (property === 'border-width') {
     return <div className="size-10 rounded-md border-solid border-gray-900" style={{ borderWidth: toCss(dimension) }} />
+  }
+  if (property === 'icon-size') {
+    return (
+      <span className="flex w-10 justify-center">
+        <IconHeartbeat aria-hidden className="text-gray-900" style={{ width: toCss(dimension), height: toCss(dimension) }} />
+      </span>
+    )
   }
   if (['padding', 'padding-x', 'gap'].includes(property)) {
     return (

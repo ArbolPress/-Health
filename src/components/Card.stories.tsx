@@ -21,7 +21,7 @@ const meta = {
       mapping: { Ninguno: undefined, IconPill, IconCalendarEvent, IconStethoscope },
       control: { type: 'select' },
     },
-    action: { control: false },
+    actions: { control: false },
     footer: { control: false },
   },
 } satisfies Meta<typeof Card>
@@ -69,7 +69,7 @@ export const Completa: Story = {
   decorators: narrow,
   args: {
     iconStart: IconPill,
-    action: (
+    actions: (
       <Badge variant="success" size="sm">
         Activa
       </Badge>
@@ -94,7 +94,7 @@ export const SoloCabecera: Story = {
     description: 'Martes 24 de noviembre, 10:30',
     iconStart: IconCalendarEvent,
     children: undefined,
-    action: (
+    actions: (
       <Badge variant="info" size="sm">
         Próxima
       </Badge>
@@ -111,7 +111,7 @@ export const Teclado: Story = {
   decorators: narrow,
   args: {
     iconStart: IconPill,
-    action: (
+    actions: (
       <Badge variant="success" size="sm">
         Activa
       </Badge>

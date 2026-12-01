@@ -43,7 +43,7 @@
       "inherited": false
     },
     {
-      "name": "action",
+      "name": "actions",
       "type": "ReactNode",
       "default": null,
       "required": false,
@@ -143,10 +143,10 @@
       "description": "Texto corto bajo el título, si se pasa description."
     },
     {
-      "part": "action",
+      "part": "actions",
       "element": "div",
       "optional": true,
-      "description": "Zona a la derecha de la cabecera, si se pasa action."
+      "description": "Zona a la derecha de la cabecera, si se pasa actions."
     },
     {
       "part": "content",
@@ -187,7 +187,8 @@
     "component.card.line-height.title",
     "component.card.line-height",
     "component.card.font-weight.title",
-    "component.card.font-weight"
+    "component.card.font-weight",
+    "component.card.icon-size"
   ],
   "a11y": {
     "role": "none",
@@ -215,14 +216,6 @@
       "Cualquier color, radio, sombra, espacio o tipografía distintos de sus tokens."
     ]
   },
-  "exceptions": [
-    {
-      "rule": "ADR-001, principio 1 (todo valor visual sale de un token)",
-      "detail": "El tamaño de los iconos va escrito como número (22 px).",
-      "reason": "No existe ningún token de tamaño de icono.",
-      "until": "Hasta que el ADR-004, Fundamentos, defina una escala de tamaños de icono."
-    }
-  ],
   "guidelines": {
     "do": [],
     "dont": [],

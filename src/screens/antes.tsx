@@ -107,7 +107,7 @@ export default function Antes() {
         iconStart={IconMessageChatbot}
         heading="Asistente de salud"
         description="Cuéntale cómo te sientes. Te escucha y te ayuda a llevar un registro."
-        action={
+        actions={
           <div className="flex items-center gap-2">
             <Badge variant="success" size="sm" dot>
               Disponible

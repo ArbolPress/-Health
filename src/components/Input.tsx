@@ -45,7 +45,12 @@ const textSizeClasses: Record<InputSize, string> = {
   lg: 'text-input-lg',
 }
 
-const iconSizes: Record<InputSize, number> = { sm: 16, md: 18, lg: 20 }
+// Tamaño del icono según el tamaño del campo
+const iconSizeClasses: Record<InputSize, string> = {
+  sm: 'size-input-icon-size-sm',
+  md: 'size-input-icon-size',
+  lg: 'size-input-icon-size-lg',
+}
 
 export function Input({
   label,
@@ -106,9 +111,11 @@ export function Input({
       >
         {IconStart && (
           <IconStart
-            size={iconSizes[size]}
             aria-hidden
-            className="pointer-events-none shrink-0 text-input-icon-neutral-subtle"
+            className={[
+              'pointer-events-none shrink-0 text-input-icon-neutral-subtle',
+              iconSizeClasses[size],
+            ].join(' ')}
           />
         )}
         <input
@@ -135,7 +142,7 @@ export function Input({
             showError ? 'text-input-text-error' : 'text-input-text-neutral-subtle',
           ].join(' ')}
         >
-          {showError && <IconAlertCircle size={16} aria-hidden className="shrink-0 text-input-icon-error" />}
+          {showError && <IconAlertCircle aria-hidden className="size-input-icon-size-message shrink-0 text-input-icon-error" />}
           {message}
         </p>
       )}
