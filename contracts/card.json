@@ -1,0 +1,233 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Card",
+  "file": "src/components/Card.tsx",
+  "import": "import { Card } from './components'",
+  "purpose": "Tarjeta que agrupa información relacionada, como una receta, una cita o un análisis, con una cabecera opcional, contenido y un pie con acciones.",
+  "neverUseFor": [
+    "Hacer clicable toda la tarjeta: no se puede usar con el teclado como un botón; pon las acciones en su pie con Button.",
+    "Maquetar una página o sus secciones: usa clases de maquetación.",
+    "Mostrar un aviso o un error importante: DSHealth todavía no tiene un componente de aviso; pídelo al design system."
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Título de la tarjeta. Sustituye al atributo title de HTML.",
+      "inherited": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "required": false,
+      "description": "Nivel de encabezado del título, según dónde esté la tarjeta en la página. No cambia su aspecto.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Texto corto debajo del título.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "Icon (de Tabler)",
+      "default": null,
+      "required": false,
+      "description": "Icono junto al título, dentro de un cuadro de color. Decorativo.",
+      "inherited": false
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido de la parte derecha de la cabecera, por ejemplo un Badge.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido del pie, separado por una línea, por ejemplo botones.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'outlined' | 'elevated' | 'filled'",
+      "default": "outlined",
+      "required": false,
+      "description": "Estilo: con borde, con sombra o con fondo gris.",
+      "inherited": false
+    },
+    {
+      "name": "padding",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Espacio interior y separación entre sus partes.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido principal de la tarjeta.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases de maquetación extra, como su ancho.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del elemento.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "La tarjeta: fondo, borde o sombra según la variante, y redondeo."
+    },
+    {
+      "part": "header",
+      "element": "div",
+      "optional": true,
+      "description": "Cabecera, si hay título, descripción, icono o acción."
+    },
+    {
+      "part": "icon-box",
+      "element": "span",
+      "optional": true,
+      "description": "Cuadro de color con el icono, si se pasa icon. El icono está oculto al lector de pantalla."
+    },
+    {
+      "part": "title",
+      "element": "h2 a h6 (según headingLevel)",
+      "optional": true,
+      "description": "Título de la tarjeta, si se pasa title."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Texto corto bajo el título, si se pasa description."
+    },
+    {
+      "part": "action",
+      "element": "div",
+      "optional": true,
+      "description": "Zona a la derecha de la cabecera, si se pasa action."
+    },
+    {
+      "part": "content",
+      "element": "div",
+      "optional": true,
+      "description": "Contenido principal, si se pasan children."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "Pie separado por una línea, si se pasa footer."
+    }
+  ],
+  "tokens": [
+    "component.card.background.neutral",
+    "component.card.background.neutral.subtle",
+    "component.card.background.brand.subtle",
+    "component.card.text.neutral",
+    "component.card.text.neutral.subtle",
+    "component.card.icon.brand",
+    "component.card.border.neutral",
+    "component.card.border-width",
+    "component.card.elevation",
+    "component.card.radius",
+    "component.card.radius.icon",
+    "component.card.padding",
+    "component.card.padding.sm",
+    "component.card.padding.lg",
+    "component.card.padding.footer",
+    "component.card.gap",
+    "component.card.gap.sm",
+    "component.card.gap.lg",
+    "component.card.gap.header",
+    "component.card.gap.footer",
+    "component.card.font-size.title",
+    "component.card.font-size",
+    "component.card.line-height.title",
+    "component.card.line-height",
+    "component.card.font-weight.title",
+    "component.card.font-weight"
+  ],
+  "a11y": {
+    "role": "none",
+    "keyboard": [],
+    "notes": [
+      "No es interactiva: el Tab no se para en ella y llega directamente a los botones o enlaces que contenga, en orden. Lo comprueba su prueba «Teclado» de Storybook, que pasa.",
+      "Lector de pantalla (regla 4): su título es un encabezado cuyo nivel se elige con headingLevel (por defecto, 3) según su lugar en la página, sin saltar niveles. El icono de la cabecera es decorativo y está oculto (aria-hidden).",
+      "Lo que lleve dentro tiene que cumplir las reglas por sí mismo: un botón con solo icono en el pie necesita su aria-label.",
+      "Contraste (regla 1): sus 5 parejas de colores pasan y están en docs/contraste.md; la más justa es el icono sobre su cuadro (icon.brand sobre background.brand.subtle), 3,77:1 (mínimo 3:1).",
+      "Panel Accessibility de Storybook: ningún fallo en sus historias, también en el orden de encabezados."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su ancho y su posición, con clases de maquetación en className.",
+      "Su contenido, su acción y su pie, con otros componentes de DSHealth.",
+      "El nivel del título, con headingLevel."
+    ],
+    "mustEscalateToDS": [
+      "Una variante nueva o un espacio interior distinto de sm, md y lg.",
+      "Hacer clicable toda la tarjeta.",
+      "Cualquier color, radio, sombra, espacio o tipografía distintos de sus tokens."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "ADR-001, principio 1 (todo valor visual sale de un token)",
+      "detail": "El tamaño de los iconos va escrito como número (22 px).",
+      "reason": "No existe ningún token de tamaño de icono.",
+      "until": "Hasta que el ADR-002, Fundamentos, defina una escala de tamaños de icono."
+    },
+    {
+      "rule": "ADR-001, principio 4 (un concepto, un nombre)",
+      "detail": "El tamaño se elige con la prop padding, en lugar de size.",
+      "reason": "Es una de las dos excepciones conocidas que anota el ADR-001.",
+      "until": "Hasta que una PR propia la renombre a size."
+    }
+  ],
+  "guidelines": {
+    "do": [],
+    "dont": [],
+    "combinations": []
+  },
+  "content": {
+    "rules": [],
+    "examples": []
+  }
+}
