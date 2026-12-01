@@ -70,6 +70,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato, y las 
 - `docs/audit.md`: la auditoría del sistema antes de las reglas.
 - `docs/adr/`: las decisiones (ver «Decisiones»).
 - `scripts/`: los programas de `npm run tokens`, `npm run contrast` y `npm run contracts`.
+- `.claude/skills/`: las skills, como `tokens-to-figma`, que pasa los tokens a Figma.
 - `.github/workflows/storybook.yml`: publica Storybook en GitHub Pages al fusionar a `main`.
 
 ## Comandos
