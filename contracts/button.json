@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Button",
   "file": "src/components/Button.tsx",
-  "import": "import { Button } from './components'",
+  "import": "import { Button } from '@/components'",
   "purpose": "Botón para hacer una acción en la pantalla actual: guardar, enviar, borrar, abrir algo… Puede llevar texto, texto con icono o solo un icono.",
   "neverUseFor": [
     "Ir a otra página o dirección: usa un enlace (<a href>), que se anuncia como enlace y se puede abrir en otra pestaña.",

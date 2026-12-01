@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from 'react'
 import { IconX } from '@tabler/icons-react'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 type DialogSize = 'sm' | 'md' | 'lg'
 

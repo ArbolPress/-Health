@@ -3,9 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconTrash } from '@tabler/icons-react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { resetFocus, tabTo } from '../stories/teclado'
-import { Button } from './Button'
-import { Dialog, type DialogProps } from './Dialog'
-import { Textarea } from './Textarea'
+import { Button, Dialog, type DialogProps, Textarea } from '@/components'
 
 const meta = {
   title: 'Componentes/Dialog',

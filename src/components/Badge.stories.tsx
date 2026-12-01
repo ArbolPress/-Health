@@ -2,8 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconAlertTriangle, IconCheck, IconClock, IconInfoCircle, IconX } from '@tabler/icons-react'
 import { expect, within } from 'storybook/test'
 import { resetFocus, tabTo } from '../stories/teclado'
-import { Badge } from './Badge'
-import { Button } from './Button'
+import { Badge, Button } from '@/components'
 
 const meta = {
   title: 'Componentes/Badge',

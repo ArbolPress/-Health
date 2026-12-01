@@ -35,9 +35,9 @@
       "pattern": "^src/components/[A-Z][A-Za-z0-9]*\\.tsx$"
     },
     "import": {
-      "description": "Línea exacta para importar el componente. Por ejemplo, «import { Button } from './components'».",
+      "description": "Línea exacta para importar el componente, siempre desde @/components. Por ejemplo, «import { Button } from '@/components'».",
       "type": "string",
-      "pattern": "^import \\{ [A-Z][A-Za-z0-9]*(, [A-Za-z][A-Za-z0-9]*)* \\} from '[^']+'$"
+      "pattern": "^import \\{ [A-Z][A-Za-z0-9]*(, [A-Za-z][A-Za-z0-9]*)* \\} from '@/components'$"
     },
     "purpose": {
       "description": "Para qué sirve el componente, en una o dos frases sin jerga.",
