@@ -93,7 +93,7 @@ function toCss(value, type) {
 //   component.button.icon-size        →  size-button-icon-size
 
 const COLOR_UTILITY = { background: 'bg', text: 'text', icon: 'text', border: 'border' }
-const SPACING_UTILITY = { padding: 'p', 'padding-x': 'px', gap: 'gap' }
+const SPACING_UTILITY = { padding: 'p', 'padding-x': 'px', 'padding-y': 'py', gap: 'gap' }
 
 /** Para un token, devuelve la variable de @theme, la clase y, si hace falta, una utilidad propia. */
 function themeEntry(token) {

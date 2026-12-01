@@ -17,8 +17,10 @@ Los nombres de las props y de sus valores en DSHealth: cuál se usa y cuáles no
 | `onClick` | `onPress`, `onTap`, `handleClick`, `action` | Lo que pasa al pulsar. El evento de React de siempre. |
 | `onSubmit` | `onSend`, `onConfirm`, `handleSubmit` | Lo que pasa al enviar un formulario. El evento de React de siempre. |
 | `onChange` | `onValueChange`, `onUpdate`, `handleChange` | Lo que pasa al cambiar un valor. El evento de React de siempre. |
+| `open` | `isOpen`, `opened`, `visible`, `isVisible`, `show` | `true` si algo que se abre y se cierra, como un diálogo, está abierto. Es el atributo `open` de HTML con su significado de siempre. |
+| `onClose` | `onDismiss`, `onHide`, `onRequestClose`, `handleClose` | Lo que pasa cuando la persona pide cerrar algo: con Esc, con el botón de cerrar o pulsando fuera. Quien lo usa decide si se cierra, por ejemplo poniendo `open` a `false`. |
 | `description` | `hint`, `helperText` (como ayuda), `helpText`, `supportingText`, `subtitle` | Texto de ayuda o de apoyo: debajo de un campo (Input) o debajo del título de una tarjeta (Card). En un campo, si `invalid` es `true` y hay `errorMessage`, se muestra el error en su lugar. |
-| `heading` | `title`, `cardTitle`, `header`, `label` (en una tarjeta) | El título visible de una tarjeta o de una sección. Es un encabezado; su nivel lo dice `headingLevel`. No se llama `title` porque `title` es un atributo de HTML (ver la sección 3). |
+| `heading` | `title`, `cardTitle`, `header`, `label` (en una tarjeta) | El título visible de una tarjeta, un diálogo, un aviso o una sección. Es un encabezado; su nivel lo dice `headingLevel`. No se llama `title` porque `title` es un atributo de HTML (ver la sección 3). |
 | `headingLevel` | `level`, `as`, `headingTag`, `titleLevel` | El nivel del encabezado del título (`heading`), con los valores 2 a 6, para que los títulos de la página sigan en orden. |
 | `label` | `title`, `text`, `caption`, `name` | El título visible de un campo, que también es su nombre accesible. `name` queda para el atributo de HTML. |
 | `children` | `content`, `text`, `body`, `label` (en un botón) | El contenido principal: el texto de un botón o de una etiqueta, o lo que va dentro de una tarjeta. |
@@ -49,6 +51,7 @@ Algunos componentes no son acciones, y sus estilos no son `primary`, `secondary`
 | Componente | Valores | Notas |
 | --- | --- | --- |
 | **Card** | `outlined`, `elevated`, `filled` | El estilo de la superficie: con borde (`component.card.border.neutral`), con sombra (`component.card.elevation`) o con fondo gris (`component.card.background.neutral.subtle`). Aquí `outlined` y `filled` no son sinónimos de `secondary` ni de `primary`: describen la superficie, no la importancia de una acción. Valor por defecto: `outlined`. |
+| **Toast** | `neutral`, `info`, `success`, `warning`, `error` | El significado del aviso, igual que en Badge: cada valor se llama como el **rol** de sus tokens (`component.toast.icon.<rol>`) y tiene su propio icono. Valor por defecto: `neutral`. |
 | **Badge** | `neutral`, `info`, `success`, `warning`, `error` | El significado de la etiqueta. Cada valor se llama igual que el **rol** de sus tokens (`component.badge.background.<rol>`, `.text.<rol>` e `.icon.<rol>`). `error` es el mismo valor que en la tabla de arriba. Valor por defecto: `neutral`. |
 
 Un valor propio nuevo, o uno de estos en otro componente, se añade a esta tabla en la misma PR.

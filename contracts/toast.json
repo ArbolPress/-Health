@@ -1,0 +1,192 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Toast",
+  "file": "src/components/Toast.tsx",
+  "import": "import { Toast } from './components'",
+  "purpose": "Aviso corto que aparece encima de la pantalla para contar el resultado de algo que acaba de pasar, como «Cita guardada», sin interrumpir lo que se está haciendo.",
+  "neverUseFor": [
+    "Pedir una confirmación o una decisión: usa Dialog.",
+    "Un error de un campo de un formulario: usa invalid y errorMessage en el campo (Input o Textarea).",
+    "Un estado que tiene que seguir a la vista, como «Receta caducada»: usa Badge."
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'error'",
+      "default": "neutral",
+      "required": false,
+      "description": "Significado del aviso: cambia su icono y su color. Son valores propios de Toast, con el nombre del rol de sus tokens (docs/prop-map.md).",
+      "inherited": false
+    },
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Título del aviso: lo que ha pasado, en pocas palabras.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Texto debajo del título, con más detalle.",
+      "inherited": false
+    },
+    {
+      "name": "iconStart",
+      "type": "Icon (de Tabler)",
+      "default": null,
+      "required": false,
+      "description": "Icono en lugar del de su variante. Decorativo.",
+      "inherited": false
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Botones debajo del texto, por ejemplo «Deshacer».",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": false,
+      "description": "Lo que pasa al pulsar el botón de cerrar. Si no se pasa, el aviso no tiene botón de cerrar.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases de maquetación para el aviso (ancho, posición).",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del aviso.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "Caja del aviso, con su borde y su sombra. Tiene role status o alert según la variante."
+    },
+    {
+      "part": "icon",
+      "element": "Icon de Tabler",
+      "optional": false,
+      "description": "Icono de la variante, o iconStart. Oculto al lector de pantalla."
+    },
+    {
+      "part": "heading",
+      "element": "p",
+      "optional": false,
+      "description": "Título del aviso."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Texto con más detalle, si se pasa description."
+    },
+    {
+      "part": "actions",
+      "element": "div",
+      "optional": true,
+      "description": "Botones debajo del texto, si se pasa actions."
+    },
+    {
+      "part": "close-button",
+      "element": "Button",
+      "optional": true,
+      "description": "Botón ghost con solo icono (IconX) y aria-label «Cerrar aviso», si se pasa onClose."
+    }
+  ],
+  "tokens": [
+    "component.toast.background.neutral",
+    "component.toast.text.neutral",
+    "component.toast.text.neutral.subtle",
+    "component.toast.icon.neutral",
+    "component.toast.icon.info",
+    "component.toast.icon.success",
+    "component.toast.icon.warning",
+    "component.toast.icon.error",
+    "component.toast.border.neutral",
+    "component.toast.border-width",
+    "component.toast.radius",
+    "component.toast.elevation",
+    "component.toast.padding",
+    "component.toast.gap",
+    "component.toast.gap.text",
+    "component.toast.gap.actions",
+    "component.toast.font-size",
+    "component.toast.font-size.title",
+    "component.toast.line-height",
+    "component.toast.line-height.title",
+    "component.toast.font-weight",
+    "component.toast.font-weight.title",
+    "component.toast.icon-size"
+  ],
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Lleva el foco a sus botones (acciones y cerrar), en orden. El aviso en sí no recibe el foco."
+      },
+      {
+        "key": "Enter o Espacio",
+        "action": "Pulsa el botón que tiene el foco."
+      }
+    ],
+    "notes": [
+      "El rol depende de la variante: status (se lee cuando el lector termina lo que está diciendo) en neutral, info y success; alert (se lee enseguida) en warning y error.",
+      "No se cierra solo: así nadie se queda sin leerlo (WCAG 2.2.1, tiempo suficiente). Lo cierra quien lo usa, con onClose o cuando deje de hacer falta.",
+      "Lector de pantalla (regla 4): el icono es decorativo y está oculto; el significado lo dice el título. Para que se lea seguro al aparecer, conviene dejar puesto en la pantalla un contenedor vacío y meter el aviso dentro.",
+      "Nombre accesible (regla 3): el botón de cerrar se llama «Cerrar aviso». Los botones de actions necesitan su propio texto.",
+      "Teclado (regla 2): sus botones se alcanzan con Tab y muestran el anillo de foco doble. Lo comprueba su prueba «Teclado» de Storybook.",
+      "Contraste (regla 1): título, descripción e iconos usan los semánticos de texto e icono sobre el fondo base, que pasan en docs/contraste.md. El color no es la única señal: cada variante tiene su icono y su título."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "composedOf": [
+    "Button"
+  ],
+  "governance": {
+    "mayExtendLocally": [
+      "Su posición en la pantalla y su ancho, con clases de maquetación en className o en su contenedor.",
+      "Sus textos y los botones de actions, que son Button de DSHealth."
+    ],
+    "mustEscalateToDS": [
+      "Que se cierre solo después de un tiempo.",
+      "Una variante o un icono por defecto nuevos.",
+      "Cualquier color, radio, espacio, sombra o tipografía distintos de sus tokens."
+    ]
+  },
+  "guidelines": {
+    "do": [],
+    "dont": [],
+    "combinations": []
+  },
+  "content": {
+    "rules": [],
+    "examples": []
+  }
+}

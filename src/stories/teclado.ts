@@ -4,7 +4,7 @@ import { expect, userEvent, waitFor } from 'storybook/test'
 // Comprueban la regla 2 de docs/accesibilidad.md: todo se alcanza con Tab, en
 // orden, y el foco se ve con el anillo doble (de color por dentro, blanco por fuera).
 
-type Interactive = 'button' | 'input'
+type Interactive = 'button' | 'input' | 'textarea'
 
 /** Convierte una variable CSS de color en el color que calcula el navegador. */
 function cssColor(variable: string) {

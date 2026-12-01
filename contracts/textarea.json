@@ -1,0 +1,305 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Textarea",
+  "file": "src/components/Textarea.tsx",
+  "import": "import { Textarea } from './components'",
+  "purpose": "Campo para escribir un texto de varias líneas, como una nota de consulta o cómo se siente alguien, con su título encima y, si hace falta, un mensaje de ayuda o de error debajo.",
+  "neverUseFor": [
+    "Un dato corto de una línea, como un nombre, un correo o un teléfono: usa Input.",
+    "Elegir entre opciones fijas: DSHealth todavía no tiene selectores ni casillas; pídelos al design system.",
+    "Mostrar un texto que no se puede cambiar: usa texto normal, por ejemplo dentro de una Card."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Título que aparece encima del campo. Es su nombre accesible: no puede estar vacío.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ayuda debajo del campo.",
+      "inherited": false
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "El valor no es válido: el campo se marca en rojo y se anuncia como no válido (aria-invalid).",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto que explica el error. Solo se muestra si invalid es true, y sustituye a la ayuda.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño: espacio interior y tamaño del texto.",
+      "inherited": false
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 4,
+      "required": false,
+      "description": "Número de líneas que se ven sin desplazarse. Se puede hacer más alto arrastrando la esquina.",
+      "inherited": true
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Obligatorio: muestra un asterisco junto al título y el lector de pantalla lo anuncia.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Desactivado: no se puede escribir ni alcanzar con Tab.",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ejemplo dentro del campo vacío. No sustituye al título.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto del campo, si lo controla quien lo usa.",
+      "inherited": true
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto inicial del campo, si no lo controla quien lo usa.",
+      "inherited": true
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "description": "Número máximo de caracteres.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "(event) => void",
+      "default": null,
+      "required": false,
+      "description": "Lo que pasa al cambiar el texto.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del campo. Si no se pasa, se genera uno para unir el título y el mensaje.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases de maquetación para el contenedor (ancho, posición).",
+      "inherited": true
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLTextAreaElement>",
+      "default": null,
+      "required": false,
+      "description": "Referencia al elemento textarea.",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: el nombre del campo es siempre su label visible.",
+      "inherited": false
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: el nombre del campo es siempre su label visible.",
+      "inherited": false
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus",
+        "description": "Al llegar al campo aparece el anillo de foco doble alrededor, también si tiene un error."
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "description": "Fondo y texto grises, borde suave; no se puede escribir ni alcanzar con Tab."
+      },
+      {
+        "name": "invalid",
+        "description": "Con invalid, borde rojo y, si hay errorMessage, mensaje de error con un icono debajo; el campo se anuncia como no válido."
+      },
+      {
+        "name": "required",
+        "description": "Asterisco rojo junto al título; el lector de pantalla anuncia que es obligatorio."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "div",
+      "optional": false,
+      "description": "Agrupa el título, el campo y el mensaje, uno debajo de otro."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": false,
+      "description": "Título del campo, unido a él: es su nombre accesible."
+    },
+    {
+      "part": "required-mark",
+      "element": "span",
+      "optional": true,
+      "description": "Asterisco junto al título, si el campo es obligatorio. Oculto al lector de pantalla."
+    },
+    {
+      "part": "field",
+      "element": "textarea",
+      "optional": false,
+      "description": "El campo de varias líneas, con su borde, su fondo y el anillo de foco."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": true,
+      "description": "Mensaje de ayuda (description) o de error (errorMessage, si invalid es true), unido al campo con aria-describedby."
+    },
+    {
+      "part": "error-icon",
+      "element": "Icon de Tabler",
+      "optional": true,
+      "description": "Icono junto al mensaje de error. Oculto al lector de pantalla."
+    }
+  ],
+  "tokens": [
+    "component.textarea.background.neutral",
+    "component.textarea.background.neutral.disabled",
+    "component.textarea.text.neutral",
+    "component.textarea.text.neutral.subtle",
+    "component.textarea.text.neutral.disabled",
+    "component.textarea.text.error",
+    "component.textarea.icon.error",
+    "component.textarea.border.neutral.strong",
+    "component.textarea.border.neutral",
+    "component.textarea.border.error",
+    "component.textarea.border.focus",
+    "component.textarea.border.inverted.focus",
+    "component.textarea.border-width",
+    "component.textarea.border-width.focus",
+    "component.textarea.radius",
+    "component.textarea.padding-x",
+    "component.textarea.padding-x.sm",
+    "component.textarea.padding-x.lg",
+    "component.textarea.padding-y",
+    "component.textarea.padding-y.sm",
+    "component.textarea.padding-y.lg",
+    "component.textarea.gap",
+    "component.textarea.font-size",
+    "component.textarea.font-size.lg",
+    "component.textarea.font-size.label",
+    "component.textarea.font-size.message",
+    "component.textarea.line-height",
+    "component.textarea.line-height.lg",
+    "component.textarea.line-height.label",
+    "component.textarea.line-height.message",
+    "component.textarea.font-weight",
+    "component.textarea.font-weight.label",
+    "component.textarea.icon-size.message"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Lleva el foco al campo, en el orden de lectura. Se salta el campo desactivado."
+      },
+      {
+        "key": "Mayúsculas + Tab",
+        "action": "Lleva el foco al elemento anterior."
+      },
+      {
+        "key": "Escribir",
+        "action": "Escribe en el campo."
+      },
+      {
+        "key": "Enter",
+        "action": "Empieza una línea nueva. No envía el formulario."
+      }
+    ],
+    "notes": [
+      "Su rol es textbox de varias líneas (aria-multiline lo pone el navegador).",
+      "Nombre accesible (regla 3): es siempre su label visible. No acepta aria-label ni aria-labelledby (TypeScript da error). Mientras se desarrolla, avisa en la consola si el label está vacío.",
+      "La ayuda y el error se leen al llegar al campo (aria-describedby); con invalid, el campo se marca como no válido (aria-invalid). El asterisco está oculto, y lo obligatorio se anuncia por required.",
+      "Lector de pantalla (regla 4): el icono del error está oculto, y el error se dice con texto.",
+      "Teclado (regla 2): anillo de foco doble, de color por dentro y blanco por fuera. Lo comprueba su prueba «Teclado» de Storybook.",
+      "Contraste (regla 1): sus colores son los mismos semánticos que Input, y todas sus parejas pasan en docs/contraste.md."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su ancho y su posición, con clases de maquetación en className.",
+      "Sus textos y su número de líneas (rows)."
+    ],
+    "mustEscalateToDS": [
+      "Ocultar el título o ponerle un nombre distinto del que se ve.",
+      "Un contador de caracteres, un icono o un botón dentro del campo.",
+      "Cualquier color, radio, espacio o tipografía distintos de sus tokens."
+    ]
+  },
+  "guidelines": {
+    "do": [],
+    "dont": [],
+    "combinations": []
+  },
+  "content": {
+    "rules": [],
+    "examples": []
+  }
+}

@@ -21,6 +21,7 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `semantic.color.background.neutral.hover` | `--semantic-color-background-neutral-hover` | `bg-background-neutral-hover` |
 | `semantic.color.background.neutral.pressed` | `--semantic-color-background-neutral-pressed` | `bg-background-neutral-pressed` |
 | `semantic.color.background.neutral.disabled` | `--semantic-color-background-neutral-disabled` | `bg-background-neutral-disabled` |
+| `semantic.color.background.neutral.overlay` | `--semantic-color-background-neutral-overlay` | `bg-background-neutral-overlay` |
 | `semantic.color.background.brand` | `--semantic-color-background-brand` | `bg-background-brand` |
 | `semantic.color.background.brand.subtle` | `--semantic-color-background-brand-subtle` | `bg-background-brand-subtle` |
 | `semantic.color.background.brand.hover` | `--semantic-color-background-brand-hover` | `bg-background-brand-hover` |
@@ -270,3 +271,91 @@ Cada token semántico y de componente tiene una **clase de Tailwind**: la utilid
 | `component.badge.font-weight` | `--component-badge-font-weight` | `text-badge` |
 | `component.badge.icon-size` | `--component-badge-icon-size` | `size-badge-icon-size` |
 | `component.badge.icon-size.sm` | `--component-badge-icon-size-sm` | `size-badge-icon-size-sm` |
+
+## Componente: textarea
+
+| Token | Variable CSS | Clase de Tailwind |
+| --- | --- | --- |
+| `component.textarea.background.neutral` | `--component-textarea-background-neutral` | `bg-textarea-background-neutral` |
+| `component.textarea.background.neutral.disabled` | `--component-textarea-background-neutral-disabled` | `bg-textarea-background-neutral-disabled` |
+| `component.textarea.text.neutral` | `--component-textarea-text-neutral` | `text-textarea-text-neutral` |
+| `component.textarea.text.neutral.subtle` | `--component-textarea-text-neutral-subtle` | `text-textarea-text-neutral-subtle` |
+| `component.textarea.text.neutral.disabled` | `--component-textarea-text-neutral-disabled` | `text-textarea-text-neutral-disabled` |
+| `component.textarea.text.error` | `--component-textarea-text-error` | `text-textarea-text-error` |
+| `component.textarea.icon.error` | `--component-textarea-icon-error` | `text-textarea-icon-error` |
+| `component.textarea.border.neutral.strong` | `--component-textarea-border-neutral-strong` | `border-textarea-border-neutral-strong` |
+| `component.textarea.border.neutral` | `--component-textarea-border-neutral` | `border-textarea-border-neutral` |
+| `component.textarea.border.error` | `--component-textarea-border-error` | `border-textarea-border-error` |
+| `component.textarea.border.focus` | `--component-textarea-border-focus` | `ring-textarea-border-focus` |
+| `component.textarea.border.inverted.focus` | `--component-textarea-border-inverted-focus` | `outline-textarea-border-inverted-focus` |
+| `component.textarea.border-width` | `--component-textarea-border-width` | `border-textarea-border-width` |
+| `component.textarea.border-width.focus` | `--component-textarea-border-width-focus` | `ring-textarea-border-width-focus outline-offset-textarea-border-width-focus outline-textarea-border-width-focus` |
+| `component.textarea.radius` | `--component-textarea-radius` | `rounded-textarea-radius` |
+| `component.textarea.padding-x` | `--component-textarea-padding-x` | `px-textarea-padding-x` |
+| `component.textarea.padding-x.sm` | `--component-textarea-padding-x-sm` | `px-textarea-padding-x-sm` |
+| `component.textarea.padding-x.lg` | `--component-textarea-padding-x-lg` | `px-textarea-padding-x-lg` |
+| `component.textarea.padding-y` | `--component-textarea-padding-y` | `py-textarea-padding-y` |
+| `component.textarea.padding-y.sm` | `--component-textarea-padding-y-sm` | `py-textarea-padding-y-sm` |
+| `component.textarea.padding-y.lg` | `--component-textarea-padding-y-lg` | `py-textarea-padding-y-lg` |
+| `component.textarea.gap` | `--component-textarea-gap` | `gap-textarea-gap` |
+| `component.textarea.font-size` | `--component-textarea-font-size` | `text-textarea` |
+| `component.textarea.font-size.lg` | `--component-textarea-font-size-lg` | `text-textarea-lg` |
+| `component.textarea.font-size.label` | `--component-textarea-font-size-label` | `text-textarea-label` |
+| `component.textarea.font-size.message` | `--component-textarea-font-size-message` | `text-textarea-message` |
+| `component.textarea.line-height` | `--component-textarea-line-height` | `text-textarea` |
+| `component.textarea.line-height.lg` | `--component-textarea-line-height-lg` | `text-textarea-lg` |
+| `component.textarea.line-height.label` | `--component-textarea-line-height-label` | `text-textarea-label` |
+| `component.textarea.line-height.message` | `--component-textarea-line-height-message` | `text-textarea-message` |
+| `component.textarea.font-weight` | `--component-textarea-font-weight` | `text-textarea` |
+| `component.textarea.font-weight.label` | `--component-textarea-font-weight-label` | `text-textarea-label` |
+| `component.textarea.icon-size.message` | `--component-textarea-icon-size-message` | `size-textarea-icon-size-message` |
+
+## Componente: dialog
+
+| Token | Variable CSS | Clase de Tailwind |
+| --- | --- | --- |
+| `component.dialog.background.neutral` | `--component-dialog-background-neutral` | `bg-dialog-background-neutral` |
+| `component.dialog.background.neutral.overlay` | `--component-dialog-background-neutral-overlay` | `bg-dialog-background-neutral-overlay` |
+| `component.dialog.text.neutral` | `--component-dialog-text-neutral` | `text-dialog-text-neutral` |
+| `component.dialog.text.neutral.subtle` | `--component-dialog-text-neutral-subtle` | `text-dialog-text-neutral-subtle` |
+| `component.dialog.radius` | `--component-dialog-radius` | `rounded-dialog-radius` |
+| `component.dialog.elevation` | `--component-dialog-elevation` | `shadow-dialog-elevation` |
+| `component.dialog.padding` | `--component-dialog-padding` | `p-dialog-padding` |
+| `component.dialog.gap` | `--component-dialog-gap` | `gap-dialog-gap` |
+| `component.dialog.gap.header` | `--component-dialog-gap-header` | `gap-dialog-gap-header` |
+| `component.dialog.gap.footer` | `--component-dialog-gap-footer` | `gap-dialog-gap-footer` |
+| `component.dialog.gap.text` | `--component-dialog-gap-text` | `gap-dialog-gap-text` |
+| `component.dialog.font-size` | `--component-dialog-font-size` | `text-dialog` |
+| `component.dialog.font-size.title` | `--component-dialog-font-size-title` | `text-dialog-title` |
+| `component.dialog.line-height` | `--component-dialog-line-height` | `text-dialog` |
+| `component.dialog.line-height.title` | `--component-dialog-line-height-title` | `text-dialog-title` |
+| `component.dialog.font-weight` | `--component-dialog-font-weight` | `text-dialog` |
+| `component.dialog.font-weight.title` | `--component-dialog-font-weight-title` | `text-dialog-title` |
+
+## Componente: toast
+
+| Token | Variable CSS | Clase de Tailwind |
+| --- | --- | --- |
+| `component.toast.background.neutral` | `--component-toast-background-neutral` | `bg-toast-background-neutral` |
+| `component.toast.text.neutral` | `--component-toast-text-neutral` | `text-toast-text-neutral` |
+| `component.toast.text.neutral.subtle` | `--component-toast-text-neutral-subtle` | `text-toast-text-neutral-subtle` |
+| `component.toast.icon.neutral` | `--component-toast-icon-neutral` | `text-toast-icon-neutral` |
+| `component.toast.icon.info` | `--component-toast-icon-info` | `text-toast-icon-info` |
+| `component.toast.icon.success` | `--component-toast-icon-success` | `text-toast-icon-success` |
+| `component.toast.icon.warning` | `--component-toast-icon-warning` | `text-toast-icon-warning` |
+| `component.toast.icon.error` | `--component-toast-icon-error` | `text-toast-icon-error` |
+| `component.toast.border.neutral` | `--component-toast-border-neutral` | `border-toast-border-neutral` |
+| `component.toast.border-width` | `--component-toast-border-width` | `border-toast-border-width` |
+| `component.toast.radius` | `--component-toast-radius` | `rounded-toast-radius` |
+| `component.toast.elevation` | `--component-toast-elevation` | `shadow-toast-elevation` |
+| `component.toast.padding` | `--component-toast-padding` | `p-toast-padding` |
+| `component.toast.gap` | `--component-toast-gap` | `gap-toast-gap` |
+| `component.toast.gap.text` | `--component-toast-gap-text` | `gap-toast-gap-text` |
+| `component.toast.gap.actions` | `--component-toast-gap-actions` | `gap-toast-gap-actions` |
+| `component.toast.font-size` | `--component-toast-font-size` | `text-toast` |
+| `component.toast.font-size.title` | `--component-toast-font-size-title` | `text-toast-title` |
+| `component.toast.line-height` | `--component-toast-line-height` | `text-toast` |
+| `component.toast.line-height.title` | `--component-toast-line-height-title` | `text-toast-title` |
+| `component.toast.font-weight` | `--component-toast-font-weight` | `text-toast` |
+| `component.toast.font-weight.title` | `--component-toast-font-weight-title` | `text-toast-title` |
+| `component.toast.icon-size` | `--component-toast-icon-size` | `size-toast-icon-size` |
