@@ -1,0 +1,180 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Badge",
+  "file": "src/components/Badge.tsx",
+  "import": "import { Badge } from './components'",
+  "purpose": "Etiqueta corta que muestra el estado de algo, como una receta activa, una cita próxima o un resultado pendiente.",
+  "neverUseFor": [
+    "Acciones que se pulsan: usa Button.",
+    "Mensajes largos o explicaciones: usa texto normal, por ejemplo dentro de una Card.",
+    "Mostrar un estado solo con un icono o un color: Badge siempre lleva texto."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Texto de la etiqueta. Obligatorio: el icono y el punto están ocultos al lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "color",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "default": "neutral",
+      "required": false,
+      "description": "Color según el significado. danger usa los tokens de error.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño de la etiqueta.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "Icon (de Tabler)",
+      "default": null,
+      "required": false,
+      "description": "Icono antes del texto. Decorativo.",
+      "inherited": false
+    },
+    {
+      "name": "dot",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Punto de color antes del texto. No se muestra si hay icono.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases de maquetación extra.",
+      "inherited": true
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLSpanElement>",
+      "default": null,
+      "required": false,
+      "description": "Referencia al elemento <span>.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "element": "span",
+      "optional": false,
+      "description": "La etiqueta: fondo, borde, redondeo y texto."
+    },
+    {
+      "part": "icon",
+      "element": "Icon de Tabler",
+      "optional": true,
+      "description": "Icono antes del texto, si se pasa icon. Oculto al lector de pantalla."
+    },
+    {
+      "part": "dot",
+      "element": "span",
+      "optional": true,
+      "description": "Punto de color antes del texto, si se pasa dot y no hay icono. Oculto al lector de pantalla."
+    },
+    {
+      "part": "label",
+      "element": "texto (children)",
+      "optional": false,
+      "description": "Texto de la etiqueta."
+    }
+  ],
+  "tokens": [
+    "component.badge.background.neutral.subtle",
+    "component.badge.background.info.subtle",
+    "component.badge.background.success.subtle",
+    "component.badge.background.warning.subtle",
+    "component.badge.background.error.subtle",
+    "component.badge.text.neutral",
+    "component.badge.text.info",
+    "component.badge.text.success",
+    "component.badge.text.warning",
+    "component.badge.text.error",
+    "component.badge.icon.neutral.subtle",
+    "component.badge.icon.info",
+    "component.badge.icon.success",
+    "component.badge.icon.warning",
+    "component.badge.icon.error",
+    "component.badge.border.neutral",
+    "component.badge.border.info",
+    "component.badge.border.success",
+    "component.badge.border.warning",
+    "component.badge.border.error",
+    "component.badge.border-width",
+    "component.badge.radius",
+    "component.badge.padding-x",
+    "component.badge.padding-x.sm",
+    "component.badge.gap",
+    "component.badge.font-size",
+    "component.badge.font-size.sm",
+    "component.badge.line-height",
+    "component.badge.line-height.sm",
+    "component.badge.font-weight"
+  ],
+  "a11y": {
+    "role": "none",
+    "keyboard": [],
+    "notes": [
+      "No es interactiva: el Tab no se para en ella. Lo comprueba su prueba «Teclado» de Storybook, que pasa.",
+      "Lector de pantalla (regla 4): el icono y el punto están ocultos (aria-hidden), así que el texto es obligatorio (TypeScript no compila sin children) y, mientras se desarrolla, avisa en la consola si está vacío.",
+      "El color no es la única señal: el texto dice el estado.",
+      "Contraste (regla 1): sus 10 parejas de colores pasan y están en docs/contraste.md; la más justa es el icono de error sobre su fondo suave, 4,36:1 (mínimo 3:1).",
+      "Panel Accessibility de Storybook: ningún fallo en sus historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su posición, con clases de maquetación en className.",
+      "Su texto y su icono."
+    ],
+    "mustEscalateToDS": [
+      "Un color o un tamaño nuevos.",
+      "Una etiqueta que se pueda pulsar o cerrar.",
+      "Cualquier color, radio, espacio o tipografía distintos de sus tokens."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "ADR-001, principio 1 (todo valor visual sale de un token)",
+      "detail": "El tamaño de los iconos va escrito como número (12 y 14 px según el tamaño).",
+      "reason": "No existe ningún token de tamaño de icono.",
+      "until": "Hasta que el ADR-002, Fundamentos, defina una escala de tamaños de icono."
+    },
+    {
+      "rule": "ADR-001, principio 4 (un concepto, un nombre)",
+      "detail": "El estilo se elige con la prop color, en lugar de variant.",
+      "reason": "Es una de las dos excepciones conocidas que anota el ADR-001.",
+      "until": "Hasta que una PR propia la renombre a variant."
+    }
+  ],
+  "guidelines": {
+    "do": [],
+    "dont": [],
+    "combinations": []
+  },
+  "content": {
+    "rules": [],
+    "examples": []
+  }
+}
