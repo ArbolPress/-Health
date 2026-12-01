@@ -4,15 +4,15 @@ Tabla de estado de los componentes de DSHealth. Una fila por componente de `src/
 
 Este archivo es la fuente: Storybook lo muestra en la página **Status**, pero no guarda una copia. Para cambiar la tabla, edita solo este archivo.
 
-| Componente | Storybook | Solo tokens | Teclado | Nombre | Accesibilidad | Contrato |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Badge | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/badge.json) |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/button.json) |
-| Card | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/card.json) |
-| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/dialog.json) |
-| Input | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/input.json) |
-| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/textarea.json) |
-| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/toast.json) |
+| Componente | Storybook | Solo tokens | Teclado | Nombre | Accesibilidad | Contrato | Lógica |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Badge | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/badge.json) | [✅](https://github.com/ArbolPress/-Health/blob/main/src/components/Badge.test.tsx) |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/button.json) | [✅](https://github.com/ArbolPress/-Health/blob/main/src/components/Button.test.tsx) |
+| Card | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/card.json) | [✅](https://github.com/ArbolPress/-Health/blob/main/src/components/Card.test.tsx) |
+| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/dialog.json) | [✅](https://github.com/ArbolPress/-Health/blob/main/src/components/Dialog.test.tsx) |
+| Input | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/input.json) | [✅](https://github.com/ArbolPress/-Health/blob/main/src/components/Input.test.tsx) |
+| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/textarea.json) | [✅](https://github.com/ArbolPress/-Health/blob/main/src/components/Textarea.test.tsx) |
+| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/toast.json) | [✅](https://github.com/ArbolPress/-Health/blob/main/src/components/Toast.test.tsx) |
 
 **Qué significa cada columna:**
 - **Storybook:** el componente tiene historias con todas sus variantes y estados.
@@ -24,6 +24,7 @@ Este archivo es la fuente: Storybook lo muestra en la página **Status**, pero n
   3. **Nombre accesible:** el panel **Accessibility** no marca fallos y, si es interactivo, avisa en la consola si se queda sin nombre.
   4. **Lectura con lector de pantalla:** sus encabezados se pueden poner en orden, sus iconos con significado tienen texto, los decorativos están ocultos, y el panel **Accessibility** (que revisa también el orden de los encabezados) no marca fallos en sus historias.
 - **Contrato:** el componente tiene su contrato en `contracts/`, que cumple [`contracts/contract.schema.json`](../contracts/contract.schema.json) y cuyos tokens existen todos en `tokens/tokens.json`. El contrato dice qué es, cuándo usarlo y cuándo no, sus props, estados, partes, tokens, accesibilidad y qué se puede cambiar.
+- **Lógica:** el componente tiene su test de lógica junto a él, con su mismo nombre (`Button.test.tsx`…), y pasa con `npm test`. El test comprueba lo que hace cada prop y cada estado de su contrato (por ejemplo, que `isLoading` ignora los clics o que `invalid` une el mensaje de error al campo). No repite las pruebas de teclado y de accesibilidad de Storybook.
 - **Teclado:** el componente cumple la regla 2 de [`docs/accesibilidad.md`](accesibilidad.md) y tiene una historia «Teclado» con una prueba automática. La prueba lo recorre con Tab y comprueba que el foco llega a cada parte, en orden, y que se ve con el anillo doble: de color por dentro y blanco por fuera.
 
 **Sin token, pero permitido:** el alto de los componentes y el tamaño de sus cuadros (`h-10`, `size-10`). Según el principio 2 del ADR-001, son clases de maquetación.
