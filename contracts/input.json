@@ -304,12 +304,47 @@
     ]
   },
   "guidelines": {
-    "do": [],
-    "dont": [],
-    "combinations": []
+    "do": [
+      "El label dice qué hay que escribir y está siempre a la vista.",
+      "Usa description para el formato esperado, por ejemplo «Como aparece en tu tarjeta sanitaria».",
+      "Marca el error con invalid y explícalo con errorMessage, diciendo cómo arreglarlo.",
+      "Usa el type adecuado (email, tel, search) para que el teclado del móvil ayude."
+    ],
+    "dont": [
+      "No uses el placeholder como título: desaparece al escribir.",
+      "No marques el error mientras la persona todavía está escribiendo.",
+      "No intentes cambiar el aspecto del campo con className: va al contenedor y solo sirve para maquetarlo (docs/audit.md, sección 4).",
+      "No uses Input para textos de varias líneas: usa Textarea."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "how": "En un formulario, el botón que lo envía va debajo o a la derecha del último campo, con type=\"submit\"."
+      },
+      {
+        "with": "Dialog",
+        "how": "Dentro del diálogo, para un dato corto; el botón que lo guarda va en el footer."
+      }
+    ]
   },
   "content": {
-    "rules": [],
-    "examples": []
+    "rules": [
+      "label: un sustantivo corto, sin dos puntos: Correo electrónico.",
+      "errorMessage: di qué falla y cómo arreglarlo, sin culpar.",
+      "placeholder: un ejemplo del valor, no una instrucción."
+    ],
+    "maxLength": 32,
+    "examples": [
+      {
+        "correct": "Introduce un correo como ana@ejemplo.com",
+        "incorrect": "Correo no válido",
+        "why": "Dice cómo arreglarlo."
+      },
+      {
+        "correct": "Correo electrónico",
+        "incorrect": "Escribe aquí tu correo electrónico:",
+        "why": "El título nombra el dato; no da instrucciones."
+      }
+    ]
   }
 }

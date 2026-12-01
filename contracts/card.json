@@ -217,12 +217,41 @@
     ]
   },
   "guidelines": {
-    "do": [],
-    "dont": [],
-    "combinations": []
+    "do": [
+      "Una tarjeta agrupa la información de una sola cosa: una cita, una receta o un análisis.",
+      "Elige headingLevel por el lugar de la tarjeta en la página, sin saltar niveles.",
+      "En actions, un estado (Badge) o una acción corta; en footer, las acciones principales.",
+      "Las tarjetas de una misma lista llevan la misma variant y el mismo size."
+    ],
+    "dont": [
+      "No metas una tarjeta dentro de otra.",
+      "No copies su borde, su fondo o su radio en una caja hecha a mano: usa Card o pide una variante (docs/audit.md, 5.2).",
+      "No mezcles el aspecto de dos variantes, como el borde de outlined con el fondo de filled (docs/audit.md, 5.2).",
+      "No hagas clicable toda la tarjeta: pon un Button en el footer."
+    ],
+    "combinations": [
+      {
+        "with": "Badge",
+        "how": "En actions, para el estado de lo que muestra la tarjeta, con size=\"sm\"."
+      },
+      {
+        "with": "Button",
+        "how": "En footer, botones size=\"sm\" con un solo primary."
+      }
+    ]
   },
   "content": {
-    "rules": [],
-    "examples": []
+    "rules": [
+      "heading: el nombre de la cosa, corto: Ibuprofeno, Dentista.",
+      "description: un dato clave en una línea: 600 mg cada 8 horas."
+    ],
+    "maxLength": 40,
+    "examples": [
+      {
+        "correct": "Dentista",
+        "incorrect": "Información de tu próxima cita con el dentista",
+        "why": "El título nombra la cosa; el detalle va en description."
+      }
+    ]
   }
 }

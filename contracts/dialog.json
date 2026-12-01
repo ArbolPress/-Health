@@ -212,12 +212,51 @@
     ]
   },
   "guidelines": {
-    "do": [],
-    "dont": [],
-    "combinations": []
+    "do": [
+      "Úsalo para pedir una confirmación o una tarea corta, cuando la persona lo pide.",
+      "Di en description qué va a pasar, sobre todo si no se puede deshacer.",
+      "En footer, Cancelar (secondary) y la acción principal a su derecha (primary, o error si borra).",
+      "Cuando se cierra, ponlo en open={false} desde onClose."
+    ],
+    "dont": [
+      "No lo abras sin que la persona lo pida, por ejemplo al cargar la pantalla.",
+      "No abras un diálogo encima de otro.",
+      "No lo uses para avisar de que algo ha ido bien: usa Toast.",
+      "No pongas más de dos o tres botones en el footer."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "how": "En footer: Cancelar (secondary) y la acción principal."
+      },
+      {
+        "with": "Textarea",
+        "how": "Dentro, para escribir una nota corta sin salir de la pantalla."
+      },
+      {
+        "with": "Toast",
+        "how": "Después de confirmar, un Toast cuenta el resultado: «Cita borrada»."
+      }
+    ]
   },
   "content": {
-    "rules": [],
-    "examples": []
+    "rules": [
+      "heading: una pregunta o una acción concreta: ¿Borrar la cita?, Añadir una nota.",
+      "El botón principal repite el verbo del título: Borrar, no Aceptar.",
+      "description: qué va a pasar, en una o dos frases."
+    ],
+    "maxLength": 40,
+    "examples": [
+      {
+        "correct": "¿Borrar la cita?",
+        "incorrect": "¿Estás seguro?",
+        "why": "Dice qué se va a hacer."
+      },
+      {
+        "correct": "Borrar",
+        "incorrect": "Sí",
+        "why": "El botón dice la acción."
+      }
+    ]
   }
 }

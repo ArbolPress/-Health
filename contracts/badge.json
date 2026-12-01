@@ -157,12 +157,36 @@
     ]
   },
   "guidelines": {
-    "do": [],
-    "dont": [],
-    "combinations": []
+    "do": [
+      "Elige variant por su significado: success, hecho o correcto; warning, hay que prestar atención; error, algo ha fallado; info, un dato; neutral, sin juicio.",
+      "El texto se entiende sin el color.",
+      "Usa size=\"sm\" dentro de otros componentes, como en las actions de una Card."
+    ],
+    "dont": [
+      "No uses success para algo que no es un resultado, como «Disponible»: usa info o neutral (docs/audit.md, 5.3).",
+      "No uses Badge para indicar una espera («Escribiendo…»): para eso está isLoading en Button (docs/audit.md, 5.2).",
+      "No lo uses como botón o filtro: no se puede pulsar.",
+      "No pongas iconStart y dot a la vez: el punto no se muestra."
+    ],
+    "combinations": [
+      {
+        "with": "Card",
+        "how": "En actions de la tarjeta, para su estado."
+      }
+    ]
   },
   "content": {
-    "rules": [],
-    "examples": []
+    "rules": [
+      "Una o dos palabras, sin verbo y sin punto: Activa, Pendiente, Caducada.",
+      "Mayúscula solo en la primera letra."
+    ],
+    "maxLength": 16,
+    "examples": [
+      {
+        "correct": "Caducada",
+        "incorrect": "La receta ha caducado",
+        "why": "Una etiqueta es un estado, no una frase."
+      }
+    ]
   }
 }

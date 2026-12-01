@@ -181,12 +181,42 @@
     ]
   },
   "guidelines": {
-    "do": [],
-    "dont": [],
-    "combinations": []
+    "do": [
+      "Úsalo para contar el resultado de algo que la persona acaba de hacer: Cita guardada.",
+      "Elige variant por su significado; error, solo si algo ha fallado.",
+      "Si la acción se puede deshacer, ofrece «Deshacer» en actions.",
+      "Pon los avisos en un contenedor fijo que ya esté en la pantalla, para que el lector de pantalla los lea."
+    ],
+    "dont": [
+      "No pongas en el aviso información que no está en ningún otro sitio: puede pasar desapercibido.",
+      "No muestres varios avisos a la vez para lo mismo.",
+      "No lo uses para pedir una decisión: usa Dialog.",
+      "No uses error para algo con lo que la persona puede seguir: usa warning."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "how": "En actions, un botón size=\"sm\" secondary o ghost, como «Deshacer»."
+      },
+      {
+        "with": "Dialog",
+        "how": "Después de confirmar en un diálogo, cuenta el resultado."
+      }
+    ]
   },
   "content": {
-    "rules": [],
-    "examples": []
+    "rules": [
+      "heading: lo que ha pasado, en pocas palabras: Cita guardada, Nota borrada.",
+      "description: un dato más o, si es un error, cómo arreglarlo.",
+      "Sin códigos ni palabras técnicas."
+    ],
+    "maxLength": 40,
+    "examples": [
+      {
+        "correct": "No se ha podido guardar",
+        "incorrect": "Error 500",
+        "why": "Dice qué ha pasado sin palabras técnicas."
+      }
+    ]
   }
 }

@@ -279,6 +279,19 @@ Los componentes no leen `tokens.json` directamente. El comando `npm run tokens` 
 - **Para comprobar que están al día** sin escribir nada, ejecuta `npm run tokens -- --check`. Si alguno no lo está, el comando lo dice y termina con error.
 - **Cómo se forma cada clase:** la utilidad de Tailwind seguida del nombre del token, por ejemplo `bg-` + `background-brand`. Ninguna se llama igual que una clase que ya trae Tailwind, y las escalas de Tailwind no cambian.
 
+## Reglas de uso
+
+Lo que un script no puede comprobar del todo: qué token va en cada sitio. Las de cada componente están en `guidelines` y `content` de su contrato, en `contracts/`.
+
+- **El texto secundario (`color.text.neutral.subtle`) nunca es el texto principal.** Solo para descripciones, ayudas, textos de ejemplo y datos de apoyo.
+- **Cada rol, por su significado, no por su color.** `success` es hecho o correcto, no «verde»: «Disponible» no es un éxito (docs/audit.md, 5.3).
+- **`error` solo para errores y para acciones que borran o no se pueden deshacer.** No para destacar algo importante.
+- **El fondo de la marca (`color.background.brand`) es para acciones.** No para algo que no se puede pulsar, como una burbuja de mensaje (docs/audit.md, 5.2).
+- **`inverted` solo encima del fondo sólido de su mismo rol**, y **`disabled` solo en lo desactivado**: no cumplen el contraste en otro sitio.
+- **El borde de un control es `color.border.neutral.strong`.** `color.border.neutral` es decorativo: para separar zonas, no para marcar dónde se escribe o se pulsa.
+- **`color.background.neutral.overlay` solo detrás de un diálogo**, y nunca lleva texto encima.
+- **Los tokens de componente, solo en su componente.** Una pantalla no usa `button.*` ni `card.*` para imitar un botón o una tarjeta: usa el componente o pide uno nuevo (docs/audit.md, 5.2).
+
 ## Lista de comprobación para un token nuevo
 
 - [ ] **Nivel:** está en el nivel correcto: `primitive` (qué valor es), `semantic` (para qué sirve) o `component` (dónde se usa).
@@ -296,6 +309,6 @@ Los componentes no leen `tokens.json` directamente. El comando `npm run tokens` 
 
 ## Estado actual
 
-- **`primitive`:** 169 tokens. **Todavía no cumplen la regla de `$description`:** solo 3 la tienen. Se completará en su propia PR.
-- **`semantic`:** 98 tokens. Todos tienen `$description` y solo usan alias a `primitive`.
-- **`component`:** 122 tokens: Button (36), Input (30), Card (26) y Badge (30). Todos tienen `$description` y solo usan alias a `semantic`. Los cuatro componentes ya los usan a través de sus clases de Tailwind.
+- **`primitive`:** 176 tokens. **Todavía no cumplen la regla de `$description`:** solo 3 la tienen. Se completará en su propia PR.
+- **`semantic`:** 105 tokens. Todos tienen `$description` y solo usan alias a `primitive`.
+- **`component`:** 205 tokens: Button (39), Input (34), Card (27), Badge (32), Textarea (33), Dialog (17) y Toast (23). Todos tienen `$description` y solo usan alias a `semantic`. Los siete componentes los usan a través de sus clases de Tailwind.
