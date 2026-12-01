@@ -5,7 +5,7 @@
   "import": "import { Input } from './components'",
   "purpose": "Campo para escribir un texto de una línea, con su título encima y, si hace falta, un mensaje de ayuda o de error debajo.",
   "neverUseFor": [
-    "Textos largos de varias líneas, como una nota de consulta: DSHealth todavía no tiene un campo de varias líneas; pídelo al design system.",
+    "Textos largos de varias líneas, como una nota de consulta: usa Textarea.",
     "Elegir entre opciones fijas: DSHealth todavía no tiene selectores ni casillas; pídelos al design system.",
     "Mostrar un dato que no se puede cambiar: usa texto normal, por ejemplo dentro de una Card."
   ],
@@ -299,7 +299,7 @@
     ],
     "mustEscalateToDS": [
       "Ocultar el título o ponerle un nombre distinto del que se ve.",
-      "Un icono a la derecha, un botón dentro del campo o un campo de varias líneas.",
+      "Un icono a la derecha o un botón dentro del campo.",
       "Cualquier color, radio, espacio o tipografía distintos de sus tokens."
     ]
   },

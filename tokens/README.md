@@ -80,7 +80,7 @@ Como cada valor pertenece a una sola parte, siempre se sabe qué es cada una. Po
 | `category` | ¿Qué tipo de token es? | `color` (siempre está) |
 | `element` | ¿Qué se pinta? | `background` (fondo), `text` (texto), `icon` (icono), `border` (borde). Siempre está. |
 | `role` | ¿Qué significa? | `neutral` (sin color), `brand` (la marca), `info` (información), `success` (éxito), `warning` (aviso), `error` (error o peligro) |
-| `modifier` | ¿Con qué intensidad o sobre qué? | `subtle` (más suave), `strong` (más intenso), `inverted` (para usar sobre un fondo sólido u oscuro) |
+| `modifier` | ¿Con qué intensidad o sobre qué? | `subtle` (más suave), `strong` (más intenso), `inverted` (para usar sobre un fondo sólido u oscuro), `overlay` (capa semitransparente que tapa la página detrás de un diálogo; no lleva texto encima) |
 | `state` | ¿En qué momento? | `hover` (ratón encima), `pressed` (mientras se pulsa), `disabled` (desactivado), `focus` (con el foco del teclado), `selected` (seleccionado) |
 
 - **Sin `modifier` ni `state`**, el token es el valor normal del rol. Por ejemplo, `color.background.brand` es el fondo de la marca en reposo.
@@ -135,7 +135,7 @@ Para lo que no es color, el nombre dice **qué propiedad** del componente es y, 
 
 | Parte del nombre | Valores |
 | --- | --- |
-| `property` | `padding`, `padding-x`, `gap`, `icon-size`, `radius`, `border-width`, `font-size`, `line-height`, `font-weight` y `elevation` |
+| `property` | `padding`, `padding-x`, `padding-y`, `gap`, `icon-size`, `radius`, `border-width`, `font-size`, `line-height`, `font-weight` y `elevation` |
 | `part` | Una parte con nombre del componente: `label`, `message`, `title`, `icon`, `header`, `footer`, `focus`… |
 | `size` | `sm` o `lg`, cuando el valor cambia con el tamaño del componente |
 

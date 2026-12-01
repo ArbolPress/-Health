@@ -9,7 +9,10 @@ Este archivo es la fuente: Storybook lo muestra en la página **Status**, pero n
 | Badge | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/badge.json) |
 | Button | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/button.json) |
 | Card | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/card.json) |
+| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/dialog.json) |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/input.json) |
+| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/textarea.json) |
+| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | [✅](https://github.com/ArbolPress/-Health/blob/main/contracts/toast.json) |
 
 **Qué significa cada columna:**
 - **Storybook:** el componente tiene historias con todas sus variantes y estados.

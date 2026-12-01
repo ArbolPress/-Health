@@ -7,7 +7,7 @@
   "neverUseFor": [
     "Hacer clicable toda la tarjeta: no se puede usar con el teclado como un botón; pon las acciones en su pie con Button.",
     "Maquetar una página o sus secciones: usa clases de maquetación.",
-    "Mostrar un aviso o un error importante: DSHealth todavía no tiene un componente de aviso; pídelo al design system."
+    "Avisar del resultado de algo que acaba de pasar, como «Cita guardada» o un error al guardar: usa Toast."
   ],
   "props": [
     {

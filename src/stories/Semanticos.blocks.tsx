@@ -175,7 +175,8 @@ export function BackgroundColors() {
               Aa · color.{textPath}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Contrast ratio={contrast(fg, bg)} min={modifier === 'disabled' ? null : 4.5} />
+              {/* La capa de detrás de un diálogo (overlay) no lleva texto: no se mide */}
+              {modifier !== 'overlay' && <Contrast ratio={contrast(fg, bg)} min={modifier === 'disabled' ? null : 4.5} />}
             </div>
             <Label name={`color.background.${name}`} token={token} />
           </div>
@@ -425,7 +426,7 @@ function ComponentSample({ property, value }: { property: string; value: unknown
       </span>
     )
   }
-  if (['padding', 'padding-x', 'gap'].includes(property)) {
+  if (['padding', 'padding-x', 'padding-y', 'gap'].includes(property)) {
     return (
       <div className="flex w-10 items-center">
         <div className="h-3 rounded-sm bg-sky-500" style={{ width: toCss(dimension) }} />
