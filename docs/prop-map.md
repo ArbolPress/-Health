@@ -2,7 +2,7 @@
 
 Los nombres de las props y de sus valores en DSHealth: cuál se usa y cuáles no. Se elige siempre **el nombre que un agente usaría por defecto**, el más habitual en React y en las librerías de componentes. Así, quien escriba código (una persona o un agente) acierta a la primera.
 
-> **Estado: aplicado a los componentes, pendiente de su ADR.** Este mapa cambia varios nombres del principio 4 del [ADR-001](adr/001-alcance.md): `danger` → `error`, `error` → `errorMessage`, `loading` → `isLoading` e `icon` + `iconPosition` → `iconStart` / `iconEnd`. Los cuatro componentes (Button, Input, Card y Badge), sus historias y sus contratos ya usan estos nombres. Falta el ADR que acepte el mapa y sustituya el principio 4 del ADR-001; hasta entonces, para una prop que no esté aquí, se sigue usando la tabla del ADR-001.
+> **Estado: vigente.** Lo decide el [ADR-002 · Nombres de props y variantes](adr/002-api.md), que sustituye a la tabla de nombres del principio 4 del [ADR-001](adr/001-alcance.md). Allí se explica por qué se elige siempre el nombre que un agente usaría por defecto y quién decide un nombre nuevo.
 
 ## 1. Vocabulario
 
@@ -19,6 +19,7 @@ Los nombres de las props y de sus valores en DSHealth: cuál se usa y cuáles no
 | `onChange` | `onValueChange`, `onUpdate`, `handleChange` | Lo que pasa al cambiar un valor. El evento de React de siempre. |
 | `description` | `hint`, `helperText` (como ayuda), `helpText`, `supportingText`, `subtitle` | Texto de ayuda o de apoyo: debajo de un campo (Input) o debajo del título de una tarjeta (Card). En un campo, si `invalid` es `true` y hay `errorMessage`, se muestra el error en su lugar. |
 | `heading` | `title`, `cardTitle`, `header`, `label` (en una tarjeta) | El título visible de una tarjeta o de una sección. Es un encabezado; su nivel lo dice `headingLevel`. No se llama `title` porque `title` es un atributo de HTML (ver la sección 3). |
+| `headingLevel` | `level`, `as`, `headingTag`, `titleLevel` | El nivel del encabezado del título (`heading`), con los valores 2 a 6, para que los títulos de la página sigan en orden. |
 | `label` | `title`, `text`, `caption`, `name` | El título visible de un campo, que también es su nombre accesible. `name` queda para el atributo de HTML. |
 | `children` | `content`, `text`, `body`, `label` (en un botón) | El contenido principal: el texto de un botón o de una etiqueta, o lo que va dentro de una tarjeta. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft`, `icon` (con un lado aparte) | El icono **delante** del texto. Se pasa el icono, no `<Icono />`. En un botón con solo icono, el icono va en `iconStart` y su nombre, en `aria-label`. |

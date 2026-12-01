@@ -272,7 +272,7 @@
       "rule": "ADR-001, principio 1 (todo valor visual sale de un token)",
       "detail": "El tamaño de los iconos va escrito como número (16, 18 y 20 px según el tamaño).",
       "reason": "No existe ningún token de tamaño de icono.",
-      "until": "Hasta que el ADR-002, Fundamentos, defina una escala de tamaños de icono."
+      "until": "Hasta que el ADR-004, Fundamentos, defina una escala de tamaños de icono."
     }
   ],
   "guidelines": {

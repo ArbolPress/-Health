@@ -218,7 +218,7 @@
       "required": ["name", "type", "default", "required", "description", "inherited"],
       "properties": {
         "name": {
-          "description": "Nombre de la prop, igual que en el código. Sigue la tabla de nombres del principio 4 del ADR-001.",
+          "description": "Nombre de la prop, igual que en el código. Sigue el mapa de props (docs/prop-map.md), según el ADR-002.",
           "type": "string",
           "pattern": "^[a-z][A-Za-z0-9]*$|^aria-[a-z]+$|^data-[a-z-]+$"
         },
