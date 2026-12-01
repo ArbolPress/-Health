@@ -23,7 +23,7 @@ DSHealth reúne las piezas con las que se construye la interfaz de Health: funda
 - **Siempre en una rama con PR:** nunca se trabaja directamente en `main`. Cada cambio va en su propia rama y se propone mediante una pull request.
 - **Explica los cambios sin jerga:** di qué has cambiado y por qué con palabras sencillas, para que cualquiera lo entienda aunque no programe.
 - **Si cambias `package.json`, actualiza `package-lock.json` en la misma PR**, para que los dos archivos vayan siempre a la par.
-- **Nombres de las props:** usa los del [mapa de props](docs/prop-map.md) (`variant`, `size`, `isLoading`, `iconStart`, `heading`…). Para una prop que no esté en el mapa, usa la tabla del principio 4 del [ADR-001](docs/adr/001-alcance.md). Si una prop nueva necesita un nombre que no está en ninguno, añádelo al mapa en la misma PR.
+- **Nombres de las props:** usa solo los del [mapa de props](docs/prop-map.md) (`variant`, `size`, `isLoading`, `iconStart`, `heading`…) o atributos de HTML, nunca los prohibidos. Si una prop nueva necesita un nombre que no está, elige el que un agente usaría por defecto y añádelo al mapa en la misma PR ([ADR-002](docs/adr/002-api.md)).
 
 ## Decisiones
 
@@ -35,5 +35,6 @@ Las decisiones del design system viven en `docs/adr/`, una por archivo. Cada una
 
 | ADR | Qué decide |
 | --- | --- |
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra y qué queda fuera de DSHealth, los cinco principios que debe cumplir todo cambio y la lista de comprobación de cada PR. Su principio 5 está sustituido por el ADR-003. |
-| [ADR-003 · Accesibilidad](docs/adr/003-accesibilidad.md) | Las cuatro reglas de accesibilidad de DSHealth (contraste, teclado, nombre accesible y lectura con lector de pantalla), explicadas en [`docs/accesibilidad.md`](docs/accesibilidad.md), y lo que no se cubre. El ADR-002 está reservado para Fundamentos. |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra y qué queda fuera de DSHealth, los cinco principios que debe cumplir todo cambio y la lista de comprobación de cada PR. Su principio 4 está sustituido por el ADR-002, y su principio 5, por el ADR-003. |
+| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Los nombres de las props y de sus valores son los del [mapa de props](docs/prop-map.md): siempre el que un agente usaría por defecto, sin renombrar los atributos de HTML. También dice quién decide un nombre nuevo. Sustituye al principio 4 del ADR-001. |
+| [ADR-003 · Accesibilidad](docs/adr/003-accesibilidad.md) | Las cuatro reglas de accesibilidad de DSHealth (contraste, teclado, nombre accesible y lectura con lector de pantalla), explicadas en [`docs/accesibilidad.md`](docs/accesibilidad.md), y lo que no se cubre. Fundamentos será el ADR-004. |

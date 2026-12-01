@@ -13,6 +13,8 @@
 - **Cómo se revisa:** a mano en cada PR, con la lista de comprobación que aparece al final de la sección Decisión.
 - **Revisión del 19 de noviembre de 2026:** se reescribieron los cinco principios para que todos se puedan comprobar, y se añadió la tabla «Cómo se comprueba cada principio».
 - **29 de noviembre de 2026: el principio 5 (accesibilidad) queda sustituido** por el [ADR-003 · Accesibilidad](003-accesibilidad.md). Los principios 1 a 4 siguen vigentes.
+- **1 de diciembre de 2026: el principio 4 (nombres) queda sustituido** por el [ADR-002 · Nombres de props y variantes](002-api.md), que hace del [mapa de props](../prop-map.md) la lista de nombres. Los principios 1 a 3 siguen vigentes.
+- **Cambio de número:** «Fundamentos» deja de ser el ADR-002 y pasa a ser el **ADR-004**. Donde este ADR dice «ADR-002», hablando de Fundamentos o de la lista de tokens, hay que leer «ADR-004».
 
 ## Contexto
 
@@ -127,6 +129,8 @@ Una pantalla solo puede usar componentes que tengan ✅ en esa tabla.
 
 #### 4. Un concepto, un nombre
 
+> **Sustituido por el [ADR-002 · Nombres de props y variantes](002-api.md).** Los nombres vigentes están en el [mapa de props](../prop-map.md). Este apartado se mantiene como registro de lo que se decidió.
+
 La misma idea se llama igual en todos los componentes. Solo se pueden usar los nombres de esta tabla o los atributos normales de HTML (`disabled`, `type`, `placeholder`…):
 
 | Concepto | Nombre |
@@ -178,10 +182,10 @@ La norma completa tiene decenas de criterios y no se puede revisar entera en cad
 
 | Principio | Dónde se comprueba | Qué se mira |
 | --- | --- | --- |
-| 1. Todo valor visual sale de un token | Revisando el código | Sin colores de Tailwind, hex, corchetes ni tamaños de icono numéricos. Cada clase de color, radio, texto, sombra o espaciado usa un token del ADR-002, o está anotada como excepción. |
+| 1. Todo valor visual sale de un token | Revisando el código | Sin colores de Tailwind, hex, corchetes ni tamaños de icono numéricos. Cada clase de color, radio, texto, sombra o espaciado usa un token del ADR-004, Fundamentos, o está anotada como excepción. |
 | 2. Las pantallas solo usan componentes y clases de maquetación | Revisando el código | En `src/screens/`, todas las clases están en la lista de maquetación y ninguna en la de aspecto. |
 | 3. Todo componente está documentado antes de usarse | Mirándolo en Storybook (y en `docs/componentes.md`) | Todos los valores de cada prop de opciones, y cada estado, aparecen en una historia. El componente tiene su fila con ✅. |
-| 4. Un concepto, un nombre | Revisando el código | Cada prop nueva o cambiada está en la tabla de nombres o es un atributo de HTML. |
+| 4. Un concepto, un nombre (sustituido por el ADR-002) | Revisando el código | Cada prop y cada valor nuevos o cambiados están en el mapa de props (`docs/prop-map.md`) o son atributos de HTML, y no usan ningún nombre prohibido. |
 | 5. Accesible (sustituido por el ADR-003) | Mirándolo en Storybook | Los cuatro checklists de `docs/accesibilidad.md`: contraste, teclado, nombre accesible y lectura con lector de pantalla. |
 
 ### Lista de comprobación para cada PR
@@ -191,7 +195,7 @@ Se copia en la descripción de cada PR y se marca a mano:
 - [ ] **1. Tokens (código):** sin colores de Tailwind, hex, corchetes ni tamaños de icono numéricos. Todo valor visual usa un token, o está anotado como excepción con su archivo y su línea.
 - [ ] **2. Pantallas (código):** en `src/screens/` solo hay componentes y clases de maquetación.
 - [ ] **3. Documentación (Storybook):** cada componente nuevo o cambiado muestra en sus historias todos los valores de sus props y todos sus estados, y tiene su fila con ✅ en `docs/componentes.md`.
-- [ ] **4. Nombres (código):** cada prop nueva o cambiada está en la tabla de nombres o es un atributo de HTML. Los nombres nuevos están añadidos a la tabla y a `AGENTS.md`.
+- [ ] **4. Nombres (código):** cada prop y cada valor nuevos o cambiados están en el mapa de props (`docs/prop-map.md`) o son atributos de HTML, sin nombres prohibidos. Los nombres nuevos están añadidos al mapa en la misma PR (ADR-002).
 - [ ] **5. Accesibilidad (Storybook):** se cumplen los cuatro checklists de `docs/accesibilidad.md` en lo que cambia la PR (ADR-003).
 
 ## Consecuencias
