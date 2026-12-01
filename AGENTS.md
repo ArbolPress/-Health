@@ -70,6 +70,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato, y las 
 - `docs/audit.md`: la auditoría del sistema antes de las reglas.
 - `docs/adr/`: las decisiones (ver «Decisiones»).
 - `scripts/`: los programas de `npm run tokens`, `npm run contrast` y `npm run contracts`.
+- `figma/variables.json`: qué variable y qué estilo de Figma corresponde a cada token, y cuándo se sincronizó por última vez. Lo escribe la skill `tokens-to-figma`.
 - `.claude/skills/`: las skills, como `tokens-to-figma`, que pasa los tokens a Figma.
 - `.github/workflows/storybook.yml`: publica Storybook en GitHub Pages al fusionar a `main`.
 
@@ -90,7 +91,6 @@ Las de cada componente están en `guidelines` y `content` de su contrato, y las 
 ## Errores típicos
 
 Sacados de [`docs/audit.md`](docs/audit.md):
-
 1. **Inventar valores en una pantalla**, como `size-14`, `text-lg`, `rounded-2xl` o un icono de 28 px (5.1).
 2. **Copiar los estilos de un componente en vez de usarlo**, como una caja con el borde de una Card (5.2).
 3. **Construir a mano lo que debería ser un componente**, como un estado vacío o una burbuja de mensaje: se crea el componente primero (5.2).
