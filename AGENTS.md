@@ -42,7 +42,7 @@ Todo lo nuevo (componente, pantalla o prototipo) cumple esto antes de darlo por 
 
 1. **Sin valores escritos a mano:** ni hex, ni valores entre corchetes, ni colores o escalas de Tailwind, ni tamaños de icono con número. Solo clases de tokens ([`docs/tokens.md`](docs/tokens.md)). *Se comprueba* buscándolos en `src/components/` y `src/screens/` (salvo `antes.tsx`, la foto de antes de las reglas).
 2. **Solo nombres del mapa de props:** cada prop y cada valor están en [`docs/prop-map.md`](docs/prop-map.md) o son atributos de HTML, y ninguno está prohibido. *Se comprueba* comparando las props con el mapa.
-3. **Cada componente con su contrato** en `contracts/`, que cumple `contracts/contract.schema.json` y lista todos sus tokens. *Se comprueba* validándolo con el esquema.
+3. **Cada componente con su contrato** en `contracts/`, que cumple `contracts/contract.schema.json` y lista todos sus tokens. *Se comprueba* con `npm run contracts`.
 4. **Cada componente accesible según [`docs/accesibilidad.md`](docs/accesibilidad.md).** *Se comprueba* con su historia «Teclado» y el panel Accessibility de Storybook, sin fallos, y con `npm run contrast -- --check`.
 
 ## Reglas de uso
@@ -69,7 +69,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato, y las 
 - `docs/tokens.md` y `docs/contraste.md`: la clase de cada token y el contraste de cada pareja. Se generan; no se editan a mano.
 - `docs/audit.md`: la auditoría del sistema antes de las reglas.
 - `docs/adr/`: las decisiones (ver «Decisiones»).
-- `scripts/`: los programas de `npm run tokens` y `npm run contrast`.
+- `scripts/`: los programas de `npm run tokens`, `npm run contrast` y `npm run contracts`.
 - `.github/workflows/storybook.yml`: publica Storybook en GitHub Pages al fusionar a `main`.
 
 ## Comandos
@@ -84,6 +84,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato, y las 
 | `npm run build-storybook` | Compilar Storybook |
 | `npm run tokens` | Generar el CSS y `docs/tokens.md` desde `tokens/tokens.json`; con `-- --check`, solo comprueba que están al día |
 | `npm run contrast` | Medir el contraste de los colores; con `-- --check`, solo comprueba |
+| `npm run contracts` | Comprobar que cada contrato cumple su esquema y lista sus tokens |
 
 ## Errores típicos
 
