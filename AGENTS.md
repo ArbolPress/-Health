@@ -23,7 +23,7 @@ DSHealth reúne las piezas con las que se construye la interfaz de Health: funda
 - **Siempre en una rama con PR:** nunca se trabaja directamente en `main`. Cada cambio va en su propia rama y se propone mediante una pull request.
 - **Explica los cambios sin jerga:** di qué has cambiado y por qué con palabras sencillas, para que cualquiera lo entienda aunque no programe.
 - **Si cambias `package.json`, actualiza `package-lock.json` en la misma PR**, para que los dos archivos vayan siempre a la par.
-- **Nombres de las props:** usa los de la tabla del principio 4 del [ADR-001](docs/adr/001-alcance.md) (`variant`, `size`, `loading`, `icon`, `headingLevel`…). Si una prop nueva necesita un nombre que no está, añádelo a esa tabla en la misma PR.
+- **Nombres de las props:** usa los del [mapa de props](docs/prop-map.md) (`variant`, `size`, `isLoading`, `iconStart`, `heading`…). Para una prop que no esté en el mapa, usa la tabla del principio 4 del [ADR-001](docs/adr/001-alcance.md). Si una prop nueva necesita un nombre que no está en ninguno, añádelo al mapa en la misma PR.
 
 ## Decisiones
 

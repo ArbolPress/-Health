@@ -103,19 +103,19 @@ export default function Antes() {
     <div className="mx-auto flex h-full max-w-3xl flex-col gap-4 p-4 sm:p-6">
       {/* Cabecera */}
       <Card
-        padding="sm"
-        icon={IconMessageChatbot}
-        title="Asistente de salud"
+        size="sm"
+        iconStart={IconMessageChatbot}
+        heading="Asistente de salud"
         description="Cuéntale cómo te sientes. Te escucha y te ayuda a llevar un registro."
         action={
           <div className="flex items-center gap-2">
-            <Badge color="success" size="sm" dot>
+            <Badge variant="success" size="sm" dot>
               Disponible
             </Badge>
             <Button
               variant="ghost"
               size="sm"
-              icon={IconMessagePlus}
+              iconStart={IconMessagePlus}
               aria-label="Nueva conversación"
               onClick={startOver}
               disabled={isEmpty}
@@ -143,7 +143,7 @@ export default function Antes() {
             <ul className="flex max-w-md flex-wrap justify-center gap-2">
               {suggestions.map(({ icon, text }) => (
                 <li key={text}>
-                  <Button variant="secondary" size="sm" icon={icon} onClick={() => send(text)}>
+                  <Button variant="secondary" size="sm" iconStart={icon} onClick={() => send(text)}>
                     {text}
                   </Button>
                 </li>
@@ -177,7 +177,7 @@ export default function Antes() {
             })}
             {typing && (
               <li className="flex items-start">
-                <Badge color="neutral" size="sm">
+                <Badge variant="neutral" size="sm">
                   El asistente está escribiendo…
                 </Badge>
               </li>
@@ -199,7 +199,7 @@ export default function Antes() {
         />
         <Button
           type="submit"
-          icon={IconSend}
+          iconStart={IconSend}
           aria-label="Enviar mensaje"
           disabled={!draft.trim() || typing}
         />

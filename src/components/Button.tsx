@@ -2,21 +2,19 @@ import { useRef, type ComponentProps, type ReactNode } from 'react'
 import { IconLoader2, type Icon } from '@tabler/icons-react'
 import { useAccessibleNameCheck } from './accessibleName'
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'error'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
 type ButtonBaseProps = Omit<ComponentProps<'button'>, 'children'> & {
-  /** Estilo del botón. Por defecto, `primary`. */
+  /** Estilo del botón. Por defecto, `primary`. Los nombres siguen docs/prop-map.md. */
   variant?: ButtonVariant
   /** Tamaño del botón. Por defecto, `md`. */
   size?: ButtonSize
-  /** Lado en el que aparece el icono. Por defecto, `left`. */
-  iconPosition?: 'left' | 'right'
   /**
    * Muestra un indicador de carga e ignora los clics mientras dura. El botón no se
    * desactiva: así no pierde el foco del teclado al empezar a cargar.
    */
-  loading?: boolean
+  isLoading?: boolean
   /** Ocupa todo el ancho disponible. */
   fullWidth?: boolean
 }
@@ -24,15 +22,19 @@ type ButtonBaseProps = Omit<ComponentProps<'button'>, 'children'> & {
 type ButtonWithTextProps = ButtonBaseProps & {
   /** Texto del botón. */
   children: ReactNode
-  /** Icono de Tabler que se muestra junto al texto. */
-  icon?: Icon
+  /** Icono de Tabler delante del texto. */
+  iconStart?: Icon
+  /** Icono de Tabler detrás del texto. */
+  iconEnd?: Icon
 }
 
 type IconOnlyButtonProps = ButtonBaseProps & {
   /** Sin texto: el botón muestra solo el icono. */
   children?: undefined
   /** Icono de Tabler. Obligatorio cuando el botón no tiene texto. */
-  icon: Icon
+  iconStart: Icon
+  /** No se usa: el botón con solo icono lleva su icono en `iconStart`. */
+  iconEnd?: never
   /**
    * Descripción de la acción para lectores de pantalla y para el
    * texto que aparece al pasar el ratón. Obligatoria cuando el botón no tiene texto.
@@ -60,7 +62,7 @@ const variantClasses: Record<ButtonVariant, string> = {
     'text-button-text-brand',
     'enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed',
   ].join(' '),
-  danger: [
+  error: [
     'bg-button-background-error text-button-text-error-inverted',
     'enabled:hover:bg-button-background-error-hover enabled:active:bg-button-background-error-pressed',
     'disabled:bg-button-background-neutral-disabled',
@@ -72,7 +74,7 @@ const iconClasses: Record<ButtonVariant, string> = {
   primary: 'text-button-icon-brand-inverted',
   secondary: 'text-button-icon-neutral',
   ghost: 'text-button-icon-brand',
-  danger: 'text-button-icon-error-inverted',
+  error: 'text-button-icon-error-inverted',
 }
 
 // Botón con texto: alto fijo y espacio a los lados
@@ -94,9 +96,9 @@ const iconSizes: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 }
 export function Button({
   variant = 'primary',
   size = 'md',
-  icon: IconComponent,
-  iconPosition = 'left',
-  loading = false,
+  iconStart: IconStart,
+  iconEnd: IconEnd,
+  isLoading = false,
   fullWidth = false,
   disabled,
   type = 'button',
@@ -113,7 +115,7 @@ export function Button({
   useAccessibleNameCheck(
     buttonRef,
     'Button',
-    'Escribe un texto dentro del botón o, si solo lleva icono, usa la prop icon con un aria-label que diga qué hace: <Button icon={IconTrash} aria-label="Borrar cita" />.',
+    'Escribe un texto dentro del botón o, si solo lleva icono, usa iconStart con un aria-label que diga qué hace: <Button iconStart={IconTrash} aria-label="Borrar cita" />.',
   )
   const setRef = (node: HTMLButtonElement | null) => {
     buttonRef.current = node
@@ -124,11 +126,13 @@ export function Button({
   const iconOnly = children === undefined || children === null
   const iconSize = iconSizes[size]
   const iconColor = `${iconClasses[variant]} group-disabled:text-button-icon-neutral-disabled`
-  const icon = loading ? (
+  // Mientras carga, el círculo que gira ocupa el lugar del icono de delante
+  const startIcon = isLoading ? (
     <IconLoader2 size={iconSize} className={`animate-spin ${iconColor}`} aria-hidden />
-  ) : IconComponent ? (
-    <IconComponent size={iconSize} className={iconColor} aria-hidden />
+  ) : IconStart ? (
+    <IconStart size={iconSize} className={iconColor} aria-hidden />
   ) : null
+  const endIcon = IconEnd ? <IconEnd size={iconSize} className={iconColor} aria-hidden /> : null
 
   // Mientras carga, el botón sigue pudiendo tener el foco (si se desactivara, el
   // foco se perdería y volvería al principio de la página), pero ignora los clics
@@ -138,10 +142,10 @@ export function Button({
   // de docs/accesibilidad.md), mientras carga el nombre del botón lo dice: con texto,
   // se añade «Cargando» oculto a la vista; con solo icono, se añade a su aria-label.
   const ariaLabel = props['aria-label']
-  const loadingAriaLabel = loading && ariaLabel ? `${ariaLabel}, cargando` : ariaLabel
+  const loadingAriaLabel = isLoading && ariaLabel ? `${ariaLabel}, cargando` : ariaLabel
 
   const handleClick: typeof onClick = (event) => {
-    if (loading) {
+    if (isLoading) {
       event.preventDefault()
       return
     }
@@ -153,8 +157,8 @@ export function Button({
       ref={setRef}
       type={type}
       disabled={disabled}
-      aria-disabled={loading || undefined}
-      aria-busy={loading || undefined}
+      aria-disabled={isLoading || undefined}
+      aria-busy={isLoading || undefined}
       onClick={handleClick}
       // En el botón con solo icono, la descripción también aparece al pasar el ratón
       title={title ?? (iconOnly ? props['aria-label'] : undefined)}
@@ -173,13 +177,13 @@ export function Button({
       aria-label={loadingAriaLabel}
     >
       {iconOnly ? (
-        icon
+        startIcon
       ) : (
         <>
-          {iconPosition === 'left' && icon}
+          {startIcon}
           {children}
-          {loading && <span className="sr-only">Cargando</span>}
-          {iconPosition === 'right' && icon}
+          {isLoading && <span className="sr-only">Cargando</span>}
+          {endIcon}
         </>
       )}
     </button>

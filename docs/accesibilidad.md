@@ -139,7 +139,7 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 | --- | --- | --- |
 | **Su texto** | Botones y enlaces con texto visible | `<Button>Guardar</Button>` → «Guardar, botón» |
 | **Su `label`** | Campos de formulario | `<Input label="Correo electrónico" />` → «Correo electrónico, campo de texto» |
-| **Un `aria-label`** | Cuando no hay texto visible, por ejemplo un botón con solo icono | `<Button icon={IconTrash} aria-label="Borrar cita" />` → «Borrar cita, botón» |
+| **Un `aria-label`** | Cuando no hay texto visible, por ejemplo un botón con solo icono | `<Button iconStart={IconTrash} aria-label="Borrar cita" />` → «Borrar cita, botón» |
 
 - **En DSHealth, el código ayuda a cumplirla:**
   - **TypeScript** no deja compilar un `Input` sin `label`, ni un `Button` con solo icono sin `aria-label`. Tampoco deja dar a un `Input` un `aria-label`: su nombre es siempre su título visible, para que lo que se oye coincida con lo que se ve.
@@ -155,8 +155,8 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 **✅ Correcto**
 
 ```tsx
-<Button icon={IconMicrophone} aria-label="Grabar consulta" />
-<Input label="Buscar medicamento" icon={IconSearch} placeholder="Ibuprofeno" />
+<Button iconStart={IconMicrophone} aria-label="Grabar consulta" />
+<Input label="Buscar medicamento" iconStart={IconSearch} placeholder="Ibuprofeno" />
 ```
 
 **❌ Incorrecto**
@@ -165,13 +165,13 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 // Un botón de icono sin nombre: el lector solo dice «botón»
 <button><IconMicrophone /></button>
 <Button><IconMicrophone /></Button>           // DSHealth avisa en la consola
-<Button icon={IconMicrophone} aria-label="" /> // DSHealth avisa en la consola
+<Button iconStart={IconMicrophone} aria-label="" /> // DSHealth avisa en la consola
 
 // El texto de ejemplo no es un nombre: desaparece al escribir y muchos lectores no lo leen
 <input placeholder="Correo electrónico" />
 
 // Un nombre que no dice qué hace
-<Button icon={IconTrash} aria-label="Icono de papelera" />
+<Button iconStart={IconTrash} aria-label="Icono de papelera" />
 ```
 
 **Checklist**
@@ -221,7 +221,7 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 <h3>Dentista</h3>
 
 // El icono acompaña a un texto que ya lo dice: se oculta
-<Badge color="danger" icon={IconAlertTriangle}>Urgente</Badge>
+<Badge variant="error" iconStart={IconAlertTriangle}>Urgente</Badge>
 
 // El icono está solo y dice algo: lleva nombre
 <IconAlertTriangle role="img" aria-label="Aviso" />

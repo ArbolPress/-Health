@@ -12,10 +12,10 @@
   "props": [
     {
       "name": "variant",
-      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "type": "'primary' | 'secondary' | 'ghost' | 'error'",
       "default": "primary",
       "required": false,
-      "description": "Estilo del botón: primary para la acción principal, secondary y ghost para las secundarias, danger para acciones que borran o no se pueden deshacer.",
+      "description": "Estilo del botón: primary para la acción principal, secondary y ghost para las secundarias, error para acciones que borran o no se pueden deshacer.",
       "inherited": false
     },
     {
@@ -31,23 +31,23 @@
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "Texto del botón. Si no hay texto, el botón muestra solo el icono y entonces icon y aria-label son obligatorios.",
+      "description": "Texto del botón. Si no hay texto, el botón muestra solo el icono, y entonces iconStart y aria-label son obligatorios.",
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "Icon (de Tabler)",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler junto al texto. Se pasa el icono, no <Icono />. Obligatorio si el botón no tiene texto.",
+      "description": "Icono de Tabler delante del texto. Se pasa el icono, no <Icono />. Obligatorio si el botón no tiene texto.",
       "inherited": false
     },
     {
-      "name": "iconPosition",
-      "type": "'left' | 'right'",
-      "default": "left",
+      "name": "iconEnd",
+      "type": "Icon (de Tabler)",
+      "default": null,
       "required": false,
-      "description": "Lado del texto en el que aparece el icono.",
+      "description": "Icono de Tabler detrás del texto. No se usa en el botón con solo icono.",
       "inherited": false
     },
     {
@@ -59,7 +59,7 @@
       "inherited": true
     },
     {
-      "name": "loading",
+      "name": "isLoading",
       "type": "boolean",
       "default": false,
       "required": false,
@@ -95,7 +95,7 @@
       "type": "(event) => void",
       "default": null,
       "required": false,
-      "description": "Lo que pasa al pulsarlo. Mientras carga (loading), no se llama.",
+      "description": "Lo que pasa al pulsarlo. Mientras carga (isLoading), no se llama.",
       "inherited": true
     },
     {
@@ -127,7 +127,7 @@
     "intrinsic": [
       {
         "name": "hover",
-        "description": "Con el ratón encima, el fondo se oscurece (primary y danger) o se vuelve gris (secondary y ghost)."
+        "description": "Con el ratón encima, el fondo se oscurece (primary y error) o se vuelve gris (secondary y ghost)."
       },
       {
         "name": "pressed",
@@ -145,7 +145,7 @@
       },
       {
         "name": "loading",
-        "description": "El icono pasa a ser un círculo que gira, el cursor indica espera y los clics se ignoran; sigue pudiendo tener el foco."
+        "description": "Con isLoading, el icono de delante pasa a ser un círculo que gira, el cursor indica espera y los clics se ignoran; sigue pudiendo tener el foco."
       }
     ]
   },
@@ -157,10 +157,10 @@
       "description": "El botón: fondo, borde (en secondary), redondeo y anillo de foco."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "Icon de Tabler",
       "optional": true,
-      "description": "Icono junto al texto o solo, si se pasa icon. Oculto al lector de pantalla."
+      "description": "Icono delante del texto, o solo, si se pasa iconStart. Oculto al lector de pantalla."
     },
     {
       "part": "label",
@@ -169,16 +169,22 @@
       "description": "Texto del botón. No aparece en el botón con solo icono."
     },
     {
+      "part": "icon-end",
+      "element": "Icon de Tabler",
+      "optional": true,
+      "description": "Icono detrás del texto, si se pasa iconEnd. Oculto al lector de pantalla."
+    },
+    {
       "part": "spinner",
       "element": "IconLoader2 de Tabler",
       "optional": true,
-      "description": "Círculo que gira mientras carga, en el lugar del icono. Oculto al lector de pantalla."
+      "description": "Círculo que gira mientras carga (isLoading), en el lugar del icono de delante. Oculto al lector de pantalla."
     },
     {
       "part": "loading-text",
       "element": "span (sr-only)",
       "optional": true,
-      "description": "Palabra «Cargando», oculta a la vista, que lee el lector de pantalla mientras carga un botón con texto."
+      "description": "Palabra «Cargando», oculta a la vista, que lee el lector de pantalla mientras carga (isLoading) un botón con texto."
     }
   ],
   "tokens": [
@@ -240,7 +246,7 @@
       }
     ],
     "notes": [
-      "Nombre accesible (regla 3): sale de su texto o, si solo tiene icono, de aria-label, que entonces es obligatorio (TypeScript no compila sin él). Mientras se desarrolla, avisa en la consola si se queda sin nombre: aria-label vacío o con espacios, o un icono como único contenido (<Button><IconTrash /></Button>).",
+      "Nombre accesible (regla 3): sale de su texto o, si solo tiene icono, de aria-label, que entonces es obligatorio (TypeScript no compila sin él). Mientras se desarrolla, avisa en la consola si se queda sin nombre: aria-label vacío o con espacios, o un icono como único contenido (<Button><IconTrash /></Button> en lugar de <Button iconStart={IconTrash} aria-label=\"Borrar cita\" />).",
       "Lector de pantalla (regla 4): los iconos y el círculo de carga están ocultos (aria-hidden). Mientras carga, el nombre lo dice: «Guardar, cargando».",
       "Teclado (regla 2): pasa su prueba «Teclado» de Storybook. Foco con anillo doble (tokens button.border.focus y button.border.inverted.focus) y sin pérdida del foco al cargar.",
       "Contraste (regla 1): sus 20 parejas de colores pasan y están en docs/contraste.md; la más justa es el anillo de foco sobre el fondo base, 3,85:1 (mínimo 3:1). El texto de las cuatro variantes pasa 4,5:1 también con el ratón encima y al pulsar.",

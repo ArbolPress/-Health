@@ -11,11 +11,11 @@ const meta = {
   tags: ['autodocs'],
   args: { children: 'Pendiente' },
   argTypes: {
-    color: {
-      options: ['neutral', 'info', 'success', 'warning', 'danger'],
+    variant: {
+      options: ['neutral', 'info', 'success', 'warning', 'error'],
       control: { type: 'inline-radio' },
     },
-    icon: {
+    iconStart: {
       options: ['Ninguno', 'IconCheck', 'IconClock', 'IconAlertTriangle', 'IconInfoCircle', 'IconX'],
       mapping: {
         Ninguno: undefined,
@@ -36,15 +36,15 @@ type Story = StoryObj<typeof meta>
 /** La etiqueta por defecto. Cambia sus opciones en el panel de controles. */
 export const Default: Story = {}
 
-/** Los cinco colores según su significado. */
-export const Colores: Story = {
+/** Las cinco variantes, según su significado. */
+export const Variantes: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge {...args} color="neutral">Neutral</Badge>
-      <Badge {...args} color="info">Info</Badge>
-      <Badge {...args} color="success">Hecho</Badge>
-      <Badge {...args} color="warning">Pendiente</Badge>
-      <Badge {...args} color="danger">Urgente</Badge>
+      <Badge {...args} variant="neutral">Neutral</Badge>
+      <Badge {...args} variant="info">Info</Badge>
+      <Badge {...args} variant="success">Hecho</Badge>
+      <Badge {...args} variant="warning">Pendiente</Badge>
+      <Badge {...args} variant="error">Urgente</Badge>
     </div>
   ),
 }
@@ -59,15 +59,15 @@ export const Tamaños: Story = {
   ),
 }
 
-/** Con un icono antes del texto. */
+/** Con un icono delante del texto (iconStart). */
 export const ConIcono: Story = {
   name: 'Con icono',
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge {...args} color="info" icon={IconInfoCircle}>Nueva</Badge>
-      <Badge {...args} color="success" icon={IconCheck}>Hecho</Badge>
-      <Badge {...args} color="warning" icon={IconClock}>Pendiente</Badge>
-      <Badge {...args} color="danger" icon={IconAlertTriangle}>Urgente</Badge>
+      <Badge {...args} variant="info" iconStart={IconInfoCircle}>Nueva</Badge>
+      <Badge {...args} variant="success" iconStart={IconCheck}>Hecho</Badge>
+      <Badge {...args} variant="warning" iconStart={IconClock}>Pendiente</Badge>
+      <Badge {...args} variant="error" iconStart={IconAlertTriangle}>Urgente</Badge>
     </div>
   ),
 }
@@ -77,9 +77,9 @@ export const ConPunto: Story = {
   name: 'Con punto',
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge {...args} color="neutral" dot>Borrador</Badge>
-      <Badge {...args} color="success" dot>Activa</Badge>
-      <Badge {...args} color="danger" dot>Caducada</Badge>
+      <Badge {...args} variant="neutral" dot>Borrador</Badge>
+      <Badge {...args} variant="success" dot>Activa</Badge>
+      <Badge {...args} variant="error" dot>Caducada</Badge>
     </div>
   ),
 }
@@ -91,9 +91,9 @@ export const ConPunto: Story = {
 export const Teclado: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Badge color="info" icon={IconInfoCircle}>Nueva</Badge>
-      <Badge color="success" dot>Activa</Badge>
-      <Badge color="danger">Urgente</Badge>
+      <Badge variant="info" iconStart={IconInfoCircle}>Nueva</Badge>
+      <Badge variant="success" dot>Activa</Badge>
+      <Badge variant="error">Urgente</Badge>
       <Button size="sm">Siguiente</Button>
     </div>
   ),

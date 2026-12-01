@@ -17,11 +17,13 @@ export type InputProps = Omit<ComponentProps<'input'>, 'size' | 'aria-label' | '
   /** No se usa: el nombre del campo es su `label`. */
   'aria-labelledby'?: never
   /** Texto de ayuda debajo del campo. */
-  hint?: string
-  /** Mensaje de error. Si existe, el campo se marca en rojo y sustituye a la ayuda. */
-  error?: string
-  /** Icono de Tabler que se muestra dentro del campo, a la izquierda. */
-  icon?: Icon
+  description?: string
+  /** El valor no es válido: el campo se marca en rojo y se anuncia como no válido. */
+  invalid?: boolean
+  /** Texto que explica el error. Solo se muestra si `invalid` es `true`, y sustituye a la ayuda. */
+  errorMessage?: string
+  /** Icono de Tabler dentro del campo, delante del texto. */
+  iconStart?: Icon
   /** Tamaño del campo. Por defecto, `md`. */
   size?: InputSize
 }
@@ -47,9 +49,10 @@ const iconSizes: Record<InputSize, number> = { sm: 16, md: 18, lg: 20 }
 
 export function Input({
   label,
-  hint,
-  error,
-  icon: IconComponent,
+  description,
+  invalid = false,
+  errorMessage,
+  iconStart: IconStart,
   size = 'md',
   id,
   required,
@@ -74,7 +77,9 @@ export function Input({
   const generatedId = useId()
   const inputId = id ?? generatedId
   const messageId = `${inputId}-message`
-  const message = error ?? hint
+  // Con error, su mensaje sustituye a la ayuda (los nombres siguen docs/prop-map.md)
+  const showError = invalid && Boolean(errorMessage)
+  const message = showError ? errorMessage : description
 
   return (
     <div className={['flex flex-col gap-input-gap', className].join(' ')}>
@@ -94,13 +99,13 @@ export function Input({
           // de color (ring); por fuera, blanco (outline).
           'focus-within:ring-input-border-width-focus focus-within:ring-input-border-focus',
           'focus-within:outline-solid focus-within:outline-input-border-width-focus focus-within:outline-offset-input-border-width-focus focus-within:outline-input-border-inverted-focus',
-          error ? 'border-input-border-error' : 'border-input-border-neutral-strong',
+          invalid ? 'border-input-border-error' : 'border-input-border-neutral-strong',
           'has-disabled:cursor-not-allowed has-disabled:border-input-border-neutral has-disabled:bg-input-background-neutral-disabled',
           boxSizeClasses[size],
         ].join(' ')}
       >
-        {IconComponent && (
-          <IconComponent
+        {IconStart && (
+          <IconStart
             size={iconSizes[size]}
             aria-hidden
             className="pointer-events-none shrink-0 text-input-icon-neutral-subtle"
@@ -110,7 +115,7 @@ export function Input({
           ref={setRef}
           id={inputId}
           required={required}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={invalid || undefined}
           aria-describedby={message ? messageId : undefined}
           className={[
             'h-full min-w-0 flex-1 bg-transparent outline-none',
@@ -127,10 +132,10 @@ export function Input({
           id={messageId}
           className={[
             'flex items-center gap-input-gap text-input-message',
-            error ? 'text-input-text-error' : 'text-input-text-neutral-subtle',
+            showError ? 'text-input-text-error' : 'text-input-text-neutral-subtle',
           ].join(' ')}
         >
-          {error && <IconAlertCircle size={16} aria-hidden className="shrink-0 text-input-icon-error" />}
+          {showError && <IconAlertCircle size={16} aria-hidden className="shrink-0 text-input-icon-error" />}
           {message}
         </p>
       )}
