@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ArbolPress/-Health/contracts/contract.schema.json",
+  "title": "Contrato de componente de DSHealth",
+  "description": "Define cómo es el contrato de cualquier componente de DSHealth: qué es, cuándo se usa y cuándo no, sus props, estados, partes, tokens, accesibilidad, alcance y gobierno. Un contrato es un archivo JSON por componente que sigue este esquema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "file",
+    "import",
+    "purpose",
+    "neverUseFor",
+    "props",
+    "states",
+    "anatomy",
+    "tokens",
+    "a11y",
+    "usage",
+    "governance"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Ruta a este esquema, para que los editores validen el contrato mientras se escribe.",
+      "type": "string"
+    },
+    "name": {
+      "description": "Nombre del componente, igual que en el código, con mayúscula inicial. Por ejemplo, «Button».",
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "file": {
+      "description": "Archivo donde vive el componente, desde la raíz del repositorio. Por ejemplo, «src/components/Button.tsx».",
+      "type": "string",
+      "pattern": "^src/components/[A-Z][A-Za-z0-9]*\\.tsx$"
+    },
+    "import": {
+      "description": "Línea exacta para importar el componente. Por ejemplo, «import { Button } from './components'».",
+      "type": "string",
+      "pattern": "^import \\{ [A-Z][A-Za-z0-9]*(, [A-Za-z][A-Za-z0-9]*)* \\} from '[^']+'$"
+    },
+    "purpose": {
+      "description": "Para qué sirve el componente, en una o dos frases sin jerga.",
+      "type": "string",
+      "minLength": 10
+    },
+    "neverUseFor": {
+      "description": "Casos en los que no se debe usar, cada uno con qué usar en su lugar si existe. Por ejemplo, «Navegar a otra página: usa un enlace».",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 3 }
+    },
+    "props": {
+      "description": "Todas las props que acepta el componente.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/prop" }
+    },
+    "states": {
+      "description": "Estados en los que puede estar el componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intrinsic", "authored"],
+      "properties": {
+        "intrinsic": {
+          "description": "Estados que produce quien lo usa o el navegador, sin que lo decida el código: con el ratón encima, pulsado, con el foco…",
+          "type": "array",
+          "items": { "$ref": "#/$defs/state" }
+        },
+        "authored": {
+          "description": "Estados que decide el código con una prop: desactivado, cargando, con error…",
+          "type": "array",
+          "items": { "$ref": "#/$defs/state" }
+        }
+      }
+    },
+    "anatomy": {
+      "description": "Partes que forman el componente, de fuera hacia dentro y en el orden en que aparecen.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/anatomyPart" }
+    },
+    "tokens": {
+      "description": "Tokens de la capa component de tokens/tokens.json que usa el componente, con su ruta completa. Por ejemplo, «component.button.background.brand.hover».",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^component\\.[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+      }
+    },
+    "a11y": {
+      "description": "Cómo cumple el componente las reglas de docs/accesibilidad.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "keyboard", "notes"],
+      "properties": {
+        "role": {
+          "description": "Rol que anuncia el lector de pantalla, como «button» o «textbox». «none» si el componente no tiene un rol propio, como una tarjeta.",
+          "type": "string",
+          "minLength": 1
+        },
+        "keyboard": {
+          "description": "Teclas que funcionan con el componente y qué hace cada una. Vacío si no se puede usar con el teclado porque no es interactivo.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/keyboardKey" }
+        },
+        "notes": {
+          "description": "Otros detalles de accesibilidad: de dónde sale su nombre accesible, qué está oculto al lector de pantalla, qué avisa en la consola…",
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        }
+      }
+    },
+    "usage": {
+      "description": "Si el componente sirve en cualquier pantalla o solo en algunas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope"],
+      "properties": {
+        "scope": {
+          "description": "«general» si sirve en cualquier pantalla de Health; «specific» si solo tiene sentido en algunas.",
+          "enum": ["general", "specific"]
+        },
+        "where": {
+          "description": "Dónde tiene sentido, solo si el alcance es «specific». Por ejemplo, «Conversación con el asistente de IA».",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 3 }
+        }
+      },
+      "if": { "properties": { "scope": { "const": "specific" } } },
+      "then": { "required": ["where"] },
+      "else": { "not": { "required": ["where"] } }
+    },
+    "governance": {
+      "description": "Qué se puede cambiar del componente en una pantalla y qué hay que pedir al design system.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mayExtendLocally", "mustEscalateToDS"],
+      "properties": {
+        "mayExtendLocally": {
+          "description": "Lo que una pantalla puede ajustar por su cuenta sin cambiar el componente, como su ancho o su posición.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "mustEscalateToDS": {
+          "description": "Lo que no se cambia en una pantalla: hay que pedirlo al design system con una PR, como una variante nueva o un color distinto.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        }
+      }
+    },
+    "composedOf": {
+      "description": "Opcional. Otros componentes de DSHealth que usa por dentro, por su nombre. Por ejemplo, Card puede llevar Button y Badge.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" }
+    },
+    "exceptions": {
+      "description": "Opcional. Lo que el componente todavía no cumple de las reglas del design system, por qué y hasta cuándo.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/exception" }
+    },
+    "guidelines": {
+      "description": "Opcional. Cómo se usa bien el componente y cómo se combina con otros.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "do": {
+          "description": "Buenas prácticas: lo que conviene hacer al usarlo.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "dont": {
+          "description": "Malas prácticas: lo que hay que evitar al usarlo.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "combinations": {
+          "description": "Cómo se combina con otros componentes.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/combination" }
+        }
+      }
+    },
+    "content": {
+      "description": "Opcional. Cómo se escribe el texto del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "rules": {
+          "description": "Reglas de redacción. Por ejemplo, «Empieza por un verbo: Guardar, Ver receta».",
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "maxLength": {
+          "description": "Número máximo de caracteres recomendado para su texto principal.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "examples": {
+          "description": "Ejemplos de texto bien y mal escrito.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/contentExample" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "prop": {
+      "description": "Una prop del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "default", "required", "description", "inherited"],
+      "properties": {
+        "name": {
+          "description": "Nombre de la prop, igual que en el código. Sigue la tabla de nombres del principio 4 del ADR-001.",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$|^aria-[a-z]+$|^data-[a-z-]+$"
+        },
+        "type": {
+          "description": "Tipo de la prop, como en TypeScript. Por ejemplo, «'primary' | 'secondary'», «boolean» o «ReactNode».",
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {
+          "description": "Valor que usa si no se indica. null si no tiene valor por defecto.",
+          "type": ["string", "number", "boolean", "null"]
+        },
+        "required": {
+          "description": "true si hay que pasarla siempre.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Para qué sirve la prop, en una frase sin jerga.",
+          "type": "string",
+          "minLength": 3
+        },
+        "inherited": {
+          "description": "true si la prop viene de HTML (como disabled, type o placeholder) y el componente solo la pasa al elemento; false si es propia de DSHealth.",
+          "type": "boolean"
+        }
+      }
+    },
+    "state": {
+      "description": "Un estado del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": {
+          "description": "Nombre del estado, con los valores de la fórmula de tokens/README.md cuando existan: hover, pressed, focus, disabled, selected… o el de su prop, como loading o error.",
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*$"
+        },
+        "description": {
+          "description": "Qué cambia en el componente en ese estado.",
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "anatomyPart": {
+      "description": "Una parte del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["part", "element", "optional", "description"],
+      "properties": {
+        "part": {
+          "description": "Nombre de la parte, en minúsculas y con guiones. Por ejemplo, «container», «label» o «icon».",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "element": {
+          "description": "Elemento HTML o componente que la dibuja. Por ejemplo, «button», «label», «h3» o «Icon de Tabler».",
+          "type": "string",
+          "minLength": 1
+        },
+        "optional": {
+          "description": "true si la parte solo aparece en algunos casos, por ejemplo cuando se pasa una prop.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Qué es la parte y cuándo aparece.",
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "keyboardKey": {
+      "description": "Una tecla y lo que hace en el componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "action"],
+      "properties": {
+        "key": {
+          "description": "Tecla o combinación, con los nombres de docs/accesibilidad.md: Tab, Mayúsculas + Tab, Enter, Espacio, Esc, flechas…",
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "description": "Qué pasa al pulsarla.",
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "exception": {
+      "description": "Algo que el componente todavía no cumple.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "detail", "reason"],
+      "properties": {
+        "rule": {
+          "description": "Regla que no cumple, con su origen. Por ejemplo, «ADR-001, principio 1».",
+          "type": "string",
+          "minLength": 3
+        },
+        "detail": {
+          "description": "Qué es lo que no cumple, con su archivo si hace falta.",
+          "type": "string",
+          "minLength": 3
+        },
+        "reason": {
+          "description": "Por qué todavía no lo cumple.",
+          "type": "string",
+          "minLength": 3
+        },
+        "until": {
+          "description": "Opcional. Qué tiene que pasar para resolverla. Por ejemplo, «Hasta que exista un token de tamaño de icono».",
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "combination": {
+      "description": "Cómo se combina el componente con otro.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["with", "how"],
+      "properties": {
+        "with": {
+          "description": "Nombre del otro componente de DSHealth.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "how": {
+          "description": "Cómo se combinan bien. Por ejemplo, «Los botones de una tarjeta van en su pie, con footer».",
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "contentExample": {
+      "description": "Un ejemplo de texto.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correct", "incorrect"],
+      "properties": {
+        "correct": {
+          "description": "Texto bien escrito.",
+          "type": "string",
+          "minLength": 1
+        },
+        "incorrect": {
+          "description": "Texto que hay que evitar.",
+          "type": "string",
+          "minLength": 1
+        },
+        "why": {
+          "description": "Opcional. Por qué uno es mejor que el otro.",
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    }
+  }
+}
