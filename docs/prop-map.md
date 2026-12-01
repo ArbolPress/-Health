@@ -1,0 +1,66 @@
+# Mapa de props
+
+Los nombres de las props y de sus valores en DSHealth: cuál se usa y cuáles no. Se elige siempre **el nombre que un agente usaría por defecto**, el más habitual en React y en las librerías de componentes. Así, quien escriba código (una persona o un agente) acierta a la primera.
+
+> **Estado: propuesta.** Este mapa cambia varios nombres del principio 4 del [ADR-001](adr/001-alcance.md): `danger` → `error`, `error` → `errorMessage`, `loading` → `isLoading` e `icon` + `iconPosition` → `iconStart` / `iconEnd`. Entrará en vigor con el ADR que lo acepte, que todavía no está escrito. Hasta entonces, manda el principio 4 del ADR-001, y los componentes no se cambian.
+
+## 1. Vocabulario
+
+| Correcto | Prohibido | Notas |
+| --- | --- | --- |
+| `variant` | `color`, `type`, `kind`, `appearance`, `intent`, `tone`, `theme` | El estilo del componente. Sus valores están en la sección 2. `type` queda para el atributo de HTML (ver la sección 3). |
+| `size` | `padding`, `scale`, `dimension`, `sizing` | El tamaño, con los valores `sm`, `md` y `lg`. Cambia a la vez el alto, el espacio interior y el texto. |
+| `isLoading` | `loading`, `busy`, `isBusy`, `pending`, `isPending` | `true` mientras algo termina. El componente muestra que está esperando y, si es interactivo, ignora las acciones sin perder el foco. |
+| `disabled` | `isDisabled`, `inactive`, `enabled` | El atributo de HTML, con su significado de siempre: no se puede usar ni alcanzar con el teclado. |
+| `invalid` | `isInvalid`, `hasError`, `error` (como `true`/`false`) | `true` si el valor de un campo no es válido. Marca el campo en rojo y añade `aria-invalid`. |
+| `errorMessage` | `error` (como texto), `errorText`, `helperText`, `validationMessage` | El texto que explica el error. Se muestra solo si `invalid` es `true`. |
+| `onClick` | `onPress`, `onTap`, `handleClick`, `action` | Lo que pasa al pulsar. El evento de React de siempre. |
+| `onSubmit` | `onSend`, `onConfirm`, `handleSubmit` | Lo que pasa al enviar un formulario. El evento de React de siempre. |
+| `onChange` | `onValueChange`, `onUpdate`, `handleChange` | Lo que pasa al cambiar un valor. El evento de React de siempre. |
+| `label` | `title`, `text`, `caption`, `name` | El título visible de un campo, que también es su nombre accesible. `name` queda para el atributo de HTML. |
+| `children` | `content`, `text`, `body`, `label` (en un botón) | El contenido principal: el texto de un botón o de una etiqueta, o lo que va dentro de una tarjeta. |
+| `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft`, `icon` (con un lado aparte) | El icono **delante** del texto. Se pasa el icono, no `<Icono />`. En un botón con solo icono, el icono va en `iconStart` y su nombre, en `aria-label`. |
+| `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight` | El icono **detrás** del texto. |
+
+**Por qué «start» y «end», y no «left» y «right»:** en los idiomas que se escriben de derecha a izquierda, como el árabe, lo que va «delante» del texto queda a la derecha. `iconStart` e `iconEnd` siguen siendo correctos en los dos sentidos; `left` y `right`, no.
+
+## 2. Valores de `variant`
+
+| Correcto | Prohibido | Notas |
+| --- | --- | --- |
+| `primary` | `brand`, `main`, `solid`, `filled`, `default` | La acción principal. Usa los tokens del rol **brand**: fondo `color.background.brand` (y `.hover` y `.pressed`), texto `color.text.brand.inverted` e icono `color.icon.brand.inverted`. `brand` es el nombre del rol de los tokens, no el del valor. |
+| `secondary` | `outline`, `outlined`, `bordered`, `neutral` | Una acción secundaria, con borde. Usa los tokens del rol **neutral**: fondo `color.background.neutral` (y `.hover` y `.pressed`), borde `color.border.neutral.strong`, texto `color.text.neutral` e icono `color.icon.neutral`. |
+| `ghost` | `text`, `link`, `tertiary`, `plain`, `subtle` | Una acción discreta, sin fondo ni borde. Su texto y su icono usan el rol **brand** (`color.text.brand` y `color.icon.brand`), y su fondo con el ratón encima o al pulsar, el rol **neutral** (`color.background.neutral.hover` y `.pressed`). |
+| `error` | `danger`, `destructive`, `critical`, `negative` | Una acción que borra algo o no se puede deshacer, o un estado de error. Usa los tokens del rol **error**: fondo `color.background.error` (y `.hover` y `.pressed`), texto `color.text.error.inverted` e icono `color.icon.error.inverted`. Así el valor se llama igual que el rol de sus tokens. `danger` es el valor que usan hoy Button y Badge. |
+
+**Valores que hoy existen y no están en esta tabla:**
+- **Badge** (`color`): `neutral`, `info`, `success` y `warning`.
+- **Card** (`variant`): `outlined`, `elevated` y `filled`.
+
+No son sinónimos de los cuatro valores de arriba, sino estilos propios de esos componentes. Hay que decidir en el ADR qué nombres llevan.
+
+## 3. Excepciones
+
+### Los atributos de HTML no se renombran
+
+Si una prop es un atributo de HTML, se llama como en HTML y significa lo mismo. El componente solo la pasa al elemento:
+
+- **De cualquier elemento:** `id`, `className`, `title`, `hidden`, `tabIndex`, `role`, `style`, `ref`, y todos los `aria-*` y `data-*`.
+- **De formularios y campos:** `type`, `name`, `value`, `defaultValue`, `placeholder`, `required`, `disabled`, `readOnly`, `autoComplete`, `autoFocus`, `min`, `max`, `step`, `minLength`, `maxLength`, `pattern`, `form`, `checked` y `defaultChecked`.
+- **De enlaces:** `href`, `target`, `rel` y `download`.
+- **Eventos:** `onClick`, `onChange`, `onSubmit`, `onFocus`, `onBlur`, `onKeyDown` y el resto de eventos de React.
+
+**Un nombre de HTML no se usa con otro significado.** Por ejemplo, `title` es el texto que aparece al pasar el ratón. Si un componente necesita un título visible, no puede llamarlo `title`.
+
+### En Figma: icono que se puede quitar
+
+En Figma, un icono que se puede quitar lleva **dos propiedades**:
+
+| Propiedad | Tipo en Figma | Para qué |
+| --- | --- | --- |
+| `iconStart` | Intercambio de instancia (*instance swap*) | Qué icono es. |
+| `iconStart.` | Booleana | Si el icono se ve o no. |
+
+- **La booleana se llama igual con un punto al final.** Figma no deja que dos propiedades del mismo componente tengan el mismo nombre, y el punto las distingue sin inventar otra palabra.
+- **En el código, la booleana no existe:** el icono se quita sin pasar `iconStart`.
+- **Lo mismo vale para `iconEnd`**, con `iconEnd.`.
