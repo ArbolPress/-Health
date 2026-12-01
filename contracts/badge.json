@@ -19,11 +19,11 @@
       "inherited": false
     },
     {
-      "name": "color",
-      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "name": "variant",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'error'",
       "default": "neutral",
       "required": false,
-      "description": "Color según el significado. danger usa los tokens de error.",
+      "description": "Estilo según el significado. Son valores propios de Badge, con el nombre del rol de sus tokens (docs/prop-map.md).",
       "inherited": false
     },
     {
@@ -35,11 +35,11 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "Icon (de Tabler)",
       "default": null,
       "required": false,
-      "description": "Icono antes del texto. Decorativo.",
+      "description": "Icono delante del texto. Decorativo.",
       "inherited": false
     },
     {
@@ -47,7 +47,7 @@
       "type": "boolean",
       "default": false,
       "required": false,
-      "description": "Punto de color antes del texto. No se muestra si hay icono.",
+      "description": "Punto de color delante del texto. No se muestra si hay iconStart.",
       "inherited": false
     },
     {
@@ -79,16 +79,16 @@
       "description": "La etiqueta: fondo, borde, redondeo y texto."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "Icon de Tabler",
       "optional": true,
-      "description": "Icono antes del texto, si se pasa icon. Oculto al lector de pantalla."
+      "description": "Icono delante del texto, si se pasa iconStart. Oculto al lector de pantalla."
     },
     {
       "part": "dot",
       "element": "span",
       "optional": true,
-      "description": "Punto de color antes del texto, si se pasa dot y no hay icono. Oculto al lector de pantalla."
+      "description": "Punto de color delante del texto, si se pasa dot y no hay iconStart. Oculto al lector de pantalla."
     },
     {
       "part": "label",
@@ -149,7 +149,7 @@
       "Su texto y su icono."
     ],
     "mustEscalateToDS": [
-      "Un color o un tamaño nuevos.",
+      "Una variante o un tamaño nuevos.",
       "Una etiqueta que se pueda pulsar o cerrar.",
       "Cualquier color, radio, espacio o tipografía distintos de sus tokens."
     ]
@@ -160,12 +160,6 @@
       "detail": "El tamaño de los iconos va escrito como número (12 y 14 px según el tamaño).",
       "reason": "No existe ningún token de tamaño de icono.",
       "until": "Hasta que el ADR-002, Fundamentos, defina una escala de tamaños de icono."
-    },
-    {
-      "rule": "ADR-001, principio 4 (un concepto, un nombre)",
-      "detail": "El estilo se elige con la prop color, en lugar de variant.",
-      "reason": "Es una de las dos excepciones conocidas que anota el ADR-001.",
-      "until": "Hasta que una PR propia la renombre a variant."
     }
   ],
   "guidelines": {

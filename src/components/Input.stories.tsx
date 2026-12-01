@@ -10,7 +10,7 @@ const meta = {
   tags: ['autodocs'],
   args: { label: 'Nombre', placeholder: 'Escribe tu nombre' },
   argTypes: {
-    icon: {
+    iconStart: {
       options: ['Ninguno', 'IconSearch', 'IconMail', 'IconUser'],
       mapping: { Ninguno: undefined, IconSearch, IconMail, IconUser },
       control: { type: 'select' },
@@ -34,13 +34,13 @@ export const Default: Story = {}
 /** Con un texto de ayuda debajo. */
 export const ConAyuda: Story = {
   name: 'Con ayuda',
-  args: { hint: 'Como aparece en tu tarjeta sanitaria' },
+  args: { description: 'Como aparece en tu tarjeta sanitaria' },
 }
 
 /** Con un icono dentro del campo. */
 export const ConIcono: Story = {
   name: 'Con icono',
-  args: { label: 'Buscar medicamento', placeholder: 'Ibuprofeno', icon: IconSearch },
+  args: { label: 'Buscar medicamento', placeholder: 'Ibuprofeno', iconStart: IconSearch },
 }
 
 /** Los tres tamaños. */
@@ -56,10 +56,10 @@ export const Tamaños: Story = {
 
 /** Campo obligatorio, marcado con un asterisco. */
 export const Obligatorio: Story = {
-  args: { label: 'Correo electrónico', type: 'email', required: true, icon: IconMail },
+  args: { label: 'Correo electrónico', type: 'email', required: true, iconStart: IconMail },
 }
 
-/** Con un error: el borde se pone rojo y aparece el mensaje. */
+/** Con un error: con `invalid`, el borde se pone rojo y aparece `errorMessage`. */
 export const ConError: Story = {
   name: 'Con error',
   args: {
@@ -67,7 +67,8 @@ export const ConError: Story = {
     type: 'email',
     required: true,
     defaultValue: 'ana@',
-    error: 'Introduce un correo válido',
+    invalid: true,
+    errorMessage: 'Introduce un correo válido',
   },
 }
 
@@ -85,8 +86,8 @@ export const Teclado: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       <Input label="Nombre" placeholder="Escribe tu nombre" />
-      <Input label="Buscar medicamento" icon={IconSearch} placeholder="Ibuprofeno" />
-      <Input label="Correo electrónico" type="email" defaultValue="ana@" error="Introduce un correo válido" />
+      <Input label="Buscar medicamento" iconStart={IconSearch} placeholder="Ibuprofeno" />
+      <Input label="Correo electrónico" type="email" defaultValue="ana@" invalid errorMessage="Introduce un correo válido" />
       <Input label="Desactivado" disabled defaultValue="No editable" />
       <Input label="Teléfono" type="tel" />
     </div>

@@ -87,10 +87,10 @@ Como cada valor pertenece a una sola parte, siempre se sabe qué es cada una. Po
 - **`inverted`** es para el texto o el icono que va encima del fondo sólido de su mismo rol. Por ejemplo, `color.text.error.inverted` va sobre `color.background.error`, y `color.text.neutral.inverted` sobre `color.background.neutral.inverted`.
 - **Si hace falta un valor nuevo** en cualquiera de las columnas, se añade primero a esta tabla, en la misma PR.
 
-**Diferencia conocida con las props de los componentes:**
-- Los tokens dicen `brand` y `error`, y las props de los componentes dicen `primary` y `danger`. Un ejemplo es `variant="danger"`, según el principio 4 del [ADR-001](../docs/adr/001-alcance.md).
-- No es un error. Los tokens nombran **qué significa el color**, y las props nombran **qué estilo tiene el componente**. Así, un botón `variant="danger"` usa los tokens de `error`, y un botón `variant="primary"` usa los de `brand`.
-- Esa correspondencia se escribirá en los tokens del nivel `component`.
+**Relación con las props de los componentes:**
+- Los tokens dicen `brand` y `neutral`, y las props de Button dicen `primary` y `secondary`. Los tokens nombran **qué significa el color**, y las props, **qué estilo tiene el componente**. Así, un botón `variant="primary"` usa los tokens de `brand`.
+- **`error` se llama igual en los dos:** un botón `variant="error"` usa los tokens de `error`. Lo mismo pasa con los valores de Badge (`neutral`, `info`, `success`, `warning` y `error`), que se llaman como el rol de sus tokens.
+- La correspondencia de cada valor está en el [mapa de props](../docs/prop-map.md).
 
 **Ejemplos en `semantic`:**
 

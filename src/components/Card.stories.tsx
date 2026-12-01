@@ -11,12 +11,12 @@ const meta = {
   component: Card,
   tags: ['autodocs'],
   args: {
-    title: 'Ibuprofeno 600 mg',
+    heading: 'Ibuprofeno 600 mg',
     description: '1 comprimido cada 8 horas',
     children: 'Tomar después de las comidas.',
   },
   argTypes: {
-    icon: {
+    iconStart: {
       options: ['Ninguno', 'IconPill', 'IconCalendarEvent', 'IconStethoscope'],
       mapping: { Ninguno: undefined, IconPill, IconCalendarEvent, IconStethoscope },
       control: { type: 'select' },
@@ -45,21 +45,21 @@ export const Default: Story = { decorators: narrow }
 export const Variantes: Story = {
   render: (args) => (
     <div className="grid gap-4 sm:grid-cols-3">
-      <Card {...args} variant="outlined" title="Outlined" />
-      <Card {...args} variant="elevated" title="Elevated" />
-      <Card {...args} variant="filled" title="Filled" />
+      <Card {...args} variant="outlined" heading="Outlined" />
+      <Card {...args} variant="elevated" heading="Elevated" />
+      <Card {...args} variant="filled" heading="Filled" />
     </div>
   ),
 }
 
-/** Los tres espacios interiores. */
-export const Padding: Story = {
+/** Los tres tamaños: espacio interior y separación entre sus partes. */
+export const Tamaños: Story = {
   decorators: narrow,
   render: (args) => (
     <div className="flex flex-col gap-4">
-      <Card {...args} padding="sm" title="Padding sm" />
-      <Card {...args} padding="md" title="Padding md" />
-      <Card {...args} padding="lg" title="Padding lg" />
+      <Card {...args} size="sm" heading="Tamaño sm" />
+      <Card {...args} size="md" heading="Tamaño md" />
+      <Card {...args} size="lg" heading="Tamaño lg" />
     </div>
   ),
 }
@@ -68,9 +68,9 @@ export const Padding: Story = {
 export const Completa: Story = {
   decorators: narrow,
   args: {
-    icon: IconPill,
+    iconStart: IconPill,
     action: (
-      <Badge color="success" size="sm">
+      <Badge variant="success" size="sm">
         Activa
       </Badge>
     ),
@@ -90,12 +90,12 @@ export const SoloCabecera: Story = {
   name: 'Solo cabecera',
   decorators: narrow,
   args: {
-    title: 'Dentista',
+    heading: 'Dentista',
     description: 'Martes 24 de noviembre, 10:30',
-    icon: IconCalendarEvent,
+    iconStart: IconCalendarEvent,
     children: undefined,
     action: (
-      <Badge color="info" size="sm">
+      <Badge variant="info" size="sm">
         Próxima
       </Badge>
     ),
@@ -110,9 +110,9 @@ export const SoloCabecera: Story = {
 export const Teclado: Story = {
   decorators: narrow,
   args: {
-    icon: IconPill,
+    iconStart: IconPill,
     action: (
-      <Badge color="success" size="sm">
+      <Badge variant="success" size="sm">
         Activa
       </Badge>
     ),
@@ -145,8 +145,8 @@ export const NivelDeEncabezado: Story = {
   render: (args) => (
     <section className="flex max-w-sm flex-col gap-4">
       <h2 className="text-heading">Tus citas</h2>
-      <Card {...args} headingLevel={3} title="Dentista" description="Martes 24 de noviembre, 10:30" icon={IconCalendarEvent} />
-      <Card {...args} headingLevel={3} title="Oftalmólogo" description="Jueves 3 de diciembre, 17:00" icon={IconCalendarEvent} />
+      <Card {...args} headingLevel={3} heading="Dentista" description="Martes 24 de noviembre, 10:30" iconStart={IconCalendarEvent} />
+      <Card {...args} headingLevel={3} heading="Oftalmólogo" description="Jueves 3 de diciembre, 17:00" iconStart={IconCalendarEvent} />
     </section>
   ),
   args: { children: undefined },

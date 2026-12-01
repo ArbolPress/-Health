@@ -2,7 +2,7 @@
 
 Los nombres de las props y de sus valores en DSHealth: cuál se usa y cuáles no. Se elige siempre **el nombre que un agente usaría por defecto**, el más habitual en React y en las librerías de componentes. Así, quien escriba código (una persona o un agente) acierta a la primera.
 
-> **Estado: propuesta.** Este mapa cambia varios nombres del principio 4 del [ADR-001](adr/001-alcance.md): `danger` → `error`, `error` → `errorMessage`, `loading` → `isLoading` e `icon` + `iconPosition` → `iconStart` / `iconEnd`. Entrará en vigor con el ADR que lo acepte, que todavía no está escrito. Hasta entonces, manda el principio 4 del ADR-001, y los componentes no se cambian.
+> **Estado: aplicado a los componentes, pendiente de su ADR.** Este mapa cambia varios nombres del principio 4 del [ADR-001](adr/001-alcance.md): `danger` → `error`, `error` → `errorMessage`, `loading` → `isLoading` e `icon` + `iconPosition` → `iconStart` / `iconEnd`. Los cuatro componentes (Button, Input, Card y Badge), sus historias y sus contratos ya usan estos nombres. Falta el ADR que acepte el mapa y sustituya el principio 4 del ADR-001; hasta entonces, para una prop que no esté aquí, se sigue usando la tabla del ADR-001.
 
 ## 1. Vocabulario
 
@@ -17,6 +17,8 @@ Los nombres de las props y de sus valores en DSHealth: cuál se usa y cuáles no
 | `onClick` | `onPress`, `onTap`, `handleClick`, `action` | Lo que pasa al pulsar. El evento de React de siempre. |
 | `onSubmit` | `onSend`, `onConfirm`, `handleSubmit` | Lo que pasa al enviar un formulario. El evento de React de siempre. |
 | `onChange` | `onValueChange`, `onUpdate`, `handleChange` | Lo que pasa al cambiar un valor. El evento de React de siempre. |
+| `description` | `hint`, `helperText` (como ayuda), `helpText`, `supportingText`, `subtitle` | Texto de ayuda o de apoyo: debajo de un campo (Input) o debajo del título de una tarjeta (Card). En un campo, si `invalid` es `true` y hay `errorMessage`, se muestra el error en su lugar. |
+| `heading` | `title`, `cardTitle`, `header`, `label` (en una tarjeta) | El título visible de una tarjeta o de una sección. Es un encabezado; su nivel lo dice `headingLevel`. No se llama `title` porque `title` es un atributo de HTML (ver la sección 3). |
 | `label` | `title`, `text`, `caption`, `name` | El título visible de un campo, que también es su nombre accesible. `name` queda para el atributo de HTML. |
 | `children` | `content`, `text`, `body`, `label` (en un botón) | El contenido principal: el texto de un botón o de una etiqueta, o lo que va dentro de una tarjeta. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft`, `icon` (con un lado aparte) | El icono **delante** del texto. Se pasa el icono, no `<Icono />`. En un botón con solo icono, el icono va en `iconStart` y su nombre, en `aria-label`. |
@@ -33,11 +35,18 @@ Los nombres de las props y de sus valores en DSHealth: cuál se usa y cuáles no
 | `ghost` | `text`, `link`, `tertiary`, `plain`, `subtle` | Una acción discreta, sin fondo ni borde. Su texto y su icono usan el rol **brand** (`color.text.brand` y `color.icon.brand`), y su fondo con el ratón encima o al pulsar, el rol **neutral** (`color.background.neutral.hover` y `.pressed`). |
 | `error` | `danger`, `destructive`, `critical`, `negative` | Una acción que borra algo o no se puede deshacer, o un estado de error. Usa los tokens del rol **error**: fondo `color.background.error` (y `.hover` y `.pressed`), texto `color.text.error.inverted` e icono `color.icon.error.inverted`. Así el valor se llama igual que el rol de sus tokens. `danger` es el valor que usan hoy Button y Badge. |
 
-**Valores que hoy existen y no están en esta tabla:**
-- **Badge** (`color`): `neutral`, `info`, `success` y `warning`.
-- **Card** (`variant`): `outlined`, `elevated` y `filled`.
+Los prohibidos de esta tabla lo están **como sinónimos de estos cuatro valores** en un componente de acción, como Button. Algunos componentes tienen además valores propios, en la sección siguiente.
 
-No son sinónimos de los cuatro valores de arriba, sino estilos propios de esos componentes. Hay que decidir en el ADR qué nombres llevan.
+### Valores propios de un componente
+
+Algunos componentes no son acciones, y sus estilos no son `primary`, `secondary`, `ghost` ni `error`. Esos valores son **propios del componente** y solo valen en él:
+
+| Componente | Valores | Notas |
+| --- | --- | --- |
+| **Card** | `outlined`, `elevated`, `filled` | El estilo de la superficie: con borde (`component.card.border.neutral`), con sombra (`component.card.elevation`) o con fondo gris (`component.card.background.neutral.subtle`). Aquí `outlined` y `filled` no son sinónimos de `secondary` ni de `primary`: describen la superficie, no la importancia de una acción. Valor por defecto: `outlined`. |
+| **Badge** | `neutral`, `info`, `success`, `warning`, `error` | El significado de la etiqueta. Cada valor se llama igual que el **rol** de sus tokens (`component.badge.background.<rol>`, `.text.<rol>` e `.icon.<rol>`). `error` es el mismo valor que en la tabla de arriba. Valor por defecto: `neutral`. |
+
+Un valor propio nuevo, o uno de estos en otro componente, se añade a esta tabla en la misma PR.
 
 ## 3. Excepciones
 

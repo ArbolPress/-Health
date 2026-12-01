@@ -21,7 +21,28 @@ const meta = {
   tags: ['autodocs'],
   args: { children: 'Guardar' },
   argTypes: {
-    icon: {
+    iconStart: {
+      options: [
+        'Ninguno',
+        'IconPlus',
+        'IconDeviceFloppy',
+        'IconArrowRight',
+        'IconTrash',
+        'IconMicrophone',
+        'IconPencil',
+      ],
+      mapping: {
+        Ninguno: undefined,
+        IconPlus,
+        IconDeviceFloppy,
+        IconArrowRight,
+        IconTrash,
+        IconMicrophone,
+        IconPencil,
+      },
+      control: { type: 'select' },
+    },
+    iconEnd: {
       options: [
         'Ninguno',
         'IconPlus',
@@ -58,7 +79,7 @@ export const Variantes: Story = {
       <Button {...args} variant="primary">Primary</Button>
       <Button {...args} variant="secondary">Secondary</Button>
       <Button {...args} variant="ghost">Ghost</Button>
-      <Button {...args} variant="danger">Danger</Button>
+      <Button {...args} variant="error">Error</Button>
     </div>
   ),
 }
@@ -74,16 +95,16 @@ export const Tamaños: Story = {
   ),
 }
 
-/** Con un icono a la izquierda o a la derecha del texto. */
+/** Con un icono delante (iconStart) o detrás (iconEnd) del texto. */
 export const ConIcono: Story = {
   name: 'Con icono',
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button {...args} icon={IconPlus}>Añadir cita</Button>
-      <Button {...args} icon={IconArrowRight} iconPosition="right" variant="secondary">
+      <Button {...args} iconStart={IconPlus}>Añadir cita</Button>
+      <Button {...args} iconEnd={IconArrowRight} variant="secondary">
         Siguiente
       </Button>
-      <Button {...args} icon={IconTrash} variant="danger">Borrar</Button>
+      <Button {...args} iconStart={IconTrash} variant="error">Borrar</Button>
     </div>
   ),
 }
@@ -94,7 +115,7 @@ export const Estados: Story = {
     <div className="flex flex-wrap items-center gap-3">
       <Button {...args}>Normal</Button>
       <Button {...args} disabled>Desactivado</Button>
-      <Button {...args} loading>Guardando</Button>
+      <Button {...args} isLoading>Guardando</Button>
     </div>
   ),
 }
@@ -112,7 +133,7 @@ export const AnchoCompleto: Story = {
  */
 export const SoloIcono: Story = {
   name: 'Solo icono',
-  args: { children: undefined, icon: IconMicrophone, 'aria-label': 'Grabar consulta' },
+  args: { children: undefined, iconStart: IconMicrophone, 'aria-label': 'Grabar consulta' },
 }
 
 /** Los cuatro estilos con solo icono. */
@@ -120,10 +141,10 @@ export const SoloIconoVariantes: Story = {
   name: 'Solo icono: variantes',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button variant="primary" icon={IconPlus} aria-label="Añadir cita" />
-      <Button variant="secondary" icon={IconPencil} aria-label="Editar" />
-      <Button variant="ghost" icon={IconDotsVertical} aria-label="Más opciones" />
-      <Button variant="danger" icon={IconTrash} aria-label="Borrar" />
+      <Button variant="primary" iconStart={IconPlus} aria-label="Añadir cita" />
+      <Button variant="secondary" iconStart={IconPencil} aria-label="Editar" />
+      <Button variant="ghost" iconStart={IconDotsVertical} aria-label="Más opciones" />
+      <Button variant="error" iconStart={IconTrash} aria-label="Borrar" />
     </div>
   ),
 }
@@ -135,8 +156,8 @@ export const SoloIconoTamaños: Story = {
     <div className="flex flex-col gap-3">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <div key={size} className="flex items-center gap-3">
-          <Button size={size} icon={IconHeart} aria-label="Añadir a favoritos" />
-          <Button size={size} icon={IconHeart}>
+          <Button size={size} iconStart={IconHeart} aria-label="Añadir a favoritos" />
+          <Button size={size} iconStart={IconHeart}>
             Favorito
           </Button>
         </div>
@@ -150,23 +171,23 @@ export const SoloIconoEstados: Story = {
   name: 'Solo icono: estados',
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button variant="secondary" icon={IconX} aria-label="Cerrar" />
-      <Button variant="secondary" icon={IconX} aria-label="Cerrar" disabled />
-      <Button icon={IconDeviceFloppy} aria-label="Guardar" loading />
+      <Button variant="secondary" iconStart={IconX} aria-label="Cerrar" />
+      <Button variant="secondary" iconStart={IconX} aria-label="Cerrar" disabled />
+      <Button iconStart={IconDeviceFloppy} aria-label="Guardar" isLoading />
     </div>
   ),
 }
 
 /** Botón que se pone a cargar 2 segundos al pulsarlo, para probar que no pierde el foco. */
 function GuardarConCarga() {
-  const [loading, setLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   return (
     <Button
-      icon={IconDeviceFloppy}
-      loading={loading}
+      iconStart={IconDeviceFloppy}
+      isLoading={isLoading}
       onClick={() => {
-        setLoading(true)
-        setTimeout(() => setLoading(false), 2000)
+        setIsLoading(true)
+        setTimeout(() => setIsLoading(false), 2000)
       }}
     >
       Guardar
@@ -186,8 +207,8 @@ export const Teclado: Story = {
       <Button variant="primary">Primary</Button>
       <Button variant="secondary">Secondary</Button>
       <Button variant="ghost">Ghost</Button>
-      <Button variant="danger">Danger</Button>
-      <Button icon={IconPlus} aria-label="Añadir cita" />
+      <Button variant="error">Error</Button>
+      <Button iconStart={IconPlus} aria-label="Añadir cita" />
       <Button disabled>Desactivado</Button>
       <GuardarConCarga />
     </div>
@@ -195,7 +216,7 @@ export const Teclado: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     resetFocus()
-    for (const name of ['Primary', 'Secondary', 'Ghost', 'Danger', 'Añadir cita']) {
+    for (const name of ['Primary', 'Secondary', 'Ghost', 'Error', 'Añadir cita']) {
       const button = canvas.getByRole('button', { name })
       await tabTo(button, 'button')
     }

@@ -2,7 +2,7 @@ import { useRef, type ComponentProps, type ReactNode } from 'react'
 import type { Icon } from '@tabler/icons-react'
 import { useAccessibleNameCheck } from './accessibleName'
 
-type BadgeColor = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
+type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error'
 type BadgeSize = 'sm' | 'md'
 
 export type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & {
@@ -11,19 +11,22 @@ export type BadgeProps = Omit<ComponentProps<'span'>, 'children'> & {
    * de pantalla, así que sin texto la etiqueta no diría nada.
    */
   children: ReactNode
-  /** Color según el significado. Por defecto, `neutral`. */
-  color?: BadgeColor
+  /**
+   * Estilo según el significado. Por defecto, `neutral`. Son valores propios de Badge,
+   * con el nombre del rol de sus tokens (docs/prop-map.md).
+   */
+  variant?: BadgeVariant
   /** Tamaño de la etiqueta. Por defecto, `md`. */
   size?: BadgeSize
-  /** Icono de Tabler que se muestra antes del texto. */
-  icon?: Icon
+  /** Icono de Tabler delante del texto. */
+  iconStart?: Icon
   /** Muestra un punto de color antes del texto (se ignora si hay icono). */
   dot?: boolean
 }
 
 // Todas las clases de color, espaciado, borde, radio y texto son tokens de
 // componente (badge.*). Ver docs/tokens.md.
-const colorClasses: Record<BadgeColor, { badge: string; icon: string; dot: string }> = {
+const variantClasses: Record<BadgeVariant, { badge: string; icon: string; dot: string }> = {
   neutral: {
     badge: 'bg-badge-background-neutral-subtle text-badge-text-neutral border-badge-border-neutral',
     icon: 'text-badge-icon-neutral-subtle',
@@ -44,7 +47,7 @@ const colorClasses: Record<BadgeColor, { badge: string; icon: string; dot: strin
     icon: 'text-badge-icon-warning',
     dot: 'bg-badge-icon-warning',
   },
-  danger: {
+  error: {
     badge: 'bg-badge-background-error-subtle text-badge-text-error border-badge-border-error',
     icon: 'text-badge-icon-error',
     dot: 'bg-badge-icon-error',
@@ -57,9 +60,9 @@ const sizeClasses: Record<BadgeSize, string> = {
 }
 
 export function Badge({
-  color = 'neutral',
+  variant = 'neutral',
   size = 'md',
-  icon: IconComponent,
+  iconStart: IconStart,
   dot = false,
   className = '',
   children,
@@ -72,7 +75,7 @@ export function Badge({
   useAccessibleNameCheck(
     badgeRef,
     'Badge',
-    'Escribe el texto de la etiqueta: el icono y el punto no los lee el lector de pantalla. <Badge color="success" icon={IconCheck}>Hecho</Badge>.',
+    'Escribe el texto de la etiqueta: el icono y el punto no los lee el lector de pantalla. <Badge variant="success" iconStart={IconCheck}>Hecho</Badge>.',
   )
   const setRef = (node: HTMLSpanElement | null) => {
     badgeRef.current = node
@@ -85,18 +88,18 @@ export function Badge({
       ref={setRef}
       className={[
         'inline-flex items-center whitespace-nowrap rounded-badge-radius border-badge-border-width',
-        colorClasses[color].badge,
+        variantClasses[variant].badge,
         sizeClasses[size],
         className,
       ].join(' ')}
       {...props}
     >
-      {IconComponent ? (
-        <IconComponent size={size === 'sm' ? 12 : 14} className={colorClasses[color].icon} aria-hidden />
+      {IconStart ? (
+        <IconStart size={size === 'sm' ? 12 : 14} className={variantClasses[variant].icon} aria-hidden />
       ) : (
         dot && (
           <span
-            className={['size-1.5 rounded-badge-radius', colorClasses[color].dot].join(' ')}
+            className={['size-1.5 rounded-badge-radius', variantClasses[variant].dot].join(' ')}
             aria-hidden
           />
         )

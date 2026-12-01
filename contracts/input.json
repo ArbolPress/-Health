@@ -19,7 +19,7 @@
       "inherited": false
     },
     {
-      "name": "hint",
+      "name": "description",
       "type": "string",
       "default": null,
       "required": false,
@@ -27,19 +27,27 @@
       "inherited": false
     },
     {
-      "name": "error",
-      "type": "string",
-      "default": null,
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
       "required": false,
-      "description": "Mensaje de error. Pone el borde en rojo y sustituye a la ayuda.",
+      "description": "El valor no es válido: el campo se marca en rojo y se anuncia como no válido (aria-invalid).",
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "errorMessage",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto que explica el error. Solo se muestra si invalid es true, y sustituye a la ayuda.",
+      "inherited": false
+    },
+    {
+      "name": "iconStart",
       "type": "Icon (de Tabler)",
       "default": null,
       "required": false,
-      "description": "Icono dentro del campo, a la izquierda. Decorativo.",
+      "description": "Icono dentro del campo, delante del texto. Decorativo.",
       "inherited": false
     },
     {
@@ -160,8 +168,8 @@
         "description": "Caja y texto grises, borde suave; no se puede escribir ni alcanzar con Tab."
       },
       {
-        "name": "error",
-        "description": "Borde rojo y mensaje de error con un icono debajo; el campo se marca como no válido."
+        "name": "invalid",
+        "description": "Con invalid, borde rojo y, si hay errorMessage, mensaje de error con un icono debajo; el campo se anuncia como no válido."
       },
       {
         "name": "required",
@@ -195,10 +203,10 @@
       "description": "Caja con el borde, el fondo, el redondeo y el anillo de foco. Contiene el icono y el campo uno al lado del otro."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "Icon de Tabler",
       "optional": true,
-      "description": "Icono a la izquierda del texto, si se pasa icon. Oculto al lector de pantalla."
+      "description": "Icono delante del texto, si se pasa iconStart. Oculto al lector de pantalla."
     },
     {
       "part": "field",
@@ -210,13 +218,13 @@
       "part": "message",
       "element": "p",
       "optional": true,
-      "description": "Mensaje de ayuda (hint) o de error (error), unido al campo con aria-describedby."
+      "description": "Mensaje de ayuda (description) o de error (errorMessage, si invalid es true), unido al campo con aria-describedby."
     },
     {
       "part": "error-icon",
       "element": "IconAlertCircle de Tabler",
       "optional": true,
-      "description": "Icono junto al mensaje de error. Oculto al lector de pantalla."
+      "description": "Icono junto al mensaje de error, si invalid es true y hay errorMessage. Oculto al lector de pantalla."
     }
   ],
   "tokens": [
@@ -270,7 +278,7 @@
     "notes": [
       "El rol depende de type: textbox para text, email o tel; searchbox para search. Las pruebas usan text, email y tel.",
       "Nombre accesible (regla 3): es siempre su label visible. No acepta aria-label ni aria-labelledby (TypeScript da error), para que lo que se oye coincida con lo que se ve. Mientras se desarrolla, avisa en la consola si el label está vacío.",
-      "La ayuda y el error se leen al llegar al campo (aria-describedby); con error, el campo se marca como no válido (aria-invalid). El asterisco está oculto, y lo obligatorio se anuncia por required.",
+      "La ayuda y el error se leen al llegar al campo (aria-describedby); con invalid, el campo se marca como no válido (aria-invalid). El asterisco está oculto, y lo obligatorio se anuncia por required.",
       "Lector de pantalla (regla 4): sus iconos están ocultos (aria-hidden), porque el título y el mensaje ya dicen lo mismo.",
       "Teclado (regla 2): pasa su prueba «Teclado» de Storybook: el foco llega a cada campo en orden, se ve con el anillo doble y se puede escribir.",
       "Contraste (regla 1): sus 8 parejas de colores pasan y están en docs/contraste.md; el borde (input.border.neutral.strong) tiene 4,63:1 y la más justa es el anillo de foco, 3,85:1 (mínimo 3:1).",

@@ -11,11 +11,11 @@
   ],
   "props": [
     {
-      "name": "title",
+      "name": "heading",
       "type": "ReactNode",
       "default": null,
       "required": false,
-      "description": "Título de la tarjeta. Sustituye al atributo title de HTML.",
+      "description": "Título visible de la tarjeta. Es un encabezado, del nivel que diga headingLevel.",
       "inherited": false
     },
     {
@@ -35,11 +35,11 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "Icon (de Tabler)",
       "default": null,
       "required": false,
-      "description": "Icono junto al título, dentro de un cuadro de color. Decorativo.",
+      "description": "Icono delante del título, dentro de un cuadro de color. Decorativo.",
       "inherited": false
     },
     {
@@ -63,15 +63,15 @@
       "type": "'outlined' | 'elevated' | 'filled'",
       "default": "outlined",
       "required": false,
-      "description": "Estilo: con borde, con sombra o con fondo gris.",
+      "description": "Estilo de superficie: con borde (outlined), con sombra (elevated) o con fondo gris (filled). Son valores propios de Card, recogidos en docs/prop-map.md.",
       "inherited": false
     },
     {
-      "name": "padding",
+      "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "default": "md",
       "required": false,
-      "description": "Espacio interior y separación entre sus partes.",
+      "description": "Tamaño: espacio interior y separación entre sus partes.",
       "inherited": false
     },
     {
@@ -88,6 +88,14 @@
       "default": "",
       "required": false,
       "description": "Clases de maquetación extra, como su ancho.",
+      "inherited": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto que aparece al pasar el ratón: el atributo de HTML de siempre. El título visible es heading.",
       "inherited": true
     },
     {
@@ -120,13 +128,13 @@
       "part": "icon-box",
       "element": "span",
       "optional": true,
-      "description": "Cuadro de color con el icono, si se pasa icon. El icono está oculto al lector de pantalla."
+      "description": "Cuadro de color con el icono, si se pasa iconStart. El icono está oculto al lector de pantalla."
     },
     {
-      "part": "title",
+      "part": "heading",
       "element": "h2 a h6 (según headingLevel)",
       "optional": true,
-      "description": "Título de la tarjeta, si se pasa title."
+      "description": "Título de la tarjeta, si se pasa heading."
     },
     {
       "part": "description",
@@ -186,7 +194,7 @@
     "keyboard": [],
     "notes": [
       "No es interactiva: el Tab no se para en ella y llega directamente a los botones o enlaces que contenga, en orden. Lo comprueba su prueba «Teclado» de Storybook, que pasa.",
-      "Lector de pantalla (regla 4): su título es un encabezado cuyo nivel se elige con headingLevel (por defecto, 3) según su lugar en la página, sin saltar niveles. El icono de la cabecera es decorativo y está oculto (aria-hidden).",
+      "Lector de pantalla (regla 4): su título (heading) es un encabezado cuyo nivel se elige con headingLevel (por defecto, 3) según su lugar en la página, sin saltar niveles. El icono de la cabecera es decorativo y está oculto (aria-hidden).",
       "Lo que lleve dentro tiene que cumplir las reglas por sí mismo: un botón con solo icono en el pie necesita su aria-label.",
       "Contraste (regla 1): sus 5 parejas de colores pasan y están en docs/contraste.md; la más justa es el icono sobre su cuadro (icon.brand sobre background.brand.subtle), 3,77:1 (mínimo 3:1).",
       "Panel Accessibility de Storybook: ningún fallo en sus historias, también en el orden de encabezados."
@@ -202,7 +210,7 @@
       "El nivel del título, con headingLevel."
     ],
     "mustEscalateToDS": [
-      "Una variante nueva o un espacio interior distinto de sm, md y lg.",
+      "Una variante o un tamaño nuevos.",
       "Hacer clicable toda la tarjeta.",
       "Cualquier color, radio, sombra, espacio o tipografía distintos de sus tokens."
     ]
@@ -213,12 +221,6 @@
       "detail": "El tamaño de los iconos va escrito como número (22 px).",
       "reason": "No existe ningún token de tamaño de icono.",
       "until": "Hasta que el ADR-002, Fundamentos, defina una escala de tamaños de icono."
-    },
-    {
-      "rule": "ADR-001, principio 4 (un concepto, un nombre)",
-      "detail": "El tamaño se elige con la prop padding, en lugar de size.",
-      "reason": "Es una de las dos excepciones conocidas que anota el ADR-001.",
-      "until": "Hasta que una PR propia la renombre a size."
     }
   ],
   "guidelines": {
