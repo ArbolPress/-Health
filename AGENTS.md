@@ -19,8 +19,7 @@ DSHealth reúne las piezas con las que se construye la interfaz de Health: funda
 ## Cómo trabajamos
 
 - **En español y sin jerga:** conversaciones, commits y PR; di qué has cambiado y por qué con palabras sencillas.
-- **Siempre en una rama con PR:** nunca se trabaja directamente en `main`.
-- **Si cambias `package.json`, actualiza `package-lock.json` en la misma PR.**
+- **Siempre en una rama con PR:** nunca se trabaja directamente en `main`. **Si cambias `package.json`, actualiza `package-lock.json` en la misma PR.**
 - **Importa los componentes siempre desde `@/components`**, nunca con rutas como `./Button`. Cada componente nuevo se exporta, con su tipo de props, en `src/components/index.ts`.
 
 ## Antes de escribir código
@@ -67,11 +66,11 @@ Las de cada componente están en `guidelines` y `content` de su contrato, y las 
 - `docs/componentes.md`: qué componentes hay y qué cumple cada uno.
 - `docs/prop-map.md`: los nombres de las props y de sus valores.
 - `docs/accesibilidad.md`: las 4 reglas de accesibilidad, con sus checklists.
-- `docs/tokens.md` y `docs/contraste.md`: la clase de cada token y el contraste de cada pareja. Se generan; no se editan a mano.
+- `docs/tokens.md`, `docs/contraste.md` y `docs/figma-map.md`: la clase de cada token, el contraste de cada pareja y la propiedad de Figma de cada prop. Se generan; no se editan a mano.
 - `docs/audit.md`: la auditoría del sistema antes de las reglas.
 - `docs/adr/`: las decisiones (ver «Decisiones»).
-- `scripts/`: los programas de `npm run tokens`, `npm run contrast` y `npm run contracts`.
-- `figma/variables.json`: qué variable y qué estilo de Figma corresponde a cada token, y cuándo se sincronizó por última vez. Lo escribe la skill `tokens-to-figma`.
+- `scripts/`: los programas de `npm run tokens`, `npm run contrast`, `npm run contracts` y `npm run figma-map`.
+- `figma/`: `variables.json`, qué variable y qué estilo de Figma corresponde a cada token y cuándo se sincronizó (lo escribe `tokens-to-figma`), y `reglas.json`, cómo se convierte cada prop en una propiedad de Figma.
 - `.claude/skills/`: las skills: `tokens-to-figma`, que pasa los tokens a Figma, e `icons-to-figma`, que pasa los iconos que usan los componentes.
 - `.github/workflows/storybook.yml`: publica Storybook en GitHub Pages al fusionar a `main`.
 
@@ -88,6 +87,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato, y las 
 | `npm run tokens` | Generar el CSS y `docs/tokens.md` desde `tokens/tokens.json`; con `-- --check`, solo comprueba que están al día |
 | `npm run contrast` | Medir el contraste de los colores; con `-- --check`, solo comprueba |
 | `npm run contracts` | Comprobar que cada contrato cumple su esquema y lista sus tokens |
+| `npm run figma-map` | Generar `docs/figma-map.md` desde `contracts/` y `figma/reglas.json`; con `-- --check`, solo comprueba |
 
 ## Errores típicos
 

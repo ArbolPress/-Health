@@ -16,7 +16,8 @@
     "build-storybook": "storybook build",
     "tokens": "node scripts/build-tokens.mjs",
     "contrast": "node scripts/contrast.mjs",
-    "contracts": "node scripts/contracts.mjs"
+    "contracts": "node scripts/contracts.mjs",
+    "figma-map": "node scripts/figma-map.mjs"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.52.0",

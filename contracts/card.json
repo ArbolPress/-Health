@@ -216,6 +216,17 @@
       "Cualquier color, radio, sombra, espacio o tipografía distintos de sus tokens."
     ]
   },
+  "exceptions": [
+    {
+      "rule": "figma/reglas.json · fixed-values",
+      "detail": "headingLevel no pasa a Figma, aunque tiene valores fijos.",
+      "reason": "Solo cambia el nivel del encabezado para el lector de pantalla, no cómo se ve. Como variante, multiplicaría por cinco las variantes de Card sin cambiar nada del dibujo.",
+      "figma": {
+        "prop": "headingLevel",
+        "properties": []
+      }
+    }
+  ],
   "guidelines": {
     "do": [
       "Una tarjeta agrupa la información de una sola cosa: una cita, una receta o un análisis.",

@@ -180,6 +180,36 @@
       "Cualquier color, radio, espacio, sombra o tipografía distintos de sus tokens."
     ]
   },
+  "exceptions": [
+    {
+      "rule": "figma/reglas.json · icon-optional",
+      "detail": "iconStart pasa a Figma solo como INSTANCE_SWAP, sin la booleana iconStart.",
+      "reason": "El icono del aviso siempre se ve: si no se pasa iconStart, va el de su variante. No se puede ocultar, así que no lleva booleana.",
+      "figma": {
+        "prop": "iconStart",
+        "properties": [
+          {
+            "name": "iconStart",
+            "type": "INSTANCE_SWAP"
+          }
+        ]
+      }
+    },
+    {
+      "rule": "figma/reglas.json · code-only",
+      "detail": "onClose pasa a Figma como la booleana onClose, aunque es un evento.",
+      "reason": "Además de ser un evento, decide si se ve el botón de cerrar: sin onClose, el aviso no tiene ese botón. En Figma, una booleana que lo enseña u oculta.",
+      "figma": {
+        "prop": "onClose",
+        "properties": [
+          {
+            "name": "onClose",
+            "type": "BOOLEAN"
+          }
+        ]
+      }
+    }
+  ],
   "guidelines": {
     "do": [
       "Úsalo para contar el resultado de algo que la persona acaba de hacer: Cita guardada.",

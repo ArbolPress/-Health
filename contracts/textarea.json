@@ -293,6 +293,26 @@
       "Cualquier color, radio, espacio o tipografía distintos de sus tokens."
     ]
   },
+  "exceptions": [
+    {
+      "rule": "figma/reglas.json · code-only",
+      "detail": "placeholder pasa a Figma como texto opcional, aunque es un atributo de HTML.",
+      "reason": "Es el texto que se ve dentro del campo vacío, así que forma parte del diseño. En Figma, como un texto opcional: la booleana placeholder. y el texto placeholder.",
+      "figma": {
+        "prop": "placeholder",
+        "properties": [
+          {
+            "name": "placeholder.",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "placeholder",
+            "type": "TEXT"
+          }
+        ]
+      }
+    }
+  ],
   "guidelines": {
     "do": [
       "El label dice qué hay que escribir y está siempre a la vista.",
