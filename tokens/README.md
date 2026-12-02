@@ -126,7 +126,7 @@ Ejemplos:
 | Sombra | `elevation.[talla]` | `sm`, `md` y `lg` |
 
 - **El interlineado (`typography.line-height`) es siempre un alias** a la escala `primitive.line-height`, nunca una proporción como `1.5`.
-- **Los tamaños de icono adelantan una parte del ADR-004, Fundamentos.** Recogen los tamaños que ya usaban los componentes, para que ninguno vaya escrito como número. El ADR-004 podrá revisar la escala.
+- **Los tamaños de icono recogen los que ya usaban los componentes**, para que ninguno vaya escrito como número. Se pueden revisar como cualquier otro token.
 - **No hay tokens de maquetación** (anchos de página, columnas…). Los anchos de pantalla solo existen como primitivos (`primitive.breakpoint`).
 
 ### El resto de tokens de componente: `[component].[property].[part|size]`

@@ -2,7 +2,7 @@
 
 La accesibilidad engloba muchos criterios: la norma WCAG 2.2, la referencia internacional, tiene decenas. **Este design system cubre cuatro reglas**, que se comprueban en cada PR, y deja por escrito qué otros criterios no cubre todavía.
 
-Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
+**Este documento es la fuente:** las reglas no se copian en otros sitios, se enlazan. Sustituye al principio 5 del [ADR-001](adr/001-alcance.md). Cambiar una regla, o empezar a cubrir un criterio de «Lo que DSHealth no cubre todavía», lo decide una persona en una PR que cambia este documento.
 
 | Regla | En una frase |
 | --- | --- |
@@ -256,7 +256,7 @@ Lo decide el [ADR-003 · Accesibilidad](adr/003-accesibilidad.md).
 
 ## Lo que DSHealth no cubre todavía
 
-Estos criterios también forman parte de la accesibilidad, y la mayoría los pide WCAG 2.2 AA. **No cubrirlos significa que no se comprueban en cada PR**, no que no importen. Cuando DSHealth se ocupe de alguno, se hará con un ADR nuevo.
+Estos criterios también forman parte de la accesibilidad, y la mayoría los pide WCAG 2.2 AA. **No cubrirlos significa que no se comprueban en cada PR**, no que no importen. Cuando DSHealth se ocupe de alguno, se añadirá como regla a este documento, en su propia PR.
 
 | Criterio | Qué es | Referencia en WCAG 2.2 |
 | --- | --- | --- |
@@ -276,5 +276,5 @@ Estos criterios también forman parte de la accesibilidad, y la mayoría los pid
 
 Cómo están hoy los componentes con estas cuatro reglas:
 
-- **Los cuatro componentes cumplen las cuatro reglas** (ver la columna «Accesibilidad» de [`docs/componentes.md`](componentes.md)).
+- **Los siete componentes cumplen las cuatro reglas** (ver la columna «Accesibilidad» de [`docs/componentes.md`](componentes.md)).
 - **Fuera de los componentes:** la pantalla `src/screens/antes.tsx` no tiene `h1`. Se deja como está a propósito, porque es la foto de «antes de las reglas».
