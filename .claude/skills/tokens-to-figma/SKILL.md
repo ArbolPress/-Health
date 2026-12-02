@@ -9,7 +9,7 @@ description: Pasa todos los tokens de DSHealth (tokens/tokens.json) a un archivo
 
 - **Esta skill pasa los tokens a Figma:** variables, estilos de texto, estilos de sombra y la página Fundamentos.
 - **No pasa los iconos** (eso es `icons-to-figma`) **ni los componentes** (eso es `components-to-figma`).
-- **No cambia ningún token.** Si en Figma algo no cuadra con el código, manda el código: se corrige `tokens/tokens.json` en su propia PR (un token nuevo lo decide una persona, ver «Permisos» en `AGENTS.md`) y se vuelve a ejecutar esta skill.
+- **No cambia ningún token.** Si en Figma algo no cuadra con el código, manda el código ([ADR-003](../../../docs/adr/003-fuente-de-verdad.md)): se corrige `tokens/tokens.json` en su propia PR (un token nuevo lo decide una persona, ver «Permisos» en `AGENTS.md`) y se vuelve a ejecutar esta skill.
 
 ## Archivos que lee
 

@@ -25,8 +25,8 @@ DSHealth reúne las piezas con las que se construye la interfaz de Health: funda
 
 ## Antes de escribir código
 
-- **Lee el contrato** del componente que vas a usar o cambiar, en `contracts/`.
-- **Usa el [mapa de props](docs/prop-map.md)** para cada prop y cada valor.
+- **Usa las skills que existan** en `.claude/skills/` para lo que cubren, como `tokens-to-figma` para pasar los tokens a Figma.
+- **Lee el contrato** del componente que vas a usar o cambiar, en `contracts/`, y **usa el [mapa de props](docs/prop-map.md)** para cada prop y cada valor.
 - **Repasa el checklist de [`docs/accesibilidad.md`](docs/accesibilidad.md)** de lo que vas a tocar.
 - **Antes de crear un componente nuevo, busca uno parecido** en [`docs/componentes.md`](docs/componentes.md). Si hace **la misma función**, añade una variante o una prop al que existe; si hace **otra función**, aunque se parezca, crea uno nuevo: un acordeón no es un desplegable.
 
@@ -44,6 +44,7 @@ Todo lo nuevo (componente, pantalla o prototipo) cumple esto antes de darlo por 
 2. **Solo nombres del mapa de props:** cada prop y cada valor están en [`docs/prop-map.md`](docs/prop-map.md) o son atributos de HTML, y ninguno está prohibido. *Se comprueba* comparando las props con el mapa.
 3. **Cada componente con su contrato** en `contracts/`, que cumple `contracts/contract.schema.json` y lista todos sus tokens. *Se comprueba* con `npm run contracts`.
 4. **Cada componente accesible según [`docs/accesibilidad.md`](docs/accesibilidad.md).** *Se comprueba* con su historia «Teclado» y el panel Accessibility de Storybook, sin fallos, y con `npm run contrast -- --check`.
+5. **Tokens y Figma sin diferencias:** Figma es un reflejo de `tokens/tokens.json` ([ADR-003](docs/adr/003-fuente-de-verdad.md)). Cada PR que cambia los tokens sincroniza Figma con la skill `tokens-to-figma` y actualiza `figma/variables.json`; si no coinciden, se actualiza Figma, nunca los tokens. *Se comprueba* con la fecha `syncedAt` de `figma/variables.json`, que es posterior al último cambio de `tokens/tokens.json`.
 
 ## Reglas de uso
 
@@ -109,11 +110,10 @@ Sacados de [`docs/audit.md`](docs/audit.md):
 
 Las decisiones del design system viven en `docs/adr/`, una por archivo. Cada una es un ADR (*Architecture Decision Record*, registro de decisión).
 
-- **Léelas antes de proponer cualquier cambio** que afecte al alcance de DSHealth o a sus principios, y **nunca las contradigas sin escribir un ADR nuevo**: primero el ADR que la sustituye, explicando por qué, y después el cambio.
-- **Cada ADR nuevo se apunta en la tabla de abajo en la misma PR** en la que se crea.
+- **Léelas antes de proponer cualquier cambio** que afecte al alcance de DSHealth o a sus principios, y **nunca las contradigas sin escribir un ADR nuevo**: primero el ADR que la sustituye, explicando por qué, y después el cambio. **Cada ADR nuevo se apunta en la tabla de abajo en la misma PR** en la que se crea.
 
 | ADR | Qué decide |
 | --- | --- |
-| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra y qué queda fuera de DSHealth, los cinco principios que debe cumplir todo cambio y la lista de comprobación de cada PR. Su principio 4 está sustituido por el ADR-002, y su principio 5, por el ADR-003. |
-| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Los nombres de las props y de sus valores son los del [mapa de props](docs/prop-map.md): siempre el que un agente usaría por defecto, sin renombrar los atributos de HTML. También dice quién decide un nombre nuevo. Sustituye al principio 4 del ADR-001, y pasa Fundamentos al número 004. |
-| [ADR-003 · Accesibilidad](docs/adr/003-accesibilidad.md) | Las cuatro reglas de accesibilidad de DSHealth, explicadas en [`docs/accesibilidad.md`](docs/accesibilidad.md), y lo que no se cubre. Sustituye al principio 5 del ADR-001. |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra y qué queda fuera de DSHealth, los cinco principios que debe cumplir todo cambio y la lista de comprobación de cada PR. Su principio 4 está sustituido por el ADR-002, y su principio 5, por las reglas de [`docs/accesibilidad.md`](docs/accesibilidad.md). |
+| [ADR-002 · Nombres de props y variantes](docs/adr/002-api.md) | Los nombres de las props y de sus valores son los del [mapa de props](docs/prop-map.md): siempre el que un agente usaría por defecto, sin renombrar los atributos de HTML. También dice quién decide un nombre nuevo. Sustituye al principio 4 del ADR-001. |
+| [ADR-003 · Fuente de verdad](docs/adr/003-fuente-de-verdad.md) | Los tokens (`tokens/tokens.json`) y los contratos (`contracts/`) mandan; Figma y Storybook son reflejos. Si no coinciden, se actualiza Figma, no los tokens. |
