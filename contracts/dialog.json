@@ -211,6 +211,26 @@
       "Cualquier color, radio, espacio, sombra o tipografía distintos de sus tokens."
     ]
   },
+  "exceptions": [
+    {
+      "rule": "figma/reglas.json · ninguna regla",
+      "detail": "open (boolean) no pasa a Figma.",
+      "reason": "En Figma el diálogo se dibuja siempre abierto. open solo dice si la pantalla lo muestra o no, y eso no es parte del diseño del diálogo.",
+      "figma": {
+        "prop": "open",
+        "properties": []
+      }
+    },
+    {
+      "rule": "figma/reglas.json · state",
+      "detail": "El diálogo no lleva la propiedad state, aunque su contrato tiene el estado intrínseco focus.",
+      "reason": "Los estados del navegador (hover, focus y pressed) son de los botones de dentro, que ya son Button y tienen su propio state. El diálogo en sí no cambia de aspecto.",
+      "figma": {
+        "prop": "state",
+        "properties": []
+      }
+    }
+  ],
   "guidelines": {
     "do": [
       "Úsalo para pedir una confirmación o una tarea corta, cuando la persona lo pide.",

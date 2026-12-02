@@ -1,0 +1,108 @@
+{
+  "$description": "Reglas para convertir cada prop del código en una propiedad de un componente de Figma. Los nombres, los tipos y los valores de las propiedades van en inglés, igual que las props. scripts/figma-map.mjs aplica estas reglas a cada contrato de contracts/ y escribe docs/figma-map.md. Para cada prop se prueban las reglas en este orden y gana la primera que encaja. Lo que no encaja en ninguna, o encaja mal, va como excepción en el contrato del componente (exceptions[].figma), y la aprueba una persona.",
+  "figmaTypes": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"],
+  "order": "Las propiedades de Figma van en el mismo orden que las props del contrato. Las que solo existen en Figma (figmaOnly) van al final.",
+  "rules": [
+    {
+      "id": "visual-boolean",
+      "description": "true/false que cambia cómo se ve el componente: su color, su tamaño o su ancho.",
+      "match": { "type": "boolean", "names": ["disabled", "isLoading", "fullWidth", "invalid"] },
+      "figma": [{ "name": "{name}", "type": "VARIANT", "values": ["false", "true"] }],
+      "why": "Cambia cómo se ve todo el componente, no solo enseña u oculta una parte, así que en Figma es una variante con los valores false y true."
+    },
+    {
+      "id": "part-boolean",
+      "description": "true/false que solo enseña u oculta una parte del componente.",
+      "match": { "type": "boolean", "names": ["dot", "required"] },
+      "figma": [{ "name": "{name}", "type": "BOOLEAN" }],
+      "why": "Solo enseña u oculta una parte (el punto, el asterisco…), así que en Figma es una propiedad booleana con el mismo nombre."
+    },
+    {
+      "id": "code-only",
+      "description": "Eventos (on…), atributos de HTML, id, ref, className y datos (aria-*, data-*).",
+      "match": {
+        "anyOf": [
+          { "namePattern": "^on[A-Z]" },
+          { "names": ["id", "ref", "className", "style", "key"] },
+          { "namePattern": "^(aria|data)-" },
+          { "inherited": true }
+        ]
+      },
+      "figma": [],
+      "why": "Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual."
+    },
+    {
+      "id": "icon",
+      "description": "Icono obligatorio, con los nombres de docs/prop-map.md (iconStart, iconEnd).",
+      "match": { "type": "icon", "required": true },
+      "figma": [{ "name": "{name}", "type": "INSTANCE_SWAP" }],
+      "why": "Es un icono: en Figma se elige con un intercambio de instancia entre los iconos de la página Icons."
+    },
+    {
+      "id": "icon-optional",
+      "description": "Icono opcional, con los nombres de docs/prop-map.md (iconStart, iconEnd).",
+      "match": { "type": "icon", "required": false },
+      "figma": [
+        { "name": "{name}", "type": "INSTANCE_SWAP" },
+        { "name": "{name}.", "type": "BOOLEAN" }
+      ],
+      "why": "Es un icono que se puede quitar: en Figma, un intercambio de instancia para elegirlo y una booleana con el mismo nombre y un punto al final para enseñarlo u ocultarlo (docs/prop-map.md)."
+    },
+    {
+      "id": "fixed-values",
+      "description": "Prop con valores fijos, como variant o size.",
+      "match": { "type": "enum" },
+      "figma": [{ "name": "{name}", "type": "VARIANT", "values": "{values}" }],
+      "why": "Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores."
+    },
+    {
+      "id": "list",
+      "description": "Lista de elementos, como options.",
+      "match": { "type": "list" },
+      "figma": [{ "name": "{name}", "type": "VARIANT", "values": ["2", "3", "4", "5", "6", "7"] }],
+      "why": "Es una lista: en Figma, una variante que dice cuántos elementos se ven, de 2 a 7."
+    },
+    {
+      "id": "slot",
+      "description": "Hueco para otro contenido, como actions, footer o el children de una tarjeta (cuando el componente no tiene una parte label).",
+      "match": { "type": "node", "names": ["actions", "footer", "children"], "unlessPart": "label" },
+      "figma": [{ "name": "{name}", "type": "BOOLEAN" }],
+      "why": "Es un hueco donde va otro contenido: en Figma, una booleana con el mismo nombre que enseña u oculta el hueco."
+    },
+    {
+      "id": "text",
+      "description": "Texto obligatorio.",
+      "match": { "type": "text", "required": true },
+      "figma": [{ "name": "{name}", "type": "TEXT" }],
+      "why": "Es un texto que siempre se ve: en Figma, una propiedad de texto con el nombre de la prop."
+    },
+    {
+      "id": "text-optional",
+      "description": "Texto opcional.",
+      "match": { "type": "text", "required": false },
+      "figma": [
+        { "name": "{name}.", "type": "BOOLEAN" },
+        { "name": "{name}", "type": "TEXT" }
+      ],
+      "why": "Es un texto que puede no estar: en Figma, una booleana con el nombre y un punto al final para enseñarlo u ocultarlo, y una propiedad de texto con el nombre."
+    }
+  ],
+  "figmaOnly": [
+    {
+      "id": "state",
+      "description": "Estados que pone el navegador (hover, focus, pressed). Solo en los componentes con estados intrínsecos en su contrato (states.intrinsic).",
+      "when": "intrinsicStates",
+      "figma": [{ "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "pressed"] }],
+      "why": "En el código, estos estados los pone el navegador y no son props. En Figma hay que dibujarlos, así que es la única propiedad que existe solo en Figma."
+    }
+  ],
+  "types": {
+    "$description": "Cómo lee scripts/figma-map.mjs el tipo de cada prop del contrato.",
+    "boolean": "boolean",
+    "enum": "Una lista de valores separados por |, como 'sm' | 'md' | 'lg' o 2 | 3 | 4.",
+    "list": "Termina en [] (una lista).",
+    "icon": "Empieza por Icon, como «Icon (de Tabler)».",
+    "text": "string o ReactNode.",
+    "node": "ReactNode."
+  }
+}

@@ -339,6 +339,33 @@
           "description": "Opcional. Qué tiene que pasar para resolverla. Por ejemplo, «Hasta que exista un token de tamaño de icono».",
           "type": "string",
           "minLength": 3
+        },
+        "figma": {
+          "description": "Opcional. Solo en las excepciones a figma/reglas.json: la prop (o la propiedad state) y las propiedades de Figma que le tocan en lugar de las de su regla. Una lista vacía significa que no pasa a Figma. scripts/figma-map.mjs la usa para escribir docs/figma-map.md.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["prop", "properties"],
+          "properties": {
+            "prop": {
+              "description": "Nombre de la prop del contrato, o state para la propiedad que solo existe en Figma.",
+              "type": "string",
+              "minLength": 1
+            },
+            "properties": {
+              "description": "Propiedades de Figma, en inglés y en orden.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "type"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "type": { "enum": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"] },
+                  "values": { "type": "array", "items": { "type": "string" }, "minItems": 2 }
+                }
+              }
+            }
+          }
         }
       }
     },
