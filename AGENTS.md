@@ -70,7 +70,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato, y las 
 - `docs/audit.md`: la auditoría del sistema antes de las reglas.
 - `docs/adr/`: las decisiones (ver «Decisiones»).
 - `scripts/`: los programas de `npm run tokens`, `npm run contrast`, `npm run contracts` y `npm run figma-map`.
-- `figma/`: `variables.json`, qué variable y qué estilo de Figma corresponde a cada token y cuándo se sincronizó (lo escribe `tokens-to-figma`), y `reglas.json`, cómo se convierte cada prop en una propiedad de Figma.
+- `figma/`: `variables.json`, qué variable y qué estilo de Figma corresponde a cada token y cuándo se sincronizó (lo escribe `tokens-to-figma`), `reglas.json`, cómo se convierte cada prop en una propiedad de Figma, y `components.json`, qué componentes están ya en Figma y con qué propiedades (lo escribe `components-to-figma`).
 - `.claude/skills/`: las skills: `tokens-to-figma` (los tokens), `icons-to-figma` (los iconos que usan los componentes) y `components-to-figma` (cada componente), que pasan el código a Figma.
 - `.github/workflows/storybook.yml`: publica Storybook en GitHub Pages al fusionar a `main`.
 

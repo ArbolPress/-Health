@@ -10,7 +10,7 @@ description: Lleva a la página Icons de Figma, como componentes de 24 × 24 px,
 - **Pasa a Figma los iconos que usan los componentes de `src/components/`**, no toda la librería de Tabler Icons.
 - **Solo la versión outline.** Nunca la filled: si un componente usa un icono filled (`Icon…Filled`), para y dilo.
 - **Se usa antes de `components-to-figma`**, que pone estos iconos dentro de los componentes con un intercambio de instancia.
-- **Requisito: `tokens-to-figma` ya ejecutada.** Los iconos se enlazan a sus variables: el color, a `color/icon/neutral`, y el grosor, a `border-width/strong`. Si `figma/variables.json` no existe o esas variables no están en el archivo, para y dilo.
+- **Requisito: `tokens-to-figma` ya ejecutada.** El color de los iconos se enlaza a la variable `color/icon/neutral`. Si `figma/variables.json` no existe o esas variables no están en el archivo, para y dilo.
 - **Lo demás lo pasan otras skills:** los tokens, `tokens-to-figma`; los componentes, `components-to-figma`.
 - **Manda el código** ([ADR-003](../../../docs/adr/003-fuente-de-verdad.md)): el dibujo de cada icono es el de Tabler Icons tal cual, sin retocarlo en Figma.
 
@@ -23,7 +23,7 @@ description: Lleva a la página Icons de Figma, como componentes de 24 × 24 px,
   - **`node_modules/@tabler/icons-react/dist/esm/defaultAttributes.mjs`:** los atributos de la versión outline: lienzo de 24 × 24, sin relleno, trazo de 2 px y extremos y uniones redondeados.
 
   Si un icono trae una pieza que no es `path` (`circle`, `rect`, `line`…), se incluye igual, con sus atributos tal cual.
-- **`figma/variables.json`:** el ID de las variables `semantic.color.icon.neutral` y `semantic.border-width.strong`, y el archivo de Figma (`fileKey`).
+- **`figma/variables.json`:** el ID de la variable `semantic.color.icon.neutral` y el archivo de Figma (`fileKey`).
 
 ## Pasos
 
@@ -50,20 +50,20 @@ description: Lleva a la página Icons de Figma, como componentes de 24 × 24 px,
 
 ### 3. Un componente de 24 × 24 px
 
-**Cada icono es un componente nativo de Figma de 24 × 24 px, sin relleno**, listo para intercambiarse dentro de otros componentes (intercambio de instancia).
+**Cada icono es un componente nativo de Figma de 24 × 24 px, sin fondo**, listo para intercambiarse dentro de otros componentes (intercambio de instancia).
 
 ### 4. El dibujo, tal cual
 
 - **Monta un SVG** con los paths de `__iconNode` y los atributos de la versión outline (`viewBox="0 0 24 24"`, sin relleno, trazo de 2 px, extremos y uniones redondeados). Impórtalo con `figma.createNodeFromSvg`.
-- **Junta todos los paths en un único trazo vectorizado**, en **una sola capa que se llama siempre `SVG`**, por ejemplo con `figma.flatten`.
-  - Sigue siendo un trazo, no un relleno: no se convierte el contorno en relleno.
-  - No queda ningún marco ni grupo intermedio.
+- **Junta todos los paths en un único vector**, con `figma.flatten`, y **conviértelo en relleno** («Outline stroke», `outlineStroke()`), en **una sola capa que se llama siempre `SVG`**.
+  - Se dibuja con el trazo de Tabler (2 px, redondeado) y después se convierte: así, al hacer el icono más pequeño, el grosor se estrecha con él, igual que en el código.
+  - No queda ningún trazo ni ningún marco o grupo intermedio.
 - **No cambies nada del dibujo.** El vector conserva su **tamaño y su posición naturales dentro de los 24 px**: no se estira ni se deforma. Sus restricciones son **Escalar** (`SCALE`) en horizontal y en vertical, para que escale con el componente.
-- **Color:** el trazo se enlaza al token semántico **`color/icon/neutral`**, de la colección `Semantic`.
+- **Color:** el relleno se enlaza al token semántico **`color/icon/neutral`**, de la colección `Semantic`.
 
 ### 5. Grosor
 
-**El grosor del trazo se enlaza a la variable `border-width/strong`**, de la colección `Semantic` (2 px, igual que el trazo de Tabler).
+**El grosor es el de Tabler, 2 px, y queda dibujado en el relleno.** Como ya no es un trazo, no se enlaza a ninguna variable.
 
 ### 6. Descripción
 
@@ -105,10 +105,10 @@ Antes de terminar, comprueba en Figma:
 
 - [ ] **Nombres sin prefijo:** `Plus`, no `IconPlus` ni `tabler/Plus`.
 - [ ] **Cada icono es un componente de 24 × 24 px.**
-- [ ] **Una sola capa `SVG`** con un único trazo vectorizado, sin marcos ni grupos dentro.
-- [ ] **El dibujo es igual que el de Tabler Icons:** mismos paths, trazo redondeado, sin relleno.
+- [ ] **Una sola capa `SVG`**: un único vector en relleno (trazo convertido), sin trazos, marcos ni grupos dentro.
+- [ ] **El dibujo es igual que el de Tabler Icons:** mismos paths, con el grosor de 2 px y los extremos redondeados.
 - [ ] **Ningún icono deformado:** el vector conserva el tamaño y la posición que tiene en el lienzo de 24 px, y sus restricciones son Escalar.
-- [ ] **Enlaces:** el grosor, a la variable `border-width/strong`, y el color del trazo, al token `color/icon/neutral`.
+- [ ] **Enlace:** el color del relleno, al token `color/icon/neutral`.
 - [ ] **Descripción:** «Icono outline de Tabler Icons · Icon… · trazo 2px», con el nombre completo y el trazo.
 - [ ] **Ningún duplicado:** un solo componente por nombre en la página.
 - [ ] **Solo los iconos que usan los componentes**, todos outline. Si sobra alguno de antes, está dicho en la respuesta.

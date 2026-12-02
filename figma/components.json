@@ -1,0 +1,122 @@
+{
+  "$description": "Componentes de DSHealth que ya están en Figma: su clave, su archivo de código y sus propiedades tal como han quedado en Figma (nombre, tipo, valores, valor por defecto y orden). Lo escribe la skill components-to-figma.",
+  "fileKey": "m8iv1zWCRzypu3imVnRE8r",
+  "components": {
+    "Button": {
+      "key": "79696ec6bfb4247d7e5cd510f05010f94dcbbf56",
+      "id": "30:26",
+      "frame": "30:27",
+      "page": "28:4",
+      "file": "src/components/Button.tsx",
+      "updatedAt": "2026-12-02",
+      "properties": [
+        {
+          "order": 1,
+          "name": "children.",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "order": 2,
+          "name": "children",
+          "type": "TEXT",
+          "default": "Guardar"
+        },
+        {
+          "order": 3,
+          "name": "iconStart",
+          "type": "INSTANCE_SWAP",
+          "default": "Plus"
+        },
+        {
+          "order": 4,
+          "name": "iconStart.",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "order": 5,
+          "name": "iconEnd",
+          "type": "INSTANCE_SWAP",
+          "default": "ArrowRight"
+        },
+        {
+          "order": 6,
+          "name": "iconEnd.",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "order": 7,
+          "name": "variant",
+          "type": "VARIANT",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost",
+            "error"
+          ],
+          "default": "primary"
+        },
+        {
+          "order": 8,
+          "name": "size",
+          "type": "VARIANT",
+          "values": [
+            "md",
+            "sm",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "order": 9,
+          "name": "isLoading",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "order": 10,
+          "name": "fullWidth",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "order": 11,
+          "name": "disabled",
+          "type": "VARIANT",
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "order": 12,
+          "name": "state",
+          "type": "VARIANT",
+          "values": [
+            "default",
+            "hover",
+            "focus",
+            "pressed"
+          ],
+          "default": "default"
+        }
+      ],
+      "iconComponents": {
+        "Plus": "fe26592dda6baaa3009e8b909ccc2ef088988f38",
+        "ArrowRight": "30ffde92d4d529c052f8bc6418a7db78ae2a3fc6",
+        "Loader2": "98363b95b9fc52b2d119e999b481fc87fc792c28"
+      }
+    }
+  }
+}
