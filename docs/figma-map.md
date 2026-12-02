@@ -35,7 +35,7 @@ Para cada prop se prueban en este orden y gana la primera que encaja. Lo que no 
 | `className` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 | `ref` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 
-**Capas** (las partes de su contrato): `container`, `icon-start`, `dot`, `label`.
+**Capas** (las partes de su contrato, en camelCase): `container`, `iconStart`, `dot`, `label`.
 
 ## Button
 
@@ -60,7 +60,7 @@ Para cada prop se prueban en este orden y gana la primera que encaja. Lo que no 
 | `ref` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 | `state` (solo en Figma) | `state` | VARIANT | `default`, `hover`, `focus`, `pressed` | `state` | En el código, estos estados los pone el navegador y no son props. En Figma hay que dibujarlos, así que es la única propiedad que existe solo en Figma. |
 
-**Capas** (las partes de su contrato): `container`, `icon-start`, `label`, `icon-end`, `spinner`, `loading-text`.
+**Capas** (las partes de su contrato, en camelCase): `container`, `iconStart`, `label`, `iconEnd`, `spinner`, `loadingText`.
 
 ## Card
 
@@ -82,7 +82,7 @@ Para cada prop se prueban en este orden y gana la primera que encaja. Lo que no 
 | `title` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 | `id` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 
-**Capas** (las partes de su contrato): `container`, `header`, `icon-box`, `heading`, `description`, `actions`, `content`, `footer`.
+**Capas** (las partes de su contrato, en camelCase): `container`, `header`, `iconBox`, `heading`, `description`, `actions`, `content`, `footer`.
 
 ## Dialog
 
@@ -100,7 +100,7 @@ Para cada prop se prueban en este orden y gana la primera que encaja. Lo que no 
 | `id` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 | `state` (solo en Figma) | — | — | — | **excepción** | Los estados del navegador (hover, focus y pressed) son de los botones de dentro, que ya son Button y tienen su propio state. El diálogo en sí no cambia de aspecto. |
 
-**Capas** (las partes de su contrato): `dialog`, `backdrop`, `panel`, `heading`, `description`, `close-button`, `body`, `footer`.
+**Capas** (las partes de su contrato, en camelCase): `dialog`, `backdrop`, `panel`, `heading`, `description`, `closeButton`, `body`, `footer`.
 
 ## Input
 
@@ -130,7 +130,7 @@ Para cada prop se prueban en este orden y gana la primera que encaja. Lo que no 
 | `ref` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 | `state` (solo en Figma) | `state` | VARIANT | `default`, `hover`, `focus`, `pressed` | `state` | En el código, estos estados los pone el navegador y no son props. En Figma hay que dibujarlos, así que es la única propiedad que existe solo en Figma. |
 
-**Capas** (las partes de su contrato): `container`, `label`, `required-mark`, `box`, `icon-start`, `field`, `message`, `error-icon`.
+**Capas** (las partes de su contrato, en camelCase): `container`, `label`, `requiredMark`, `box`, `iconStart`, `field`, `message`, `errorIcon`.
 
 ## Textarea
 
@@ -159,7 +159,7 @@ Para cada prop se prueban en este orden y gana la primera que encaja. Lo que no 
 | `aria-labelledby` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 | `state` (solo en Figma) | `state` | VARIANT | `default`, `hover`, `focus`, `pressed` | `state` | En el código, estos estados los pone el navegador y no son props. En Figma hay que dibujarlos, así que es la única propiedad que existe solo en Figma. |
 
-**Capas** (las partes de su contrato): `container`, `label`, `required-mark`, `field`, `message`, `error-icon`.
+**Capas** (las partes de su contrato, en camelCase): `container`, `label`, `requiredMark`, `field`, `message`, `errorIcon`.
 
 ## Toast
 
@@ -175,4 +175,4 @@ Para cada prop se prueban en este orden y gana la primera que encaja. Lo que no 
 | `className` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 | `id` | — | — | — | `code-only` | Solo tiene sentido en el código: no se ve en el diseño, o es un atributo de HTML que el componente pasa tal cual. |
 
-**Capas** (las partes de su contrato): `container`, `icon`, `heading`, `description`, `actions`, `close-button`.
+**Capas** (las partes de su contrato, en camelCase): `container`, `icon`, `heading`, `description`, `actions`, `closeButton`.

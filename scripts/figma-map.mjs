@@ -110,6 +110,8 @@ function mapContract(contract) {
 // ---------------------------------------------------------------------------
 
 const code = (s) => `\`${s}\``
+// Los nombres de las capas, en camelCase como las props: icon-start → iconStart
+const camel = (s) => s.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ')
 
 const out = [
@@ -147,7 +149,7 @@ for (const contract of contracts) {
       )
     })
   }
-  out.push('', `**Capas** (las partes de su contrato): ${contract.anatomy.map((a) => code(a.part)).join(', ')}.`, '')
+  out.push('', `**Capas** (las partes de su contrato, en camelCase): ${contract.anatomy.map((a) => code(camel(a.part))).join(', ')}.`, '')
 }
 
 if (errors.length) {
